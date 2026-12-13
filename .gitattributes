@@ -1,0 +1,12 @@
+# Ship the exact release bytes on Windows, macOS and Linux. The builder hashes its input.
+*.js -text diff
+*.mjs -text diff
+*.html -text diff
+*.css -text diff
+*.json -text diff
+*.pdf binary
+*.zip binary
+*.gz binary
+*.docx binary
+*.jpg binary
+*.png binary

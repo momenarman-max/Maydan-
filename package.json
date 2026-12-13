@@ -1,0 +1,16 @@
+{
+  "name": "maydan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "dev": "node dev.mjs",
+    "rehearse": "node dev.mjs --rehearsal",
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
