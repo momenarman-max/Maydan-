@@ -1,0 +1,300 @@
+/* Shared surfaces for the campus, council, sector directory and lessons. */
+html[data-surface]{
+ --campus-font:Alex,"Segoe UI",Tahoma,sans-serif;--campus-bg:#faf9f3;--campus-card:#fffefa;
+ --campus-text:#102f2b;--campus-tone:#52645e;--campus-green:#066254;--campus-border:#dfe4da;
+ --campus-soft:#e1f2e9;--campus-gold:#ffbd36;--campus-warm:#fff5d8;
+ --campus-action:#066254;--campus-shadow:#00443c;color-scheme:light;
+ scroll-padding-top:16px;
+}
+html[data-surface][data-theme=dark]{
+ --campus-bg:#102723;--campus-card:#193a34;--campus-text:#f3f7ef;--campus-tone:#bfd5cd;
+ --campus-green:#83e3c2;--campus-border:#3b6056;--campus-soft:#244c42;--campus-warm:#463a21;
+ --campus-action:#0b705f;--campus-shadow:#081c18;color-scheme:dark;
+}
+city-mast{display:block;position:relative;z-index:6}
+html.embedded-sector city-mast{display:none}
+@media screen{
+html[data-surface=school],html[data-surface=review]{scroll-behavior:auto}
+html[data-surface] body{
+ --ink:var(--campus-text);--leaf:var(--campus-action);--lime:var(--campus-soft);--ground:var(--campus-bg);
+ --paper:var(--campus-card);--card:var(--campus-card);--line:var(--campus-border);--accent:var(--campus-gold);
+ --gold:var(--campus-gold);--soft:var(--campus-soft);--muted:var(--campus-tone);--dim:var(--campus-tone);
+ --route-ink:var(--campus-text);--route-paper:var(--campus-bg);--route-muted:var(--campus-tone);
+ --route-leaf:var(--campus-green);--route-line:var(--campus-border);--route-surface:var(--campus-card);
+ --ui-go:var(--campus-action);--ui-selected:var(--campus-soft);--ui-selected-ink:var(--campus-text);
+ --ui-paper:var(--campus-bg);--ui-surface:var(--campus-card);--ui-ink:var(--campus-text);
+ --ui-edge:var(--campus-border);--ui-radius:16px;--ui-muted:var(--campus-tone);--ui-link:var(--campus-green);
+ --ui-control:#95b4a9;--ui-focus:#c7830b;--ui-raised:var(--campus-soft);--selected:var(--campus-soft);
+ --font-feather:var(--campus-font);--font-din:var(--campus-font);--round:20px;
+ font:400 16px/1.75 var(--campus-font);color:var(--campus-text);background:var(--campus-bg)!important;
+}
+html[data-surface] body :is(button,a,select,input,textarea,summary,h1,h2,h3,h4,legend,label,p,small,th,td,.title strong,.welcome-copy,.entry-routes,.introduction,.teacher-intro,.cover-copy,.lesson-actions,.case-body,.mastery,.row,li){
+ font-family:var(--campus-font)!important;
+}
+html[data-surface] :is(h1,h2,h3,.title strong){font-weight:600;letter-spacing:0;line-height:1.4!important}
+html[data-surface] body :is(h1,.title strong){font-size:clamp(30px,3vw,44px);font-weight:600;color:var(--campus-text)}
+html[data-surface] :is(button,a,input,select,textarea):focus-visible{outline:3px solid #bf790d!important;outline-offset:4px}
+html[data-surface] :is(input:not([type=radio],[type=checkbox],[type=range],[type=color]),select,textarea){
+ color:var(--campus-text);border:1px solid #9ab6ab;background-color:var(--campus-card);border-radius:12px;
+ min-height:44px;padding:8px 12px;max-width:100%;box-sizing:border-box;accent-color:var(--campus-green)
+}
+html[data-surface] input{accent-color:var(--campus-action)}
+html[data-surface] button:not(.map button,.site-pin,.step-dot,.pin,.map-control){
+ border-radius:10px;font-weight:600;line-height:1.65;
+}
+html[data-surface] :is(.panel,.paper,.case-evidence,.workspace,.entry-routes>a,.teacher-intro,dialog,.reading,.activity-card,.card,.room-panel>article,.committee,.agent-card,.case-card,.curriculum-card){border-radius:16px;border-color:var(--campus-border)}
+html[data-surface] :is(.welcome,.case-cover,.cover,.atlas-photo,.cover figure,.case-cover img){border-radius:16px}
+html[data-surface] body :is(a.council-link,.secondary,.outline,.tools button,#caseBack,.go,.jump,.route-primary,.actions button){border-radius:12px;min-height:44px;text-decoration:none;padding:8px 16px;box-sizing:border-box}
+html[data-surface] body :is(a.council-link,.tools button,.secondary,.outline,.guide-button){
+ background:var(--campus-card);color:var(--campus-green);border:1px solid #a6bfb1
+}
+html[data-surface] body :is(a.council-link,.tools button,.secondary,.outline,.guide-button):hover{background:var(--campus-soft)}
+html[data-surface] body :is(.primary:not(.dark .primary),.main,.go,.route-primary,.jump,#activity button:not(.explain-agent),.entry-actions #start,.intro #start,.choose-activity,.lesson-actions>button:first-child,.story-link,#panel .subject-lesson>button,#panel form button:not([type=button]),.report-tools a,#hebron form button:not([type=button]),.lina-entry>button:first-of-type),
+html[data-surface=field] body form button{
+ background:var(--campus-action)!important;color:#fff!important;border:1px solid var(--campus-action)!important;
+ box-shadow:none;border-radius:8px;font-weight:500;min-height:44px;
+}
+html[data-surface] :is(.primary,.main,.go,.route-primary,.jump,.lesson-actions button):hover{filter:brightness(.92)}
+html[data-surface] body :is(.site-nav a,.actions button,.primary,.go,.jump,.route-primary,.tool-rows a,.tool-rows button){font-weight:600}
+html[data-surface] body>header{
+ position:relative;inset:auto;z-index:3;min-height:0;height:auto;box-sizing:border-box;width:100%;max-width:none;
+ padding:.52rem max(5%,calc((100% - 1370px)/2));margin:0;box-shadow:none;gap:.65rem;
+ background:var(--campus-card)!important;color:var(--campus-green)!important;border:0;border-bottom:1px solid var(--campus-border)!important;
+}
+html[data-surface] city-mast~header :is(#home,#brand,.brand){display:none!important}
+html[data-surface] body>header :is(.top,.wrap,.row){margin:0;width:100%;max-width:none;padding:0;justify-content:center}
+html[data-surface] body>header:has(.site-nav){display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+html[data-surface] body>header :is(.theme-choice,.language-picker,.user,#language,#lang){margin:0;max-width:100%;color:var(--campus-tone)}
+html[data-surface] body>header :is(.theme-choice,.language-picker,.language-picker select){width:auto;flex:0 1 auto}
+html[data-surface] body>header .theme-choice{max-width:8.8rem}
+html[data-surface] body>header .language-picker span{display:none}
+html[data-surface] body>header :is(.user,#language,#lang,.theme-choice,.language-picker select,.atlas-menu){font-size:.88rem;background:var(--campus-card);border:1px solid var(--campus-border);border-radius:12px;color:var(--campus-green);padding:.4rem .74rem;min-height:42px}
+html[data-surface] body>header :is(nav.site-nav,nav:not(.site-nav)){gap:.55rem;flex-wrap:wrap;justify-content:center;align-items:center}
+html[data-surface] body>header nav a{font-size:.9rem!important;padding:.52rem .85rem;line-height:1.6!important;color:var(--campus-tone);text-decoration:none;border-radius:10px;letter-spacing:0}
+html[data-surface] body>header nav a:is([aria-current],:hover){
+ color:var(--campus-green)!important;background:var(--campus-soft)!important;text-decoration:none;border-color:transparent
+}
+html[data-surface] body :is(.site-nav,.teacher-paths,.actions,.tools,.line){min-width:0}
+html[data-surface=school] body>main,
+html[data-surface=sectors] body>main,
+html[data-surface=lab]:not(.embedded-sector) body>main,
+html[data-surface=review] body>main,
+html[data-surface=council] body>main{width:min(90%,1240px);max-width:1240px;padding-inline:0;margin-inline:auto}
+html[data-surface=school] .catalogTitle{padding-top:1.6rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+html[data-surface=school] .catalogTitle h1{margin:0}
+html[data-surface=sectors] .labEntry{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--campus-green);text-underline-offset:.3em}
+html[data-surface] city-mast .preferences,html[data-surface] city-mast .preferences .top{
+ display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:center;background:transparent!important;border:0;min-height:0;height:auto;margin:0;width:100%;padding:0;position:static;
+}
+html[data-surface] city-mast .preferences{border-top:1px solid var(--campus-border);padding-top:1rem}
+html[data-surface] city-mast .preferences :is(.brand,#home,.language-picker span){display:none!important}
+html[data-surface] city-mast .preferences :is(select,.theme-choice,.language-picker){
+ margin:0;width:auto;min-width:0;max-width:100%;color:var(--campus-green);font-size:.94rem;flex:1
+}
+html[data-surface] city-mast .preferences select{background:var(--campus-card);border:1px solid var(--campus-border);border-radius:12px;padding:.48rem .85rem}
+html[data-surface=school] body :is(#lesson-list,#student-actions,#panel) button[aria-pressed=true]{background:var(--campus-soft);border-color:var(--campus-green);color:var(--campus-text)}
+html[data-surface=school] body :is(.city-heading h1,#lessons>h1,.teacher-intro h1){color:var(--campus-text)}
+html[data-surface=school] body .intro :is(h1,h2,em){color:white}
+html[data-surface=school] body .intro #start{background:var(--campus-gold)!important;color:#16372e!important;border:0!important}
+html[data-surface=school] body :is(.intro,.city-intro){border-radius:16px}
+html[data-surface=school] body main#home:focus{outline:none!important}
+html[data-surface=school] body main #lessons{margin-top:0;padding-top:0}
+html[data-surface=school] body #lessons>h1{margin-block:0 .55rem}
+html[data-surface=school] body :is(main#home,#lessons),html[data-surface=review] :is(#live,#student){scroll-margin-top:280px}
+html[data-surface=school] body :is(.lesson-filters,.city-sections,.teacher-sections,.workspace-nav){background:transparent}
+html[data-surface=school] body :is(.lesson-filters,.city-sections,.teacher-sections) :is(button,a),html[data-surface=school] body #student-actions button{
+ background:var(--campus-card);color:var(--campus-green);border:1px solid var(--campus-border);border-radius:12px;font-weight:500
+}
+html[data-surface=school] body :is(.lesson-filters,.city-sections,.teacher-sections,.subject-tabs,.concept-choices) :is([aria-current],[aria-pressed=true]){
+ background:var(--campus-soft);color:var(--campus-text);border:1px solid var(--campus-green)
+}
+html[data-surface=sectors] .layout aside{border:0}
+html[data-surface=sectors] #directory{gap:.55rem}
+html[data-surface=sectors] #directory a{border:1px solid var(--campus-border);border-radius:12px;background:var(--campus-card);min-height:48px;padding:.58rem .75rem;font-weight:500;font-size:.95rem}
+html[data-surface=sectors] #directory a[aria-current]{background:var(--campus-warm);border-color:var(--campus-green);box-shadow:0 2px 0 #0c674e19;color:var(--campus-text)}
+html[data-surface=sectors] #directory a:hover{background:var(--campus-soft)}
+html[data-surface=sectors] .sector-token{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#153a33;background:color-mix(in srgb,var(--token) 42%,white)}
+.sector-token svg{fill:var(--token)}
+html[data-surface=sectors] .introduction{padding:1.8rem 0 1.2rem}
+html[data-surface=sectors] .case-cover{background:var(--campus-soft);color:var(--campus-text);border-radius:0}
+html[data-surface=sectors] .case-cover:after{display:none}
+html[data-surface=sectors] .case-cover img{border-radius:0;z-index:0}
+html[data-surface=sectors] .cover-copy{width:56%;position:relative;z-index:1}
+html[data-surface=sectors] :is(#caseContext,#route,.step h3){color:var(--campus-green)}
+html[data-surface=lab] body .cover{background:var(--campus-card);color:var(--campus-text);border:1px solid var(--campus-border);box-shadow:none}
+html[data-surface=lab] body .cover h1{color:var(--campus-green);font-weight:600;line-height:1.36!important}
+html[data-surface=lab] body .cover-copy p{color:var(--campus-tone)}
+html[data-surface=lab] body .cover :is(figure,img){border-radius:0}
+html[data-surface=lab] body .stageTrack [aria-current]{background:var(--campus-soft);color:var(--campus-text)}
+html[data-surface=lab] body #activity article,html[data-surface=lab] body .reading{background:var(--campus-soft);color:var(--campus-text)}
+html[data-surface=lab] body :is(.agentSteps,.teamWork){line-height:1.85}
+html[data-surface=lab] body .reading strong{color:var(--campus-green)}
+html[data-surface=review] :is(aside,.callout){border-radius:15px}
+html[data-surface=review] aside{background:var(--campus-warm);border-color:var(--campus-gold);color:var(--campus-text)}
+html[data-surface=review] article,html[data-surface=review] #teamRun{border-radius:16px}
+html[data-surface=review] button[aria-pressed=true]{background:#084d43;color:#fffefa}
+html[data-surface=review] #liveActions{gap:.7rem}
+html[data-surface=review] #liveActions .tools button:not(.main){background:var(--campus-card)}
+html[data-surface=review] .intro{padding-block:1.6rem 1rem}
+html[data-surface=council] .title bdi{color:var(--campus-green)}
+html[data-surface=council] #trail button{border-radius:0;font-size:.94rem}
+html[data-surface=council] #trail [aria-current]{color:var(--campus-green);border-color:var(--campus-green)}
+html[data-surface=council] #trail [aria-current] span{background:var(--campus-action);color:white}
+html[data-surface=council] .dark{background:#103f39;color:white}
+html[data-surface=council] .dark .primary{background:#ffca65!important;color:#153c33!important}
+html[data-surface=field] body.field-notebook{margin:0;padding:0;max-width:none}
+html[data-surface=field] body>main{padding:clamp(1.1rem,3vw,2rem);width:min(91%,760px);margin:2rem auto;background:var(--campus-card);border:1px solid var(--campus-border);border-radius:16px;box-sizing:border-box}
+html[data-surface=field] body>main :is(section,form,fieldset){border-radius:16px;background:var(--campus-card);color:var(--campus-text);border-color:var(--campus-border)}
+html[data-surface=field] body>main a{color:var(--campus-green)}
+html[data-surface=field] body>main h1{font-size:clamp(1.75rem,3vw,2.3rem);margin-block:1rem}
+html[data-surface] body :is(.introduction,.teacher-intro,.cover-copy,.intro)>h1:after,html[data-surface] body.field-notebook main>h1:after{content:"";display:block;width:4rem;height:.34rem;border-radius:50%;margin-top:.2rem;background:var(--campus-gold);transform:rotate(-2deg)}
+html[data-theme=dark][data-surface] body{--good:#214c3d;--bad:#532b1c;--alert:#ffbd93;--red:#ffbf99}
+html[data-theme=dark][data-surface] body :is(dialog,dialog form,textarea,input,select,.workspace,.paper,.reading,.teacher-intro,.tool-rows a){background:var(--campus-card);color:var(--campus-text)}
+html[data-theme=dark][data-surface] body :is(.agentSteps,.dark,.planlist [aria-pressed=true]){--ink:#15372f}
+}
+@media screen and (max-width:880px){
+ html[data-surface] body>main:not(.nested){width:92%}
+ html[data-surface] body>header{padding:.45rem 4%;gap:.4rem}
+ html[data-surface] body>header nav a{padding:.4rem .6rem;font-size:.85rem!important}
+ html[data-surface] body>header :is(.theme-choice,.language-picker select,.user,.atlas-menu){padding:.36rem .6rem}
+ html[data-surface] body>header :is(.top,.row){gap:.4rem}
+ html[data-surface] body>header:has(.site-nav){justify-content:center}
+ html[data-surface=sectors] #directory{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-surface=sectors] #directory a{flex-direction:column;gap:.2rem;text-align:center;padding:.4rem .1rem;font-size:.8rem}
+ html[data-surface=sectors] .layout{display:block}
+ html[data-surface=sectors] .layout aside{position:static;max-height:none;margin-bottom:1rem}
+ html[data-surface=sectors] .case-cover img{width:42%}
+ html[data-surface=sectors] .cover-copy{width:58%;padding:1rem}
+ html[data-surface] body :is(h1,.title strong){font-size:clamp(26px,5vw,36px)}
+ html[data-surface] body .tools{flex-wrap:wrap;max-width:100%}
+ html[data-surface] body :is(select,input,button){min-width:0;max-width:100%}
+ html[data-surface] body :is(.title,.intro,.tools,.work,.pad,article,header){overflow-wrap:anywhere}
+}
+@media print{city-mast,html[data-surface] body>header{display:none!important}html[data-surface] body{font-family:Alex,Tahoma,sans-serif}}
+
+html[data-surface] city-mast [slot=language],html[data-surface] city-mast [slot=language] select{
+ position:absolute;inset:0;display:block;cursor:pointer;margin:0;width:100%;max-width:none;height:100%;opacity:0;min-width:0;padding:0
+}
+html[data-surface] city-mast .preferences[hidden]{display:none!important}
+
+@media screen{
+ html[data-surface] body{font-variant-numeric:tabular-nums}
+ html[data-surface] :is(h1,h2,h3,h4,b,strong,th,summary,legend,.title strong){font-weight:600;letter-spacing:0}
+ html[data-surface] :is(p,li,dd,td,small,label,button){letter-spacing:0;line-height:1.7}
+ html[data-surface] small{font-size:14px}
+ html[data-surface] :is(bdi,code,output,.meter,.chart){font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+ html[data-surface] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #bd7512!important;outline-offset:3px}
+ html[data-surface] :is(input[type=email],input[type=url],input[type=tel],input[dir=ltr]){direction:ltr;text-align:end}
+ html[data-surface] :is(.tools,.actions,.lesson-actions){gap:12px}
+ html[data-surface] :is(button,a,summary,input,select,textarea){transition:background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out}
+ html[data-surface] :is(td,th){padding:12px;text-align:start;border-color:var(--campus-border)}
+ html[data-surface] th{background:var(--campus-soft);color:var(--campus-text)}
+ html[data-surface] tbody tr:focus-within{background:var(--campus-soft)}
+ html[data-surface] tbody tr:hover{background:color-mix(in srgb,var(--campus-soft) 48%,transparent)}
+ html[data-surface=school] body #lessons{max-width:1040px}
+ html[data-surface=school] .catalogTitle{gap:12px;padding-top:24px}
+ html[data-surface=school] body #lessons #student-actions{margin-block:12px}
+ html[data-surface=school] .lesson-filters{padding-block:12px;margin-block:16px 0;gap:8px}
+ html[data-surface=school] #lesson-list>article{background:transparent;border-color:var(--campus-border);padding-block:24px}
+ html[data-surface=school] body #lesson-list article h3{font-size:clamp(20px,2vw,28px);line-height:1.45;color:var(--campus-text)}
+ html[data-surface=school] body #lesson-list .lesson-actions>:not(:first-child){background:transparent;color:var(--campus-green);border:1px solid var(--campus-border)}
+ html[data-surface=school] body #lesson-list article :is(.sculpture,.story-art,.sculpture *){animation:none!important}
+ html[data-surface=school] body .intro{background:#123f38;color:#fffefa}
+
+ html[data-surface=school] body .city-sections{gap:8px;padding:8px 0;margin-bottom:16px}
+ html[data-surface=lab] body .reading{border:1px solid var(--campus-border);padding:20px}
+ html[data-surface=lab] body .readings{gap:16px}
+ html[data-surface=lab] .reading .meter i{background:var(--campus-green)}
+ html[data-surface=sectors] .sector-token{background:transparent;color:var(--campus-green);width:24px;height:24px}
+ html[data-surface=sectors] .sector-token svg{fill:none;stroke:currentColor}
+ html[data-surface=sectors] #directory a[aria-current]{box-shadow:none;background:var(--campus-soft)}
+ html[data-surface=sectors] #directory{gap:8px}
+ html[data-surface=sectors] #directory a{border:1px solid transparent;background:transparent;padding:8px 12px;border-radius:10px}
+ html[data-surface=sectors] #directory a:hover{border-color:var(--campus-border);background:var(--campus-card)}
+ html[data-surface=sectors] .introduction{padding-block:32px 16px}
+ html[data-surface=review] .agentSteps{padding:24px;background:var(--campus-bg);color:var(--campus-text);line-height:1.65;border-inline-start:1px solid var(--campus-border)}
+ html[data-surface=review] .agentSteps dt{font-weight:600;color:var(--campus-green)}
+ html[data-surface=review] .agentSteps dd{margin-block:4px 16px}
+ html[data-surface=review] .agentSteps dd:last-child{margin-block-end:0}
+ html[data-surface=review] .nodes button{overflow-wrap:anywhere;padding:8px}
+ html[data-surface=review] .intro{padding-block:32px 16px}
+ html[data-surface=review] #facts strong{font-weight:600}
+ html[data-surface=council] .chart div{gap:8px}
+ html[data-surface=council] .chart b{background:#486860}
+ html[data-surface=council] .chart div+div b{background:#065b50}
+ html[data-surface=council] #trail button{font-weight:500}
+ html[data-surface=council] .title strong{font-size:clamp(26px,3vw,40px)}
+ html[data-surface=field] body>main{margin-block:24px;padding:24px}
+ html[data-surface=field] body>main label{line-height:1.7;margin-block:16px 8px}
+ html[data-surface=field] form :is(input,select,textarea){font-size:16px}
+ html[data-surface=field] td+td{text-align:end}
+ html[data-surface] body :is(.introduction,.teacher-intro,.cover-copy,.intro)>h1:after,html[data-surface] body.field-notebook main>h1:after{width:76px;height:6px;border-radius:0;clip-path:polygon(0 48%,22% 16%,65% 0,100% 42%,95% 93%,54% 71%,11% 82%)}
+}
+@media screen and (max-width:760px){
+ html[data-surface=field] body>main{margin-block:16px;padding:16px}
+ html[data-surface] :is(td,th){padding:8px;overflow-wrap:anywhere}
+ html[data-surface=sectors] #directory a{font-size:13px;padding:8px 2px;background:var(--campus-card);border-color:var(--campus-border);overflow-wrap:anywhere}
+ html[data-surface=sectors] #directory a[aria-current]{border-color:var(--campus-green)}
+ html[data-surface=school] body #lesson-list>article{padding-inline-start:72px}
+ html[data-surface=school] body #lesson-list>article .story-art{width:60px}
+ html[data-surface=school] body .lesson-filters button{padding:8px;font-size:14px}
+ html[data-surface=review] .agentSteps{padding:16px}
+ html[data-surface=review] #liveActions .tools{gap:8px}
+ html[data-surface=review] #liveActions .tools button{font-size:14px;min-height:44px}
+ html[data-surface=review] #liveActions .tools .main{flex-basis:100%}
+ html[data-surface=review] .intro,html[data-surface=sectors] .introduction{padding-block:24px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-surface] :is(button,a,summary,input,select,textarea){transition:none}
+}
+
+@media screen{
+ html[data-surface] body :is(label,summary,button,select,textarea){font-variant-numeric:tabular-nums}
+ html[data-surface] body :is(h1,h2,h3,.title strong){text-wrap:balance}
+ html[data-surface] body dialog::backdrop{background:rgb(15 32 29 / 56%);backdrop-filter:none}
+ html[data-surface] body dialog .close{float:inline-end;display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid var(--campus-border);border-radius:8px;margin:0;padding:0}
+ html[data-surface=school] body dialog>.language-picker{display:inline-flex;align-items:center;margin:0 0 12px}
+ html[data-surface=school] body dialog>.language-picker select{min-height:40px;margin:0;font-size:14px;padding:4px 12px;border-radius:8px}
+ html[data-surface=school] body #panel .teacher-banner h2:after,
+ html[data-surface=council] .title strong:after{
+  content:"";display:block;width:76px;height:6px;background:var(--campus-gold);clip-path:polygon(0 65%,90% 0,100% 50%,14% 100%)
+ }
+ html[data-surface=school] body #panel .teacher-pulse :is(.pulse-source,label,small){color:var(--campus-tone);font-size:14px}
+ html[data-surface=school] body #panel .teacher-pulse .pulse-row{padding-block:12px;border-color:var(--campus-border)}
+ html[data-surface=school] body #panel .pulse-row button{min-height:40px;color:var(--campus-green);border-color:var(--campus-border)}
+ html[data-surface=school] body #panel .teacher-pulse button:hover{border-color:var(--campus-green)}
+ html[data-surface=school] body #panel .lesson-entry>strong{color:var(--campus-green);font-weight:500}
+ html[data-surface=school] body #panel .lesson-entry h3{font-size:24px;margin-block:4px 12px}
+ html[data-surface=school] body #panel .lesson-entry input{font-size:16px;min-height:48px;width:100%}
+ html[data-surface=school] body #panel .lesson-entry form button{width:100%;margin:16px 0 0}
+ html[data-surface=review] .intro,html[data-surface=sectors] .introduction{padding-block:32px 20px}
+ html[data-surface=review] .agentSteps dd{font-size:15px}
+ html[data-surface=review] #liveActions .tools button{box-shadow:none;font-weight:500}
+ html[data-surface=lab] body .cover-copy{padding:32px}
+ html[data-surface=lab] body .cover-copy :is(#startLab,#guideToggle){display:inline-flex;align-items:center;justify-content:center;margin:0 0 8px;vertical-align:middle;border-radius:8px;padding:8px 16px;min-height:48px;font-size:15px}
+ html[data-surface=lab] body .cover-copy #startLab{margin-inline-end:8px}
+ html[data-surface=lab] body .cover-copy #guideToggle{border-color:transparent}
+ html[data-surface=lab] body .cover-copy #guideToggle:hover{border-color:var(--campus-border)}
+ html[data-surface=school] body #panel .teacher-pulse .pulse-practice{background:var(--campus-bg);border-color:var(--campus-border);margin:4px 0;padding:12px}
+ html[data-surface=school] body #panel .teacher-pulse .pulse-practice details{margin:0;border:0;padding:8px;background:transparent}
+ html[data-surface=school] body #panel .teacher-pulse .pulse-practice details+details{border-block-start:1px solid var(--campus-border)}
+ html[data-surface=school] body #panel .teacher-pulse .pulse-practice summary{font-size:15px;font-weight:500}
+ html[data-surface=lab] body .reading{background:var(--campus-bg);border:1px solid var(--campus-border);padding:16px}
+ html[data-surface=sectors] .case-cover{background:var(--campus-bg)}
+ html[data-surface=sectors] #directory a{gap:8px;min-height:44px}
+ html[data-surface=council] .title{padding-block:24px 16px}
+ html[data-surface=council] .title .tools{gap:8px}
+ html[data-surface=council] .title .tools button{min-height:40px;padding:4px 12px;font-size:14px}
+ html[data-surface=council] #trail button{min-height:44px;line-height:1.5}
+ html[data-surface=field] body>main :is(input:not([type=radio],[type=checkbox]),textarea){border-radius:8px}
+}
+@media screen and (max-width:760px){
+ html[data-surface=school] body #panel .pulse-row button{min-height:44px}
+ html[data-surface=school] body #panel .pulse-stats span{font-size:13px;line-height:1.6}
+ html[data-surface=lab] body .cover-copy{padding:20px 16px}
+ html[data-surface=lab] body .cover-copy p{margin-block:12px 16px}
+ html[data-surface=review] .intro,html[data-surface=sectors] .introduction{padding-block:20px 16px}
+ html[data-surface=council] .title{padding-block:16px 8px;gap:12px}
+ html[data-surface=council] .title .tools{width:100%}
+ html[data-surface=council] #trail button{font-size:14px}
+}
