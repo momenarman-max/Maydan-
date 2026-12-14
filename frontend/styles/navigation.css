@@ -1,0 +1,133 @@
+/* Shared destinations on the main site, sector directory and data lab. */
+body a.council-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem 1.05rem;border:1px solid currentColor;border-radius:2rem;color:inherit;text-underline-offset:.25rem;text-decoration:none;font-weight:700}
+body a.council-link:hover{text-decoration:underline}
+body .welcome .council-link{margin:.35rem .25rem;color:inherit}
+body #activity .council-link{margin-block:.65rem;display:flex;width:fit-content}
+.site-nav{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;min-width:0}
+.site-nav a,body .workspace-nav.site-nav a{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:.42rem .75rem;border:1px solid transparent;border-radius:.5rem;background:transparent;color:inherit;font:600 .95rem/1.4 Tahoma,system-ui,sans-serif;text-decoration:none}
+.site-nav a:hover,body .workspace-nav.site-nav a:hover{border-color:#99ae9f}
+.site-nav a[aria-current],body .workspace-nav.site-nav a[aria-current]{background:#e2eddc;border-color:#c8d8c1;color:#194637}
+.site-nav a::before{display:none!important}
+.top:has(.site-nav),header:has(>#labNav){gap:.8rem;flex-wrap:wrap}
+#sectorNav,#labNav{flex:1}
+.console-heading,.teacher-paths{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}.console-heading{justify-content:space-between}
+#caseBack{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:.4rem;padding:.25rem .6rem;cursor:pointer}
+body:has(#entryRoutes){--route-ink:#183d35;--route-muted:#466256;--route-line:#cbd5c6;--route-surface:#fffef8;--route-paper:#f5f6ef;--route-leaf:#165348;background:var(--route-paper);color:var(--route-ink)}
+body:has(#entryRoutes)>header,body:has(#entryRoutes) .workspace-nav{background:var(--route-surface);border-color:var(--route-line)}
+body:has(#entryRoutes)>main{padding-top:clamp(1.1rem,3vw,2rem)}
+body:has(#entryRoutes) .brand,body:has(#entryRoutes) .city-heading h1,body:has(#entryRoutes) #lessons h2{color:var(--route-ink)}
+.welcome{padding:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;border-radius:1rem;background:#153e36;color:white;isolation:isolate}
+.welcome-copy{padding:clamp(1.7rem,4vw,3.9rem);align-self:center}
+.welcome h1,.teaching-space h1,body #lessons>h1{font:750 clamp(2.15rem,4.5vw,3.65rem)/1.16 Tahoma,system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+.welcome p{font-size:1.06rem;line-height:1.75;margin:1rem 0 1.4rem;color:#f1f4e9;max-width:42ch}
+.welcome>img{display:block;width:100%;height:100%;min-height:16rem;max-height:25rem;object-fit:cover}
+body .route-primary{display:inline-block;color:#163d31;background:#deef9c;border:1px solid transparent;border-radius:.5rem;padding:.65rem 1.1rem;text-decoration:none;font:700 1rem/1.5 Tahoma,system-ui,sans-serif;cursor:pointer}
+.entry-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2rem}
+.entry-routes a{display:block;padding:1.3rem 1.4rem;border-radius:.6rem;border:1px solid var(--route-line);border-top:3px solid var(--route-leaf);text-decoration:none;background:var(--route-surface);color:var(--route-ink)}
+.entry-routes a:hover,.tool-rows :is(a,button):hover{border-color:var(--route-leaf)}
+.entry-routes h2{font:700 1.35rem/1.45 Tahoma,system-ui,sans-serif;margin:0 0 .4rem;color:inherit}.entry-routes p,.teacher-intro p{margin:0;color:var(--route-muted);line-height:1.65}
+.teacher-intro{border-inline-start:5px solid var(--route-leaf);padding:1.35rem clamp(1.25rem,3vw,2.4rem);background:var(--route-surface);border-radius:.45rem}
+.teacher-intro p{margin:.8rem 0 1.1rem}.teacher-paths a,.workspace-extra a,.city-data-links a{color:var(--route-ink);text-underline-offset:.22em}
+.teaching-space>h2{font-size:1.3rem;margin:1.65rem 0 .75rem}
+.tool-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.tool-rows a,.tool-rows button{cursor:pointer;background:var(--route-surface);color:var(--route-ink);border:1px solid var(--route-line);border-radius:.45rem;padding:.95rem;text-decoration:none;font:600 1rem/1.5 Tahoma,system-ui,sans-serif;text-align:start}
+.workspace-extra{margin:1rem 0 1.5rem;border-block:1px solid var(--route-line);padding:.7rem 0}.workspace-extra summary{font-weight:700;cursor:pointer}.workspace-extra #studentResources{display:flex;gap:.75rem 1.35rem;flex-wrap:wrap;padding:.65rem 0}
+body #lessons #student-actions{margin:.9rem 0;justify-content:flex-start}body #lessons>h2{font-size:1.55rem}
+body:has(#entryRoutes) .city-heading{padding-top:0}body:has(#entryRoutes) .story-footer{background:#173e35;color:#fff;gap:1.2rem;padding-block:1.4rem}
+body:has(#entryRoutes) .story-footer a:first-child{font-size:1.1rem;font-weight:700;text-decoration:none}
+html[data-theme=dark] body:has(#entryRoutes){--route-ink:#edf4e8;--route-muted:#c0d2c2;--route-line:#526b5a;--route-surface:#21352b;--route-paper:#17261f;--route-leaf:#acd3aa}
+html[data-theme=dark] .site-nav a[aria-current]{background:#314f41;color:#f0f5e9;border-color:#6b8a79}
+@media(max-width:800px){
+ body>header .workspace-nav.site-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .top:has(.site-nav),header:has(>#labNav){padding-block:.45rem}.top #sectorNav,header #labNav{order:3;flex:1 0 100%}
+ .site-nav a,body .workspace-nav.site-nav a{padding:.38rem .45rem;font-size:.89rem}
+ .entry-routes{gap:.55rem}.entry-routes a{padding:.85rem}.entry-routes h2{font-size:1.15rem}
+}
+@media(max-width:600px){
+ .welcome{grid-template-columns:1fr}.welcome-copy{padding:1.35rem}.welcome>img{grid-row:1;height:clamp(6rem,24vw,8rem);min-height:0;object-position:50% 48%}
+ .welcome h1{font-size:2rem}.welcome p{margin:.4rem 0 .8rem;font-size:1rem}.entry-routes{grid-template-columns:1fr;margin-block: .8rem 1.5rem}.entry-routes a{border-top:1px solid var(--route-line);border-inline-start:3px solid var(--route-leaf)}
+ .entry-routes h2{margin-bottom:.1rem}.tool-rows{grid-template-columns:1fr}.top .site-nav,header #labNav{justify-content:space-evenly}
+}
+@media print{.site-nav,#caseBack{display:none}}
+
+/* On arrival, the introduction and three paths carry all navigation. */
+body.landing header #mainNav,body.landing header .user{display:none}
+body.landing header .theme-choice{margin-inline-start:auto}
+body.landing .welcome{background:#e7f2ed;color:#163e36;border:1px solid #c7ded2;border-radius:1.4rem}
+body.landing .welcome p{color:#365951}
+body.landing .welcome .route-primary{background:#12604d;color:white}
+body.landing .entry-routes a{background:white;color:#193e36}
+body.landing .entry-routes p{color:#435f57}
+body.landing .entry-routes a:hover{background:#eff8f3}
+body .site-nav a:focus-visible,body.landing main a:focus-visible{outline:3px solid #a05a17;outline-offset:3px}
+
+/* A field-guide cover and shared navigation for the classroom and sector directory. */
+.atlas-menu{display:none}
+body.landing .welcome{background:#f7f2e7;color:#303e34;border:0;border-block:1px solid #cbbda5;border-radius:0;padding:clamp(1rem,3vw,2.5rem) 0;gap:clamp(1rem,3vw,3rem)}
+body.landing .welcome h1{font-family:Georgia,'Traditional Arabic',serif;font-size:clamp(2.6rem,5vw,5rem);line-height:1.23}
+body.landing .welcome-copy{padding:clamp(1rem,3vw,3rem)}
+body.landing .welcome .route-primary{background:#344b3b;border-radius:2rem;padding-inline:1.6rem}
+.atlas-photo{position:relative;margin:0;align-self:stretch;min-height:17rem}
+.atlas-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:48% 48% .3rem .3rem}
+.atlas-photo figcaption{position:absolute;bottom:1rem;inset-inline-start:1rem}
+.atlas-photo a{display:block;color:#27392e;background:#fffaf0;padding:.5rem 1rem;border-radius:2rem;text-underline-offset:.25em}
+body.landing .entry-routes a{border:0;border-block-start:2px solid #9e8465;border-radius:0;background:transparent}
+html:not([data-theme=dark]) body.landing{background:#f7f2e7}
+body .site-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.35em}
+@media(max-width:800px){
+ body header:has(.atlas-menu),body header .top:has(.atlas-menu){height:auto;min-height:3.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+ body header .atlas-menu{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid #998d76;border-radius:2rem;padding:.35rem 1rem;background:#fffaf0;color:#303e34;font:600 1rem Tahoma,sans-serif;cursor:pointer}
+ body header nav.site-nav:not(.menu-open){display:none!important}
+ body header nav.site-nav.menu-open,body.landing header #mainNav.menu-open{display:flex;order:10;flex:1 0 100%;flex-wrap:wrap;justify-content:start;padding:.6rem 0}
+ body.landing .atlas-photo{min-height:13rem;grid-row:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .introduction,.teacher-intro,.city-heading{animation:atlas-arrival .19s ease-out}
+ .entry-routes a,.site-nav a{transition:background-color .18s}
+ .atlas-photo{animation:atlas-arrival .4s ease-out}
+ @keyframes atlas-arrival{from{opacity:.55;transform:translateY(.6rem)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Carry the atlas typography and paper palette through the learning spaces. */
+html:not([data-theme=dark]) body:has(#directory),
+html:not([data-theme=dark]) body:has(#workbench),
+html:not([data-theme=dark]) body:has(#entryRoutes),
+html:not([data-theme=dark]) body.field-notebook{
+ --paper:#f7f2e7;--route-paper:#f7f2e7;--route-line:#d3c5b2;
+ --selected:#ede5d5;--line:#d3c5b2;--ink:#303e34;background:#f7f2e7
+}
+body :is(.introduction,.cover-copy,.teacher-intro,.city-heading,.cover) :is(h1,h2),
+body #lessons>h1,.field-notebook h1{font-family:Georgia,'Traditional Arabic',serif;line-height:1.3}
+body:has(#directory) .workspace{overflow:clip}
+body:has(#directory) .case-cover img{border-start-start-radius:52%}
+body:has(#directory) #directory a[aria-current]{font-weight:bold}
+body:has(#directory) .console-heading{position:sticky;top:0;z-index:3;background:var(--card);padding:.6rem;border-block-end:1px solid var(--line)}
+body:has(#directory) #caseBack{background:var(--ink);color:var(--card);min-height:44px;padding:.45rem 1rem;border-radius:2rem}
+.field-notebook main>a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em}
+@media(max-width:600px){
+ body:has(#directory) .console-heading{gap:.3rem}
+ body:has(#directory) .console-heading h3{font-size:1rem}
+ body:has(#directory) #directory a{min-height:44px}
+}
+body.landing .entry-routes a{color:var(--route-ink)}
+body.landing .entry-routes p{color:var(--route-muted)}
+body.landing .entry-routes a:is(:hover,:focus-visible){background:var(--route-surface)}
+body:has(#directory) .step h3{color:var(--ink)}
+html[data-theme=dark] body:has(#directory) code{color:#b6dfca}
+html[data-theme=dark] body.landing .atlas-photo a{color:#27392e;background:#fffaf0}
+html:not([data-theme=dark]) body>header .language-picker{color:#526050}
+#institutionRoutes{margin-block:1rem 2rem;color:var(--route-ink)}
+#institutionRoutes nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem}
+#institutionRoutes a{display:grid;gap:.2rem;padding:.7rem 1rem;background:var(--route-surface);color:var(--route-ink);border:1px solid var(--route-line);border-radius:.5rem;text-decoration:none}
+#institutionRoutes a span{color:var(--route-muted)}
+#institutionRoutes a:is(:hover,:focus-visible) strong{text-decoration:underline}
+@media(max-width:600px){
+ body.landing .welcome{grid-template-columns:minmax(0,1fr);gap:.5rem;padding:.75rem 0}
+ body.landing .welcome .atlas-photo{min-height:7rem;grid-row:auto}
+ body.landing .atlas-photo img{border-radius:.7rem;object-position:50% 52%}
+ #institutionRoutes nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #institutionRoutes a{padding:.6rem;overflow-wrap:anywhere}
+}
+
+.atlas-menu:focus-visible{outline:3px solid currentColor;outline-offset:3px}

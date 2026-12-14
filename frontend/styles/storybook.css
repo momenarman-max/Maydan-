@@ -1,0 +1,58 @@
+:root{--color-eager-green:#58cc02;--color-storybook-green:#d7ffb8;--color-spark-blue:#1cb0f6;--color-fresh-leaf:#a5ed6e;--color-night-ink:#000437;--color-paper-white:#fff;--color-charcoal:#4b4b4b;--color-pencil-gray:#777;--color-faded-gray:#afafaf;--ink:#4b4b4b;--paper:#fff;--line:#dedede;--lime:#d7ffb8;--font-feather:'Nunito Black','Arial Rounded MT Bold','Segoe UI',Tahoma,sans-serif;--font-duolingo-sans:'Nunito Sans','Segoe UI',Tahoma,sans-serif}
+body{font:500 17px/1.47 var(--font-duolingo-sans);background:white;color:var(--ink)}
+body>header{position:sticky;top:0;z-index:4;min-height:76px;height:auto;gap:24px;padding:12px max(4vw,calc((100vw - 1200px)/2));background:white;color:var(--ink);border-bottom:2px solid #ededed}.brand{color:#397c0d;white-space:nowrap}.brand-icon{border-radius:12px}
+body>main{max-width:1200px;padding:0 32px 64px}
+body .workspace-nav,body .city-sections,body .teacher-sections{gap:8px;flex-wrap:wrap;background:white}
+body .workspace-nav :is(a,.teacher),body .city-sections a,body .teacher-sections button,body .lesson-filters button,body .language-picker select{background:white;color:var(--ink);border:2px solid #dedede;border-radius:12px;font:700 15px/1.33 var(--font-duolingo-sans);padding:10px 14px}
+body .workspace-nav a[aria-current],body .city-sections a[aria-current],body .teacher-sections button[aria-pressed=true],body .lesson-filters button[aria-pressed=true]{background:#d7ffb8;color:#264700;border-color:#87c94c}
+body .student-cover,.role-doors>section{display:flex;align-items:center;justify-content:space-evenly;gap:32px;min-height:clamp(440px,69vh,800px);background:white;color:var(--ink);box-shadow:none;border:0;border-radius:0;margin:0;padding:40px 0}
+body .student-cover>div,.role-doors>section>div{width:min(100%,480px);padding:0;border:0}
+body .student-cover h1{font:700 clamp(32px,3vw,42px)/1.2 var(--font-duolingo-sans);color:var(--ink)}
+body .student-cover p,.role-doors p{font-size:17px;line-height:1.47;color:#696969;margin:16px 0 24px}
+.story-art{width:min(40%,390px);height:auto;flex:none;display:block}.role-doors>section{border-top:2px solid #eee}.role-doors>section:nth-child(odd){flex-direction:row-reverse}
+.role-doors h2,body #lessons>h2,body .city-heading h1{font:700 clamp(48px,5vw,64px)/1.2 var(--font-feather);color:#58cc02;letter-spacing:-.02em}
+body #student-actions .choose-activity,body .story-link,body #lesson-list .lesson-actions>button:first-child{display:inline-block;background:#58cc02;color:#173200;border:2px solid #58cc02;padding:12px 20px;border-radius:12px;font-weight:700;margin:0}
+body #student-actions button,body .story-back,body #lesson-list .lesson-actions>:not(:first-child){color:#006b9c;border:2px solid #afafaf;background:white;border-radius:12px;padding:9px 14px;font-weight:700;margin:0}
+body #student-actions{display:flex;gap:12px;flex-wrap:wrap}body .story-back{display:inline-block;margin:0 0 24px}
+body #lesson-list{display:flex;flex-direction:column;gap:0}body #lesson-list>article{padding:22px 0;padding-inline-start:clamp(110px,16vw,190px);min-height:156px;border:0;border-bottom:2px solid #eee;border-radius:0;background:white;box-shadow:none;display:block}
+body #lesson-list>article .story-art{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:clamp(96px,15vw,168px);max-height:144px}
+body #lesson-list>article .activity-photo{display:none}body #lesson-list article h3{font-size:clamp(22px,2.4vw,32px);color:var(--ink);margin:6px 0}
+body #lesson-list .lesson-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-block-start:12px}
+body #lesson-list .lesson-actions>:is(button,a){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;width:auto;line-height:1.3;font:inherit;font-weight:700;text-decoration:none;padding:8px 13px;margin:0}body #lesson-list article .power-entry{display:inline-block}
+body .city-heading{padding-top:40px}body .hero,body .power-intro,body .next-lesson,body .replay-scene,body .lesson-sheet{background:white;color:var(--ink);border:2px solid #ddd;border-radius:12px;box-shadow:none}
+body .intro :is(h2,small,p){color:#4b4b4b}body .intro em{color:#58cc02}body .intro :is(a,summary,.outline){color:#006b9c}
+body dialog{background:white;color:#4b4b4b;border:2px solid #afafaf;border-radius:16px;box-shadow:none}body dialog::backdrop{background:rgb(0 4 55/.35);backdrop-filter:none}
+body :where(button,select,input,textarea),body dialog :is(button,input,select,textarea){border-radius:12px}body dialog :is(input,select,textarea){border:2px solid #afafaf;background:white;color:#4b4b4b}
+body .power-devices article,body .next-progress div,body .hebron-output article{border:2px solid #ddd;border-radius:12px;background:white;color:#4b4b4b;box-shadow:none}
+.story-footer{background:#58cc02;color:#183500;padding:48px max(5vw,calc((100vw - 1136px)/2));display:flex;align-items:center;gap:24px;flex-wrap:wrap}.story-footer strong{font-size:22px}.story-footer a{text-decoration:underline;text-underline-offset:4px}
+body [hidden]{display:none!important}:focus-visible{outline:3px solid #0076ab!important;outline-offset:3px}
+@media(max-width:760px){body>header{position:static;gap:10px;padding:12px 16px}body>main{padding:0 18px 48px}.workspace-nav{width:100%;justify-content:center}body .workspace-nav :is(a,.teacher){padding:8px;font-size:14px}body .student-cover,.role-doors>section,.role-doors>section:nth-child(odd){flex-direction:column-reverse;align-items:center;text-align:center;min-height:0;gap:8px;padding:32px 0 44px}.story-art{width:min(60vw,220px)}#student-actions{justify-content:center}body #lesson-list>article{padding-inline-start:86px}body #lesson-list>article .story-art{width:82px}.story-footer{gap:16px}.role-doors h2{font-size:42px}}
+@media print{.story-footer{display:none}}
+body #student-actions .outline{color:#006b9c;background:white;border:2px solid #afafaf}body>header .language-picker{color:#777}body #lessons #student-actions{justify-content:flex-start;margin-block:16px 28px}body dialog:has(.teacher-sections){width:min(840px,96vw)}body dialog .teacher-sections{padding:8px;border:2px solid #ddd;border-radius:12px}body dialog .teacher-sections button{flex:1 1 auto}
+.subject-tabs,.concept-choices{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.subject-tabs button,.concept-choices button{background:white;color:#4b4b4b;border:2px solid #ccc}.subject-tabs button[aria-pressed=true],.concept-choices button[aria-pressed=true]{background:#d7ffb8;border-color:#79b73e;color:#284a12}.subject-lesson{line-height:1.6}.subject-lesson h4{margin:16px 0 4px;font-size:18px}.subject-lesson .worked-example{border-inline-start:5px solid #58cc02;background:#f5fbed;padding:12px 16px;margin:16px 0;border-radius:12px}.worked-example h4{margin-top:0}.subject-lesson fieldset{margin:16px 0;border:2px solid #ddd;border-radius:12px;padding:16px;min-width:0}.subject-lesson .story-link{margin-top:16px}.subject-lesson button{white-space:normal}.subject-lesson [role=status]:empty{display:none}
+
+/* Each plane shares the original illustration's viewBox and its registration. */
+.reader-scene{position:relative;aspect-ratio:340/270;perspective:720px;perspective-origin:50% 55%;pointer-events:none}
+.reader-turn,.reader-layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reader-turn{transform-style:preserve-3d;transform-origin:50% 80%}
+.reader-stars{transform:translateZ(-19px)}
+.reader-back{transform:translateZ(-7px)}
+.reader-face{transform:translateZ(7px)}
+.reader-book{transform:translateZ(16px);transform-origin:51% 69%}
+.reader-ground{transform-origin:50% 92%}
+
+
+
+
+
+/* Stage, rim and raised details stay aligned at both catalogue icon sizes. */
+.sculpture{position:relative;aspect-ratio:340/270;perspective:540px;pointer-events:none;--art-depth:clamp(3px,.45vw,7px);--art-phase:0s}
+.sculpture-turn,.sculpture-layer{position:absolute;inset:0;display:block;width:100%;height:100%}
+.sculpture-turn{transform-style:preserve-3d;transform-origin:50% 58%}
+.sculpture-stars{transform:translateZ(calc(-2 * var(--art-depth)))}
+.sculpture-rim{transform:translateZ(calc(-1 * var(--art-depth)))}
+.sculpture-rim [fill]:not([fill=none]){fill:#45495d}
+.sculpture-detail{transform:translateZ(var(--art-depth))}
+.sculpture-shadow{transform-origin:50% 88%}
+#lesson-list article:nth-child(3n+2) .sculpture,.role-doors section:nth-child(2) .sculpture{--art-phase:-1.8s}
+#lesson-list article:nth-child(3n) .sculpture{--art-phase:-3.7s}
