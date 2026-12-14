@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر مياه بيت لحم والخليل</title><link rel="stylesheet" href="/paper.css">
+<style>
+body{margin:0;background:#eef3eb;color:#182d25;font:1.1rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:2rem 1rem}h1{line-height:1.2}section,form{background:#fff;border:1px solid #879c91;border-radius:1rem;padding:1.2rem;margin:1rem 0}dl{display:grid;grid-template-columns:1fr auto;gap:.5rem}dd{font-weight:700}label{display:block;margin:.8rem 0}input,select,button{font:inherit;max-width:100%;box-sizing:border-box;padding:.45rem;border-radius:.4rem}input,select{display:block;width:100%}button{cursor:pointer}a{color:#165844}output{display:block;font-weight:700}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#16231d;color:#edf4ec}html[data-theme=dark] :is(section,form){background:#20332a}html[data-theme=dark] a{color:#a5dfff}[hidden]{display:none!important}
+</style><link rel="stylesheet" href="/navigation.css"></head><body class="field-notebook"><main>
+<a href="/#lessons" data-word="studentSpace">مساحة الطالب</a> · <a href="/?study=student" data-word="back">تجربة المياه</a><h1 data-word="title">ميزان المياه في بيت لحم والخليل</h1>
+<p data-word="intro">بيانات تزويد القطاع المنزلي لعام 2023. يجمع المصدر المحافظتين لاشتراكهما في نظام التزويد.</p>
+<section><dl><dt data-word="supply">المياه المزوّدة</dt><dd>36.3</dd><dt data-word="use">المياه المستهلكة</dt><dd>24.2</dd></dl>
+<p data-word="unit">الوحدة للقيمتين مليون متر مكعّب في السنة.</p><a href="https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/water-E9-2023.htm" data-word="source">المصدر · الجهاز المركزي للإحصاء الفلسطيني، جدول المياه 2023</a></section>
+<p id="ready" role="status"></p>
+<form id="work"><fieldset><legend data-word="exercise">احسب فاقد المياه</legend>
+<label><span data-word="loss">كم يبلغ الفرق بين التزويد والاستهلاك، بمليون م³؟</span><input name="loss" required inputmode="decimal"></label>
+<label><span data-word="share">كم تبلغ نسبة الفاقد من التزويد؟ قرّب إلى منزلة عشرية.</span><input name="share" required inputmode="decimal"></label>
+<label><span data-word="mode">مكان تسليم النتيجة</span><select name="mode"><option value="demo" data-word="demo">تجربة عامة بلا سجلّ صفّي</option><option value="class" data-word="classroom">لوحة صفّي برمز تجربة المياه</option></select></label>
+<label id="code-box" hidden><span data-word="code">رمز تجربة المياه الخاص</span><input name="code" type="password" autocomplete="off" maxlength="80"></label>
+<p data-word="privacy">عند التسليم تُحفَظ الإجابة على هذا الجهاز حتى يؤكّد الخادم وصولها. في وضع الصف يُحفظ الرمز مؤقتًا معها.</p>
+<button data-word="submit">سلّم الإجابة</button></fieldset></form>
+<output id="result" aria-live="polite"></output><button id="again" hidden data-word="again">ابدأ محاولة جديدة</button>
+</main><script src="/water-delivery.js"></script><script src="/water-field.js"></script></body></html>
