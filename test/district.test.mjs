@@ -43,6 +43,7 @@ test('Live group permissions, duplicate retries, different teachers and closure'
   const {data:{code}}=await post({action:'open',key:'water'},'a');
   const row={action:'share',id:'a12345678abc',code,key:'water',first:true,last:false,repeat:true};
   assert.equal((await post({...row,name:'unexpected'})).status,400);
+  assert.equal((await post({...row,key:'energy'})).status,400);
   await Promise.all([post(row),post(row),post({...row,id:'f12345678abc'})]);
   assert.equal((await post({action:'read',code})).status,403);
   assert.equal((await post({action:'read',code},'b')).status,403);
