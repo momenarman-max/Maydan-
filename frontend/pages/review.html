@@ -1,0 +1,41 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَيْدان | الوكلاء وسجلّ التعاون</title><link rel="stylesheet" href="review.css"></head>
+<body>
+<main>
+<section id="live" hidden>
+ <div class="row intro"><div><small>الوكلاء الخمسة</small><h1>كيف تتغيّر المهمّة مع إجابتك؟</h1></div>
+ <label>بيانات النشاط<select id="channel"></select></label></div>
+ <div class="row" id="liveActions"><span id="origin"></span><div class="tools">
+ <button id="newTeam">أعد الجولة</button><button id="badTeam">جرّب رسالة ناقصة</button>
+ <button id="syncTeam" class="main">زامن مع المركز</button></div></div>
+ <article id="teamRun"></article>
+ <article id="delivery">
+ <div class="row"><h2>مطابقة سجلّ القطاع مع التعليم</h2><button id="saveAudit">نزّل سجلّ التبادل</button></div>
+ <p id="hubNote" role="status"></p>
+ <div id="checks"></div>
+ <div class="row"><label>افتح رسالة القطاع أو ملفي المقارنة بصيغة JSON<input type="file" multiple accept=".json" id="senderCopy"></label>
+ <button id="repeatSync" hidden>أعد محاولة التسليم</button><button id="checkReturn" hidden>حدّث ردّ الطاقة</button></div>
+ <small>استخدم رسائل تجريبية فقط. تبقى إجابات الطالب على هذا الجهاز. تُطابق بصمة كل رسالة مع السجلّ، ولا تثبت المطابقة هوية صاحب الملف.</small>
+ </article>
+<details id="proof">
+<summary>سجلّ التعاون · <span id="archiveName"></span></summary>
+<div class="row"><h2>من قراءة المدينة إلى قرار الصفّ</h2><a class="go" id="council" href="council.html">ناقش الحالة في المجلس</a></div>
+<div id="facts"></div>
+<aside>هذه نتائج اختبار سابق للقطاع المختار. راجع مطابقة الجولة الحالية في القسم أعلاه. الاعتماد المشترك مع فرق القطاعات ما زال مفتوحًا.</aside>
+<div id="proofBody"></div>
+</details>
+</section>
+<section id="student" hidden>
+<div class="row intro"><div><small>متابعة التعليم　 /　 بيانات تدريبية فقط</small><h1>أيّ مادة تحتاج دعمًا؟</h1></div>
+<button id="print" class="main">اطبع تقرير التقدّم</button></div>
+<div id="profiles" class="row noprint">
+<nav><button data-pupil="adam">آدم · مادتان</button><button data-pupil="lina">لينا · قياس ناقص</button></nav>
+<form id="lookup"><label>رمز تدريبي من D000 إلى D999<input id="code" pattern="D[0-9]{3}" value="D001" dir="ltr" maxlength="4" required></label><button>فتح سجلّ المعلّم</button><a id="devTeacher" href="/dev/training" hidden>دخول المعلّم المحلي</a></form>
+</div>
+<aside id="access"></aside>
+<div id="record"></div><p id="status" role="status"></p>
+</section>
+<footer>مَيْدان　 /　 الخليل، فلسطين　 ·　 محاكاة تعليمية ببيانات اصطناعية</footer>
+</main>
+<script src="progress-rules.js"></script><script src="review.js" defer></script>
+</body></html>
