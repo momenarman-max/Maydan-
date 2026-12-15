@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174940">
+  <title>التعاون مع القطاعات | مَيْدان</title>
+  <link rel="icon" href="madinati-tab-32.png"><link rel="stylesheet" href="sectors.css">
+  <link rel="stylesheet" href="navigation.css"><script defer src="sector-cases.js"></script><script defer src="sectors.js"></script>
+</head>
+<body>
+<header><div class="top"><a id="home" href="index.html#home">مَيْدان</a><select id="language" aria-label="لغة الواجهة"><option value="ar">العربية</option><option value="en">English</option><option value="uk">Українська</option></select></div></header>
+<main>
+  <div class="introduction"><h1 id="title">التعاون مع القطاعات</h1><p id="intro">اختر قطاعًا وشاهد كيف يستخدم الطالب بياناته في درس.</p><a class="labEntry" id="fullLab" href="education-v8.html"></a></div>
+  <details id="institutions" lang="ar" dir="rtl"><summary>اختر مدرسة أو جامعة في الخليل</summary>
+<p>اختر مؤسسة لعرض نشاطها وبياناته التدريبية.</p>
+<label for="institutionChoice">المؤسسة التعليمية</label>
+<select id="institutionChoice"><option value="">اختر مؤسسة</option><optgroup label="مدرستان"><option value="26111016">مدرسة وداد ناصر الدين الثانوية للبنات</option><option value="26111066">مدرسة الحسين بن علي الثانوية للبنين</option></optgroup><optgroup label="جامعات وكليات"><option value="hu">جامعة الخليل</option><option value="ppu">جامعة بوليتكنك فلسطين</option><option value="smart">الكلية الذكية الجامعية للتعليم الحديث</option><option value="qou">جامعة القدس المفتوحة · فرع الخليل</option></optgroup>
+</select>
+<section id="institutionActivity" hidden>
+<div id="institutionCaseChoices"><label for="institutionCase">اختر النشاط</label><select id="institutionCase"></select></div>
+<h3 id="institutionCaseHeading"></h3><p id="institutionPartner"></p><button type="button" class="primary" id="institutionRun">ابدأ النشاط</button>
+<details id="institutionAgents"><summary>دور الوكلاء الخمسة</summary><ol id="institutionTrace"></ol><p id="institutionSource" dir="ltr"></p></details></section>
+<details><summary>مصادر الأسماء ونطاق الدليل</summary><p><a href="https://eschool.edu.ps/hebron">مديرية التربية</a> · <a href="https://www.moe.edu.ps/c/30109">مدرسة الحسين بن علي</a> · <a href="https://www.hebron.edu/">جامعة الخليل</a> · <a href="https://polytechnic.ps/p/ar/about/PPU-Sites">بوليتكنك فلسطين</a> · <a href="https://sume.edu.ps/">الكلية الذكية</a> · <a href="https://www.qou.edu/ar/branchIndex.do?center=01500&amp;pSecId=14">القدس المفتوحة</a></p></details></details>
+  <div class="layout">
+    <aside><h2 id="directoryTitle">قطاعات المدينة</h2><nav id="directory" aria-labelledby="directoryTitle"></nav><details class="scenario-index"><summary id="indexTitle"></summary><nav id="scenarioIndex" aria-labelledby="indexTitle"></nav></details></aside>
+    <section class="workspace" aria-labelledby="caseTitle">
+      <div class="case-cover"><img id="scene" alt=""><div class="cover-copy"><p id="caseContext"></p><h2 id="caseTitle"></h2></div></div>
+      <nav id="caseChoices" aria-label="حالات القطاع" hidden></nav>
+      <div class="case-body"><div id="steps"></div><div class="actions"><button type="button" id="run" class="primary" aria-controls="console"></button></div><section id="console" hidden aria-labelledby="consoleTitle"><div class="console-heading"><h3 id="consoleTitle" tabindex="-1"></h3><button type="button" id="caseBack"></button></div><iframe id="labFrame" title="نشاط التعليم" referrerpolicy="same-origin"></iframe></section>
+      <details id="caseEvidence" class="case-evidence"><summary id="evidenceToggle"></summary><div id="evidenceBody" aria-live="polite"></div><nav id="evidenceDownloads"></nav></details>
+      <details id="exchange"><summary id="exchangeTitle"></summary><div id="route" dir="ltr"></div><div id="recovery"></div><div class="actions"><button type="button" id="reject" class="secondary" aria-controls="console"></button><button type="button" id="journey" class="secondary" aria-controls="console"></button><button type="button" id="files" class="secondary" aria-controls="console"></button></div><p id="origin"></p><p id="receipt"></p><code id="eventType" dir="ltr"></code></details></div>
+    </section>
+  </div>
+</main></body></html>

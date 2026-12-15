@@ -1,0 +1,39 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133f38">
+<title>مجلس الخليل ٢٠٣٠ | مَيْدان</title>
+<link rel="stylesheet" href="council.css">
+</head>
+<body>
+<header><div class="wrap line">
+ <a id="brand" href="index.html#home"><span aria-hidden="true">◒</span> مَيْدان</a>
+
+</div></header>
+<main class="wrap">
+<div class="line title"><strong>مجلس الخليل <bdi>٢٠٣٠</bdi></strong><label>ملفّ النقاش <select id="sector"></select></label><div class="tools"><button id="guide">دليل المعلّم</button><button id="reset">جولة جديدة</button></div></div>
+<nav id="trail" aria-label="خطوات القرار"></nav>
+<div id="stage" tabindex="-1"></div>
+<footer class="line"><span id="storage"></span><a id="return">افتح نشاط القطاع</a></footer>
+</main>
+<dialog id="info" aria-labelledby="dialogTitle"><form method="dialog"><button aria-label="إغلاق">×</button></form>
+<h2 id="dialogTitle">دليل المعلّم</h2>
+<div id="instructions">
+<p>ابدأ بتصويت فردي. اطلب من الطالب أن يقرأ الدليل بصوت مرتفع قبل أن يكشف ما تغيّر.</p>
+<ol>
+<li><b>دقيقتان للقراءة.</b> ما الذي قِيس؟ ما التفسير الآخر؟ اطلب من الطالب تحديد وحدة أو وقت أو مرجع.</li>
+<li><b>خمس دقائق للمقارنة.</b> في الطاقة جرّب «بثّ مشترك» ثم «ازدحام رقمي». ثبّت سقف الشبكة عند ١٥٠. ناقش من قد يفوته الدرس إن قُسّم الموعد.</li>
+<li><b>ثلاث دقائق للدفاع عن القرار.</b> خذ أول اختيار قبل فتح المستجدّ. اطلب تفسير التغيير أو الثبات برقم وشرط، ثم اطبع المحضر.</li>
+<li><b>بعد يومين.</b> أعطِ الطالب ملفًا آخر دون تلميح. احتفظ بنتيجة كل سؤال قبل التصحيح. سجّل الغياب منفصلًا عن الإجابة الخاطئة.</li>
+</ol>
+<h3>كيف تراجع المحضر؟</h3>
+<p>امنح نقطة لكل عنصر ظهر في تعليل الطالب، من أربع نقاط. هل ذكر دليلًا صحيحًا؟ هل ميّز التفسير عن القياس؟ هل قارن بديلين وأثرهما على الناس؟ هل حدّد متى يراجع قراره؟ يراجع المعلّم النص بنفسه.</p>
+<p>يمكن بدء جولة نظيفة لطالب آخر بعد حفظ محضر الطالب الحالي. لا تُدخل أسماء أو معلومات شخصية.</p>
+<a id="teacherLink" href="index.html#teaching">مساحة المعلّم</a>
+</div>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle"><h2 id="resetTitle">نبدأ من جديد؟</h2><p>ستُمسح إجابات هذا الملف في علامة التبويب هذه فقط.</p><form method="dialog" class="tools"><button value="cancel">إلغاء</button><button value="reset" class="primary">ابدأ جولة جديدة</button></form></dialog>
+<script type="module" src="council.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0",
+  "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+  "message_type": "event",
+  "source_module": "agriculture",
+  "source_agent_id": "agriculture.yield-prediction",
+  "target_module": "education",
+  "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+  "timestamp": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-city-learning",
+  "payload": {
+    "dataset_id": "DATA-DEMO-01",
+    "zone_id": "ZONE-DEMO-01",
+    "harvest_kg": 30,
+    "window_start": "2026-12-05T10:00:00+02:00",
+    "window_end": "2026-12-05T10:52:00+02:00",
+    "source_ref": "FIX-MAP-01",
+    "data_kind": "forecast"
+  },
+  "relationship_id": "R25",
+  "event_type": "agriculture.harvest.summary"
+}

@@ -1,0 +1,3150 @@
+{
+  "environment": "local mock Hub",
+  "clock": "2026-12-05T10:42:00+02:00",
+  "scenarios": [
+    "SCN-harvest-market",
+    "SCN-city-learning",
+    "SCN-energy-learning",
+    "SCN-waste-learning"
+  ],
+  "agents": [
+    {
+      "agent_id": "education.city-data",
+      "module_id": "education",
+      "display_name": "ED1 city-data",
+      "role": "Validate city readings"
+    },
+    {
+      "agent_id": "education.curriculum",
+      "module_id": "education",
+      "display_name": "ED2 curriculum",
+      "role": "Define learning skills"
+    },
+    {
+      "agent_id": "education.activity-design",
+      "module_id": "education",
+      "display_name": "ED3 activity-design",
+      "role": "Design activities"
+    },
+    {
+      "agent_id": "education.guidance",
+      "module_id": "education",
+      "display_name": "ED4 guidance",
+      "role": "Guide practice"
+    },
+    {
+      "agent_id": "education.assessment",
+      "module_id": "education",
+      "display_name": "ED5 assessment",
+      "role": "Assess learning"
+    }
+  ],
+  "links": [
+    {
+      "relationship_id": "R25",
+      "accepted": [
+        "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+        "6c5e1220-2da2-4644-8978-55576f89740c"
+      ],
+      "rejected": [
+        {
+          "message_id": "e9f05688-dda4-4dfe-b7bc-0828193f4d14",
+          "code": "INVALID_MESSAGE"
+        },
+        {
+          "message_id": "07116761-0b2c-412a-9b16-8b3864ed3700",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R23",
+      "accepted": [
+        "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      ],
+      "rejected": [
+        {
+          "message_id": "c3780049-ed1d-4217-b893-6fae88b53e2f",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R15",
+      "accepted": [
+        "5c291752-f452-4d44-abe0-1f0455b180ff",
+        "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      ],
+      "rejected": [
+        {
+          "message_id": "427b7f57-cdfd-4cfa-bb0f-e277c414a5de",
+          "code": "INVALID_MESSAGE"
+        },
+        {
+          "message_id": "9b6e5bae-1423-48be-8b84-d38b9bb1fa9a",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R10",
+      "accepted": [
+        "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      ],
+      "rejected": [
+        {
+          "message_id": "6e2e0d23-b2b1-4427-a0c8-2ebd1b74b256",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R04",
+      "accepted": [
+        "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      ],
+      "rejected": [
+        {
+          "message_id": "810137e1-3b8f-406e-b4c4-dc19d96ff7b5",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R24",
+      "accepted": [
+        "5289e075-fec6-467d-9dab-d5fa006b6dca",
+        "80065361-0023-448f-9a4f-27b7219ecbd5"
+      ],
+      "rejected": [
+        {
+          "message_id": "fb1a188c-4de4-4198-bd11-ad42d948f036",
+          "code": "INVALID_MESSAGE"
+        },
+        {
+          "message_id": "dad96398-330a-438b-8685-8e3b5f66d333",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    },
+    {
+      "relationship_id": "R19",
+      "accepted": [
+        "9dfad426-5265-4e25-99b5-198069aa82c3"
+      ],
+      "rejected": [
+        {
+          "message_id": "7b845279-a613-4557-8043-08e708bfe84d",
+          "code": "INVALID_MESSAGE"
+        }
+      ],
+      "partner_status": "awaiting_joint_test"
+    }
+  ],
+  "rejections": [
+    {
+      "message_id": "e9f05688-dda4-4dfe-b7bc-0828193f4d14",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "07116761-0b2c-412a-9b16-8b3864ed3700",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "c3780049-ed1d-4217-b893-6fae88b53e2f",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "427b7f57-cdfd-4cfa-bb0f-e277c414a5de",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "9b6e5bae-1423-48be-8b84-d38b9bb1fa9a",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "6e2e0d23-b2b1-4427-a0c8-2ebd1b74b256",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "810137e1-3b8f-406e-b4c4-dc19d96ff7b5",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "fb1a188c-4de4-4198-bd11-ad42d948f036",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "dad96398-330a-438b-8685-8e3b5f66d333",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "7b845279-a613-4557-8043-08e708bfe84d",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "64aa596c-ba1c-4255-9c38-66c3122b89cc",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "4714b07e-7e3b-471e-b2dc-02fc324dcf0d",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "e42ca569-b113-43a9-9a88-c6755efd3e46",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "02799948-e937-4895-bd92-850c46e16dc0",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "eef976f9-d6dd-4026-870a-4eb0d9ecfbb7",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "d5395cfd-6d9f-460d-ac36-b390d189bc15",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "5dd85391-ae34-48d1-9734-f6d19d4b85e1",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "48f7e5bb-a558-4f31-ba31-48d0c53491aa",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "5e21162a-5f1e-475b-a189-a439789eb67f",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "1b343ac2-7eff-4393-9c5e-1b7fd4057e3c",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "27b218fc-c598-4c77-b9ab-b6ebdef26d9b",
+      "code": "INVALID_MESSAGE"
+    },
+    {
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+      "code": "UNAUTHORIZED_DIRECTION"
+    },
+    {
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+      "code": "STALE_DATA"
+    },
+    {
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+      "code": "CONFLICT"
+    }
+  ],
+  "trace": [
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6b0b0952-26df-4e8b-b035-06a7ff8c9cf7",
+      "correlation_id": "2d056cfd-355a-4733-a71c-0d632608ac44",
+      "scenario_id": "SCN-education-startup",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "idle",
+      "payload": {
+        "action": "registered",
+        "summary": "registered"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "4cbf6e83-5d7f-469e-b189-116a2aef80e3",
+      "correlation_id": "2d056cfd-355a-4733-a71c-0d632608ac44",
+      "scenario_id": "SCN-education-startup",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "idle",
+      "payload": {
+        "action": "registered",
+        "summary": "registered"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e201406d-be26-46d3-892f-6eaaa52f24de",
+      "correlation_id": "2d056cfd-355a-4733-a71c-0d632608ac44",
+      "scenario_id": "SCN-education-startup",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "idle",
+      "payload": {
+        "action": "registered",
+        "summary": "registered"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "4387ebf1-e4a6-452b-87b4-94c58c5ee577",
+      "correlation_id": "2d056cfd-355a-4733-a71c-0d632608ac44",
+      "scenario_id": "SCN-education-startup",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "idle",
+      "payload": {
+        "action": "registered",
+        "summary": "registered"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6135e9c4-cdce-4fcc-a30b-6b0d6171d6a5",
+      "correlation_id": "2d056cfd-355a-4733-a71c-0d632608ac44",
+      "scenario_id": "SCN-education-startup",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "idle",
+      "payload": {
+        "action": "registered",
+        "summary": "registered"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "3c4e62a5-1098-4134-9756-02d4f21c0da9",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "cda219d6-c69d-4b36-b475-aa3b459c21e0",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0d1d9e91-676d-46b6-bfd1-38bebfedb24b",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0b8715f2-22d1-4088-93a6-b3b8bb7cbadc",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "5c291752-f452-4d44-abe0-1f0455b180ff"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "53a8b442-8da0-4af1-87bd-2ee5208ed981",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5ab73d25-9c2f-475b-866d-233302f43295",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "937c63f5-0e49-49f4-b89e-915eb7dc8fe1",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "83b6948c-29a6-46ae-a4c6-7b61382c18b1",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "5289e075-fec6-467d-9dab-d5fa006b6dca"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "8e7e2287-d0a0-47e7-b4cd-607dd16381e9",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5712dbd1-6ed6-4a68-8a67-0443c92eba76",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "93ea6f16-4302-44bc-9a80-bb0e0ab937be",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "17025a94-87bc-46dc-a539-fe9a279cecc6",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "adfa6abe-8f96-411d-b593-375f8de42421",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "f92dbdc6-e19f-4e58-bd71-c06fc6f1bc4d",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "fa56e640-6543-4477-9d58-4312e9add328",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "2e13734d-69cd-4b7e-843d-29d4096aac06",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "a7cf6797-49d5-4f76-bea2-c255b1b804dc",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "d6a1246f-5d5f-4459-8226-1f8413541e1c",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "78038f72-262b-4403-9f2f-f5681d634bc2",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7411f60a-7fc2-4fd7-ac4a-df750d11a192",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9ec9f1f9-bfcb-41f9-ba2c-12494dce45cc",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "4de9de61-cc1c-486c-8156-a1187e0b78b2",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6b1f242c-5f9d-4895-bd85-79fb5e1d729a",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b8ea0a34-7d50-46c5-bd73-737141f4e80f",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7ab56f96-b88e-4db0-837e-ef577ea8593c",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "dfa1e25f-2693-4cec-956d-3d4bf1c1094d",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "71db13fb-e5ad-4b1d-bdd3-e97c3de69cb3",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "ad20fc8d-bdb7-4dd2-bd57-426abf4e572f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "a1e9cf1f-4335-4782-a9ce-903d58482c0c",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "ce905ab0-1b36-4314-b662-7ed2246e3f90",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "736d3275-a825-4f41-aa57-8b0cc589d5cc",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9e472129-61f3-4278-a43a-75ce6f8ed35f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9829ba1f-4271-4812-aaee-f5a70fa837e6",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "55113e99-90e6-4f8f-a8ef-c0f966536685",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "285e1ce8-6057-404c-b08d-a49a1e9f3758",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9ece90bd-8924-41d1-86a0-3458e34b0aa7",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "28e55941-f3b0-46f7-bfd9-f065282e4a0a",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "c3b2e600-70df-42fd-88c5-619af441ed51",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "ff04ce69-e6f4-4f62-b5a8-347941ab41af",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "ac05883c-5304-405c-a7e6-85310156b7d6",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "817d7896-f961-4833-91ad-f6a223649092",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "956a2239-c15c-4fa2-a20f-015dbeb27190",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "89a122a4-3bae-4ca1-8648-47006526fe3e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b56ab30f-dd78-4aeb-9dea-9a65cf52b9b3",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "6c5e1220-2da2-4644-8978-55576f89740c"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e3010f37-c5b5-4f25-ba7c-90759e1453c8",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b7e33b6b-f5c8-4563-bb59-9763dc6d8948",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "19e8594f-af9b-43d0-ad5b-847803f7f654",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "79a6cac3-0ef2-441c-b8e7-cc7d12e86ed9",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b5d03278-b93a-42c9-9b1f-c6aeca78367e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "fa7a0dd4-ba26-4466-919e-cf843891471e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5d70dd23-e667-4a2f-b6a4-a26f2b811328",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e3e2a4e0-ace3-4073-bcfe-14cd950efceb",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e6f9d401-cdab-4243-a550-bff7e8491130",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0f5b2d80-77fb-4d53-87ba-2d27ee5edc74",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "ae8a8aea-6422-4b6d-a0d5-693c49e85203",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "347fe647-5223-426d-af9e-9929a03dd59a",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7b198ecd-af3a-4484-a92e-61ccecf317a3",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "436e9d8b-3594-4bcd-aee2-eadcddd096b3",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "df714e05-af80-414d-bc2f-b21c2858202d",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0e64ad6b-381c-43c0-886d-c7133988ab78",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "8a2c3a24-8e99-4e46-93de-33aa625d687f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0a8caf94-411b-4310-87d6-7f850d180677",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e65d5f5b-6fcc-44a5-95ba-973108176c1c",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6f78c59b-7355-4099-9f4a-0f1547dfa6e5",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "2a128a25-b163-4830-b772-78add1f7ee7d",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "dd44fb15-e84a-40c4-8bd4-c32e7dcef90e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "a71a2abc-6fbe-4952-a414-36d06ddd272b",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "21b8f330-60d2-4447-b2dd-e40d31134f71",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "aad8f435-7525-46bd-9274-ff22c1b64e1f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "1f5b47e5-ab13-4ee3-b450-dbe6fceacbfb",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6b999047-35cc-4d0d-963f-331ab71d8cfa",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "a9b9bfc1-687e-4751-a1ac-e73f8ccf0f56",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "12226563-432b-4ccb-9476-33608885576f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "49030d32-a55c-41fc-baaa-a9d8b34e5c86",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "c95e65da-9156-40c6-8699-48a8ba438c0a",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9cb930a5-7134-4b48-814b-d2ccb1d0b381",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9fc07f98-9ea5-4f27-9578-2ce66e4130a8",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "fc42e486-d73f-4eaf-a298-ef336475de56",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7755ec54-e990-4339-b4ca-3124a33c5af4",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "c458cfc0-6cd5-4671-bc1f-3491298d6242",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "1747c7f5-0627-4b05-9ddf-3d77413109ae",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "dd8f1cbd-5d9e-443c-b2a3-1dace1da5fb5",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5999b5cf-1301-4536-b226-6114684323a1",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "f824ef72-6aa3-4d16-bcc6-bc66f3999f06",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7b1826c0-63d3-4c03-a3ee-1c024f056b1b",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5b46b158-6199-4420-a3f7-e4d1d8ad0b0e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "46f36076-1cc4-4b1b-b6c4-b7b36f3e3526",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6925f576-3fd3-4e2f-aa3d-9e435a5c2d8e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "3a06597f-38c1-4c3a-9544-c03b5639fa22",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "a695a0ee-0a9e-4b62-a656-64063252d07f",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "2e4a6a6f-39b1-4aa9-b033-41308f595f4a",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "d16a3aec-6771-4a5b-99c9-1d71149ab588",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "033591b8-84ec-4e2c-9a5a-08ce236f3478",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "4891559c-50b4-4fc0-a662-272cfedef79e",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5da1d050-3933-4733-a1e1-d169f45f0883",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5feb578f-c56a-4285-a74e-4847bb364f46",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "16df3308-90fa-4b84-8d78-923458aab7cf",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9821075f-0719-4af0-b597-afeacf7ba0d4",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b2fb5924-7e6f-4c66-b83b-965295c7a2c1",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "070aab24-d1a8-420e-816b-b2b614e726b5",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "880e5ebd-086b-4c4b-bef8-44cada5c003c",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "cb198d5a-66ed-4873-adaa-d606fc1400ca",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "40648824-167b-4d1f-8cf6-3dcb75928b64",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "49850f2b-b2a3-41ff-816e-8dc93c2802fc",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "2c5fba68-789b-4bc5-a07e-2b5511bd9d25",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "93a87eb6-41e1-4d25-9bcd-e550cec4d675",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "61a28de6-7ba1-481d-8aff-867e0d55b635",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "55a9272e-d3ed-420a-8d4e-5c0504976c84",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "382ee2c4-a7f2-42c8-b724-b13fc5876129",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "1b0053a3-b804-4fba-b2f5-d1b4d92ddc71",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e052f878-1174-4cbe-9ae3-917567c0092b",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e36057ef-4c35-4ff6-a8f7-6df045b99eae",
+      "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+      "scenario_id": "SCN-city-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "9dfad426-5265-4e25-99b5-198069aa82c3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "2a70efff-18e2-41c7-bb2a-393e8ada284b",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "97d5d4ed-c445-470b-acaf-41d34f8a303d",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "9fb956a1-d8ba-4660-bfbd-6480dc69bf97",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "3337f54e-535e-4332-a07d-3f1597c95a39",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "abd42b32-a6ea-4201-9219-545e659452c8",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b76b2c35-4ef4-4b9f-8ec2-0a0f232dc88c",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "55bc4c7d-2940-47af-a332-5af7e837444f",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "05e6674e-85fa-4f2a-bcb7-d5109ae0ad2a",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "18280bbf-b457-48ab-8e76-9dc2300e13a0",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "05e3d8cd-0037-4e63-8721-f5cacf04377f",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "12253566-6188-438b-8a3d-285745d3f544",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "e75bb384-703f-4388-bfa4-8e9e327f506c",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "d801f578-3c68-4a03-9d7a-e54fea43e0ad",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "32474c65-f701-46f3-a92c-7a73dd350adb",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "97320cc2-a17c-46ec-a681-0550cc82962e",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "20645b34-8f98-4abb-ba29-ea7c95c1c892",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "b58bc7a5-fe0b-4302-b52e-97448171c5d6",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "scenario_id": "SCN-energy-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_id": "096531f4-adbb-44a3-a5e4-26c176760770",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "incident_id": "INC-20261205-0007",
+      "message_type": "event",
+      "event_type": "education.facility.context",
+      "relationship_id": "R15",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "energy",
+      "simulated": true,
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "scenario_id": "SCN-energy-learning",
+      "payload": {
+        "facility_group": "SCHOOL-DEMO",
+        "window_start": "2026-12-05T08:00:00.000Z",
+        "window_end": "2026-12-05T08:52:00.000Z",
+        "schedule_label": "class session",
+        "source_ref": "FIX-MAP-01"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "00e617b0-9ad9-4edb-849c-8da6cf5274fe",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "bf3aae98-28e5-4933-b879-519dafbee4bd",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "3e57d5f5-f07f-440c-94e3-1ff6dea59e34",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7cd16a7d-0a65-49c6-8aaa-26e9c7dd302d",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "3ed91151-e978-4762-8181-71a6c01b22ab",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "62a6398d-68ae-48df-bc8e-f68a0d5455e3",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "d165416c-51d6-4871-b22f-90258ccfe241",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "de0195fd-9d82-4113-bc93-92186e954638",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "736ad5db-3d81-43c9-9aa5-181b42446b6c",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "733a3a5b-af83-4503-99f9-caf4eb6c1952",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "309519af-ff02-4c84-af6f-46e1969dee5f",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "54f7120b-662c-4bee-8127-4781f2c8079b",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6b18eae2-0878-43cb-ac9b-dd19dac8b3bd",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7c25d546-9669-4c76-9830-35283d15f872",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "689003c6-6b00-45ff-a128-87482d27ee91",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "51215d35-741b-41b3-b434-6279be8f4ce9",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "671f5222-077a-467f-9465-c8b06e62114b",
+      "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+      "scenario_id": "SCN-waste-learning",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
+      }
+    }
+  ]
+}

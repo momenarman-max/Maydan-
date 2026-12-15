@@ -1,0 +1,32 @@
+const eduUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function eduFault(code,status=400){return Object.assign(new Error(code),{status,code})}
+function eduDated(value){
+ return typeof value==='string'&&/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value.slice(0,10)).toISOString().slice(0,10)===value.slice(0,10);
+}
+function eduStable(v){return !v||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(eduStable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+eduStable(v[k])).join(',')+'}'}
+function eduEnvelope(e,eduSchemas){
+ const schema=typeof e?.event_type==="string"&&eduSchemas[e.event_type],p=e?.payload;
+ if(!schema||!Object.hasOwn(eduSchemas,e.event_type)||e.event_type==='education.facility.context'||e.target_module!=='education'||e.source_agent_id!==schema.properties.source_agent_id.const||e.source_module!==schema.properties.source_module.const||e.relationship_id!==schema.properties.relationship_id.const)throw eduFault('UNAUTHORIZED_DIRECTION',403);
+ if(typeof e.scenario_id!=='string'||!eduUUID.test(e.message_id)||!eduUUID.test(e.correlation_id)||e.simulated!==true||e.schema_version!=='3.0'||e.message_type!=='event'||!/^SCN-[\w-]+$/.test(e.scenario_id)||!p||typeof p!=='object'||Array.isArray(p))throw eduFault('INVALID_MESSAGE');
+ if(!schema.properties.scenario_id.enum.includes(e.scenario_id)||typeof e.message_id!=='string'||typeof e.correlation_id!=='string')throw eduFault('INVALID_MESSAGE');
+ if('incident_id' in e&&(typeof e.incident_id!=='string'||!/^INC-\d{8}-\d{4}$/.test(e.incident_id)))throw eduFault('INVALID_MESSAGE');
+ if(Object.keys(e).some(k=>!Object.hasOwn(schema.properties,k)))throw eduFault('INVALID_MESSAGE');
+ const def=schema.properties.payload.properties;
+ if(Object.keys(p).some(k=>!Object.hasOwn(def,k)))throw eduFault('INVALID_MESSAGE');
+ for(const [name,rule] of Object.entries(def)){
+  const value=p[name];
+  if(rule.type==='string'?typeof value!=='string'||!value.trim():!Number.isFinite(value)||value<0||rule.type==='integer'&&!Number.isInteger(value))throw eduFault('INVALID_MESSAGE');
+ }
+ if(!eduDated(e.timestamp)||!eduDated(p.window_start)||!eduDated(p.window_end)||Date.parse(p.window_end)<=Date.parse(p.window_start)||!(def.data_kind.enum||[def.data_kind.const]).includes(p.data_kind))throw eduFault('INVALID_MESSAGE');
+}
+function eduComparison(events){
+ const first=events[0],last=events.at(-1);
+ if(events.length===2&&!['R15','R24','R19'].includes(first.relationship_id))throw eduFault('INVALID_COMPARISON');
+ if(events.length===2&&(first.incident_id!==last.incident_id||first.event_type!==last.event_type||first.correlation_id!==last.correlation_id||first.scenario_id!==last.scenario_id||['facility_group','zone_id','source_ref','material','data_kind'].some(k=>first.payload[k]!==last.payload[k])||first.payload.dataset_id===last.payload.dataset_id||Date.parse(last.payload.window_start)<Date.parse(first.payload.window_end)||Date.parse(last.payload.window_end)-Date.parse(last.payload.window_start)!==Date.parse(first.payload.window_end)-Date.parse(first.payload.window_start)))throw eduFault('INVALID_COMPARISON');
+ if(['energy.consumption.summary','waste.collection.summary'].includes(first.event_type)&&events.length!==2)throw eduFault('MISSING_READING');
+}
+async function eduFingerprint(e){
+ const bytes=new TextEncoder().encode(eduStable(e));
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+}
+export {eduEnvelope,eduComparison,eduFingerprint};

@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {records,cases} from '../council-model.js';
+import {eduFingerprint} from './contract-rules.js';
+import {rejectionCopy} from './partner-rehearsal.js';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
+const [url='http://127.0.0.1:4173',out='run/team']=process.argv.slice(2);
+if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(url))throw Error('Use local rehearsal only.');
+const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined});
+const p=await browser.newPage({viewport:{width:1240,height:880}});
+const errors=[],casesSeen=[],requests=[];
+p.on('pageerror',e=>errors.push(e.message));
+p.on('request',r=>{if(r.url().includes('/api/education/hub/'))requests.push(r.postData())});
+p.setDefaultTimeout(6500);
+await mkdir(out,{recursive:true});
+const answer=async value=>{
+ if(await p.locator('#teamRun select').count())await p.selectOption('#teamRun select',value);
+ else await p.fill('#teamRun input',value);
+ await p.click('#teamRun button');
+};
+async function download(){
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click('#saveAudit')]);
+ return JSON.parse(await readFile(await d.path(),'utf8'));
+}
+const upload=messages=>p.setInputFiles('#senderCopy',{name:'sender.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(messages))});
+try{
+ await p.goto(url+'/dev/training');await p.goto(url+'/review.html#live');
+ await p.click('#syncTeam');
+ await p.waitForFunction(()=>document.getElementById('origin').innerText.includes('محاكون'));
+ const options=await p.locator('#channel option').allTextContents();
+ assert.equal(options.length,8);
+ const correct={energy:['16.67','20','40','-10'],waste:['37.5','-25'],transportation:['2','2.5'],healthcare:['3','5'],water:['8000','9000'],emergency:['permit','hold','permit'],agriculture:['30000','31000'],market:['30000','31000']};
+ for(const [key,answers] of Object.entries(correct)){
+  const messages=records[key],first=messages[0];
+  const i=options.findIndex(s=>s.startsWith(cases[key].name+' · '));
+  assert.notEqual(i,-1);
+  await p.selectOption('#channel',String(i));
+  await p.click('#badTeam');
+  const negative=await download();
+  assert.equal(negative.audit[0].status,'rejected');assert.equal(negative.trace.length,0);
+  assert.equal(negative.audit[0].hash,await eduFingerprint(rejectionCopy(first)));
+  assert.equal(negative.audit[0].errors[0].code,'INVALID_MESSAGE');
+  await upload(messages);
+  for(const v of answers){
+   if(!await p.locator('#teamRun form').count())break;
+   await answer(v);
+   if(v==='16.67'){
+    assert.match(await p.innerText('[data-role=ED4]'),/مقام/);
+    await p.screenshot({path:out+'/coaching.png',fullPage:true});
+   }
+  }
+  assert.match(await p.innerText('#teamRun'),/اكتملت الجولة/);
+  const positive=await download();
+  assert.equal(positive.environment,'local-rehearsal');assert.equal(positive.external_approval,null);
+  assert.equal(positive.scenario,first.scenario_id);
+  assert.equal(positive.audit.length,messages.length);
+  for(const [j,row] of positive.audit.entries()){
+   assert.equal(row.hash,await eduFingerprint(messages[j]));
+   assert.equal(row.activity.payload.related_message_id,messages[j].message_id);
+   assert.equal(row.status,'accepted');
+  }
+  const sends=positive.trace.filter(t=>t.status==='sending');
+  assert.equal(sends.length,8);
+  for(const s of sends){
+   assert.ok(positive.trace.some(r=>r.status==='processing'&&r.source_agent_id===s.payload.counterpart_agent_id&&r.payload.counterpart_agent_id===s.source_agent_id&&r.payload.action===s.payload.action&&r.correlation_id===first.correlation_id));
+  }
+  if(key==='energy'){
+   assert.equal(positive.receipts.length,1);assert.equal(positive.receipts[0].status,'completed');
+   assert.equal(positive.receipts[0].related_message_id,positive.schedule.message_id);
+   await p.screenshot({path:out+'/energy-receipt.png',fullPage:true});
+  }else assert.ok(!positive.schedule);
+  const changed=structuredClone(messages);changed[0].payload.dataset_id+='-CHANGED';
+  await upload(changed);
+  const conflict=await download();
+  assert.equal(conflict.audit[0].status,'conflict');assert.equal(conflict.trace.length,0);
+  casesSeen.push({key,positive,negative,modified_copy:conflict.audit[0].status});
+  console.log('Passed',key);
+ }
+ assert.ok(!requests.some(x=>x&&/16\.67|mastery|advice|coached|CHANGED/.test(x)));
+ await p.setViewportSize({width:360,height:800});
+ await p.click('#newTeam');
+ await p.waitForFunction(()=>!document.getElementById('saveAudit').disabled);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.screenshot({path:out+'/mobile.png',fullPage:true});
+ assert.deepEqual(errors,[]);
+ await writeFile(out+'/exchanges.json',JSON.stringify({external_approval:null,cases:casesSeen},null,2));
+} finally {await browser.close()}

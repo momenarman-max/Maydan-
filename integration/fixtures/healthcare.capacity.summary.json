@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0",
+  "message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65",
+  "message_type": "event",
+  "source_module": "healthcare",
+  "source_agent_id": "healthcare.hospital-monitoring",
+  "target_module": "education",
+  "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+  "timestamp": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-city-learning",
+  "payload": {
+    "dataset_id": "DATA-DEMO-01",
+    "facility_group": "SCHOOL-DEMO",
+    "available_beds": 4,
+    "window_start": "2026-12-05T10:00:00+02:00",
+    "window_end": "2026-12-05T10:52:00+02:00",
+    "source_ref": "FIX-MAP-01",
+    "data_kind": "observed"
+  },
+  "relationship_id": "R10",
+  "event_type": "healthcare.capacity.summary"
+}

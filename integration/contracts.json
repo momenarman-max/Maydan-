@@ -1,0 +1,946 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/energy.consumption.summary"
+    },
+    {
+      "$ref": "#/$defs/education.facility.context"
+    },
+    {
+      "$ref": "#/$defs/waste.collection.summary"
+    },
+    {
+      "$ref": "#/$defs/transportation.delay.summary"
+    },
+    {
+      "$ref": "#/$defs/healthcare.capacity.summary"
+    },
+    {
+      "$ref": "#/$defs/water.consumption.summary"
+    },
+    {
+      "$ref": "#/$defs/emergency.teaching.summary"
+    },
+    {
+      "$ref": "#/$defs/agriculture.harvest.summary"
+    }
+  ],
+  "$defs": {
+    "energy.consumption.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "energy"
+        },
+        "source_agent_id": {
+          "const": "energy.energy-analysis"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-energy-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R15"
+        },
+        "event_type": {
+          "const": "energy.consumption.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facility_group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "energy_kwh": {
+              "type": "number",
+              "minimum": 0
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "observed"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "facility_group",
+            "energy_kwh",
+            "window_start",
+            "window_end",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "education.facility.context": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "education"
+        },
+        "source_agent_id": {
+          "const": "education.city-data"
+        },
+        "target_module": {
+          "const": "energy"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-energy-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R15"
+        },
+        "event_type": {
+          "const": "education.facility.context"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "facility_group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "schedule_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "facility_group",
+            "window_start",
+            "window_end",
+            "schedule_label",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "waste.collection.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "waste"
+        },
+        "source_agent_id": {
+          "const": "waste.coordination"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-waste-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R24"
+        },
+        "event_type": {
+          "const": "waste.collection.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zone_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "material": {
+              "type": "string",
+              "minLength": 1
+            },
+            "weight_kg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "observed"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "zone_id",
+            "material",
+            "weight_kg",
+            "window_start",
+            "window_end",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "transportation.delay.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "transportation"
+        },
+        "source_agent_id": {
+          "const": "transportation.traffic-prediction"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-city-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R04"
+        },
+        "event_type": {
+          "const": "transportation.delay.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zone_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "mean_delay_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "observed",
+                "forecast"
+              ]
+            }
+          },
+          "required": [
+            "dataset_id",
+            "zone_id",
+            "window_start",
+            "window_end",
+            "mean_delay_s",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "healthcare.capacity.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "healthcare"
+        },
+        "source_agent_id": {
+          "const": "healthcare.hospital-monitoring"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-city-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R10"
+        },
+        "event_type": {
+          "const": "healthcare.capacity.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facility_group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_beds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "observed"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "facility_group",
+            "available_beds",
+            "window_start",
+            "window_end",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "water.consumption.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "water"
+        },
+        "source_agent_id": {
+          "const": "water.distribution-load"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-city-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R19"
+        },
+        "event_type": {
+          "const": "water.consumption.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zone_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "volume_m3": {
+              "type": "number",
+              "minimum": 0
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "observed"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "zone_id",
+            "volume_m3",
+            "window_start",
+            "window_end",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "emergency.teaching.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "emergency"
+        },
+        "source_agent_id": {
+          "const": "emergency.public-warning"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-city-learning"
+          ]
+        },
+        "relationship_id": {
+          "const": "R23"
+        },
+        "event_type": {
+          "const": "emergency.teaching.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approval_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "observed"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "category",
+            "window_start",
+            "window_end",
+            "summary",
+            "approval_ref",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "agriculture.harvest.summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "message_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "message_type": {
+          "const": "event"
+        },
+        "source_module": {
+          "const": "agriculture"
+        },
+        "source_agent_id": {
+          "const": "agriculture.yield-prediction"
+        },
+        "target_module": {
+          "const": "education"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "simulated": {
+          "const": true
+        },
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^SCN-[A-Za-z0-9_-]+$",
+          "enum": [
+            "SCN-city-learning",
+            "SCN-harvest-market"
+          ]
+        },
+        "relationship_id": {
+          "const": "R25"
+        },
+        "event_type": {
+          "const": "agriculture.harvest.summary"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zone_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "harvest_kg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_kind": {
+              "type": "string",
+              "minLength": 1,
+              "const": "forecast"
+            }
+          },
+          "required": [
+            "dataset_id",
+            "zone_id",
+            "harvest_kg",
+            "window_start",
+            "window_end",
+            "source_ref",
+            "data_kind"
+          ],
+          "additionalProperties": false
+        },
+        "incident_id": {
+          "type": "string",
+          "pattern": "^INC-[0-9]{8}-[0-9]{4}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_id",
+        "message_type",
+        "source_module",
+        "source_agent_id",
+        "target_module",
+        "correlation_id",
+        "timestamp",
+        "simulated",
+        "scenario_id",
+        "relationship_id",
+        "event_type",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

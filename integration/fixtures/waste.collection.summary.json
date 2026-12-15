@@ -1,0 +1,50 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "5289e075-fec6-467d-9dab-d5fa006b6dca",
+    "message_type": "event",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "education",
+    "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-waste-learning",
+    "payload": {
+      "dataset_id": "WASTE-DEMO-01",
+      "zone_id": "ZONE-DEMO-01",
+      "material": "organic",
+      "weight_kg": 40,
+      "window_start": "2026-12-04T09:00:00+02:00",
+      "window_end": "2026-12-04T10:00:00+02:00",
+      "source_ref": "FIX-LEARN-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R24",
+    "event_type": "waste.collection.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "80065361-0023-448f-9a4f-27b7219ecbd5",
+    "message_type": "event",
+    "source_module": "waste",
+    "source_agent_id": "waste.coordination",
+    "target_module": "education",
+    "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-waste-learning",
+    "payload": {
+      "dataset_id": "WASTE-DEMO-02",
+      "zone_id": "ZONE-DEMO-01",
+      "material": "organic",
+      "weight_kg": 55,
+      "window_start": "2026-12-05T09:00:00+02:00",
+      "window_end": "2026-12-05T10:00:00+02:00",
+      "source_ref": "FIX-LEARN-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R24",
+    "event_type": "waste.collection.summary"
+  }
+]

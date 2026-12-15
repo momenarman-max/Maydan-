@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0",
+  "message_id": "9dfad426-5265-4e25-99b5-198069aa82c3",
+  "message_type": "event",
+  "source_module": "water",
+  "source_agent_id": "water.distribution-load",
+  "target_module": "education",
+  "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+  "timestamp": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-city-learning",
+  "payload": {
+    "dataset_id": "DATA-DEMO-01",
+    "zone_id": "ZONE-DEMO-01",
+    "volume_m3": 8,
+    "window_start": "2026-12-05T10:00:00+02:00",
+    "window_end": "2026-12-05T10:52:00+02:00",
+    "source_ref": "FIX-MAP-01",
+    "data_kind": "observed"
+  },
+  "relationship_id": "R19",
+  "event_type": "water.consumption.summary"
+}
