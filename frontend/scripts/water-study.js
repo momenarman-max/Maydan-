@@ -264,7 +264,7 @@ const waterStudy=(()=>{
   }
   function guide(host){
     fieldLink(host);make(host,'br');
-    const a=make(host,'a','دليل الحصّة للطباعة (PDF، بالعربية)');a.href='https://github.com/momenarman-max/EduVerse-AI/blob/main/docs/water-study/field-guide-ar.pdf';
+    const a=make(host,'a','دليل الحصّة للطباعة (PDF، بالعربية)');a.href='https://github.com/momenarman-max/Maydan-/blob/main/docs/water-study/field-guide-ar.pdf';
   }
   document.addEventListener('DOMContentLoaded',()=>{
     const link=make(document.querySelector('#studentResources'),'a','معي رمز تجربة المياه');link.href='/?study=student';link.className='study-entry';

@@ -1,6 +1,6 @@
 # مَيْدان | ماذا وصل إلى المعلّم؟
 
-[شاهد التجربة في دقيقة](https://github.com/momenarman-max/EduVerse-AI/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [تصفّح الصور والشرح بصيغة PDF](classroom.pdf) · [نزّل ملفات التجربة](https://github.com/momenarman-max/EduVerse-AI/raw/refs/heads/main/docs/demo-v105/class-cards.zip) · [افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/)
+[شاهد التجربة في دقيقة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [تصفّح الصور والشرح بصيغة PDF](classroom.pdf) · [نزّل ملفات التجربة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/class-cards.zip) · [افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/)
 
 تُظهر [لقطة المعلّم الأصلية](screens/teacher.jpg) نتيجة الحصّة المنشورة. أعدنا الخطوات بالهوية الجديدة في [بروفة محلية منفصلة](results/brand-demo.json) لتصوير الفيديو وخطوات الدخول والتسليم والاستيراد. يظهر في البروفة رمز مختلف، وأغلقنا الحصّتين بعد الاختبار. [شاشة البروفة](screens/rehearsal.jpg) · [نتائج التحقّق من إصدار مَيْدان المنشور](results/public.json)
 
@@ -14,7 +14,7 @@
 
 ## جرّب الاستيراد بنفسك
 
-1. فكّ ضغط [حزمة البطاقات](https://github.com/momenarman-max/EduVerse-AI/raw/refs/heads/main/docs/demo-v105/class-cards.zip). استخدم نافذة خاصة جديدة حتى تبدأ من سجلّ فارغ.
+1. فكّ ضغط [حزمة البطاقات](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/class-cards.zip). استخدم نافذة خاصة جديدة حتى تبدأ من سجلّ فارغ.
 2. افتح [مساحة المعلّم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/district.html#teacher)، واختر الطاقة ثم «استيراد البطاقات». حدّد ملفات `valid` التسعة. تضمّ المجموعة [بطاقة بمحاولة واحدة](cards/energy-first.json) و[بطاقة بمحاولتين](cards/energy.json) للطاقة وبطاقة لكلّ من المهمّات السبع الأخرى.
 3. استورد الملفات الأربعة في `checks`. توقّع نسخة مكرّرة ورفض الملفات الثلاثة المتبقية. أحدها مبتور، والثاني يشير إلى مهمّة مجهولة، والثالث يبلغ حجمه ٤٠٩٦ بايت وهو عند حدّ الرفض.
 4. استورد ملفات `valid` مرّة أخرى وتحقّق من ثبات النتيجة. بدّل المهمّة في قائمة المعلّم لترى كلّ مجموعة على حدة.

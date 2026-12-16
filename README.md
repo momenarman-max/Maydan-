@@ -3,7 +3,7 @@
 **المدينة صفّك، والمستقبل قرارك.**
 Your city. Your classroom. Your future.
 
-[افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/) · [شاهد الحصّة في دقيقة](https://github.com/momenarman-max/EduVerse-AI/releases/latest/download/classroom.mp4) · [نزّل المشروع للعمل دون اتصال](https://github.com/momenarman-max/EduVerse-AI/releases/latest/download/MAYDAN.zip) · [صور التجربة ونتائجها](docs/demo-v105/README.md)
+[افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/) · [شاهد الحصّة في دقيقة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [نزّل ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) · [صور التجربة ونتائجها](docs/demo-v105/README.md) · [مساهمات الفريق](docs/R24-REVIEW.md#contribution-register)
 
 [![مَيْدان، المدينة صفّك والمستقبل قرارك](social-preview.jpg)](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/)
 
@@ -40,7 +40,7 @@ Your city. Your classroom. Your future.
 | [الوكلاء الخمسة](docs/demo-v105/results/public-agents.json) | ثماني حالات في سبعة قطاعات وست مؤسسات، مع تطبيق مستقل دون تلميح |
 | [تبادل البيانات](docs/education-json-demo/RESULTS.md) | ٦٤ عمليّة إرسال لها سجلّات معالجة مطابقة في مركز محلي مع شركاء محاكين |
 | [العمل دون شبكة](docs/demo-v105/results/district.json) | إكمال المهمّات الثماني وتنزيل بطاقات النتائج واستيرادها محليًا |
-| [اختبارات الكود](https://github.com/momenarman-max/EduVerse-AI/actions/workflows/ci.yml) | فحص قواعد الحساب والصلاحيات والحفظ والتكامل، ثم بناء المشروع |
+| [اختبارات الكود](https://github.com/momenarman-max/Maydan-/actions/workflows/ci.yml) | فحص قواعد الحساب والصلاحيات والحفظ والتكامل، ثم بناء المشروع |
 
 البيانات تدريبية. يتطلّب اعتماد التكامل الخارجي تجربة مشتركة مع أصحاب الأنظمة وتوثيق الإقرارات من الطرفين.
 
@@ -48,17 +48,16 @@ Your city. Your classroom. Your future.
 
 ## التشغيل
 
-**للعرض دون إنترنت** فكّ ضغط [حزمة الإصدار الحالي](https://github.com/momenarman-max/EduVerse-AI/releases/latest) وافتح `offline/start.html`. تعمل المهمّات والأنشطة المنزّلة على الجهاز. تحتاج الحصّة المباشرة إلى خادم.
-
-**لبروفة المعلّم والطالب** افتح مجلّد `city-lab` داخل الحزمة، وشغّل `node dev.mjs --prebuilt --rehearsal` باستخدام Node.js 22 أو أحدث. افتح [حساب المعلّم التجريبي](http://127.0.0.1:4173/dev/district) و[صفحة الطالب](http://127.0.0.1:4173/) من نافذتين على الجهاز نفسه. تنتهي صلاحية رمز المهمّة المباشرة ذي الثماني خانات بعد ٤٥ دقيقة، وتستوعب الحصّة حتى ١٥٠ بطاقة.
-
-**للتطوير من المستودع** شغّل الأوامر التالية من جذر المشروع.
+نزّل [ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) وفكّ الضغط، أو استنسخ المستودع. من المجلّد الذي يحتوي على `package.json`، استخدم Node.js 22 أو أحدث وشغّل الأوامر التالية.
 
 ```sh
 npm ci
 npm test
 npm run build
-npm run rehearse
 ```
+
+**للعمل دون إنترنت** افتح `dist/offline/start.html` بعد البناء. يمكنك نسخ مجلّد `dist/offline` كاملًا إلى جهاز آخر. تحتاج الحصّة المباشرة إلى خادم.
+
+**لتجربة دورَي المعلّم والطالب** شغّل `npm run rehearse`، ثم افتح [حساب المعلّم التجريبي](http://127.0.0.1:4173/dev/district) و[صفحة الطالب](http://127.0.0.1:4173/) في نافذتين منفصلتين. تنتهي صلاحية رمز المهمّة المباشرة بعد ٤٥ دقيقة، وتستوعب الحصّة حتى ١٥٠ بطاقة.
 
 [المهمّات والحصص](district/) · [الواجهات](frontend/) · [الخادم](server/) · [بيانات القطاعات](integration/fixtures/) · [الاختبارات](test/) · [إعادة تجربة المتصفّح](docs/demo-v105/README.md#إعادة-الاختبار)

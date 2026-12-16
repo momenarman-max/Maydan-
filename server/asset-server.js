@@ -11,8 +11,8 @@ async function readBinaryAsset(path, file, env) {
 
   const source = file.source.split('/').map(encodeURIComponent).join('/');
   const origins = [
-    'https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/' + assetRevision + '/',
-    'https://cdn.jsdelivr.net/gh/momenarman-max/EduVerse-AI@' + assetRevision + '/'
+    'https://raw.githubusercontent.com/momenarman-max/Maydan-/' + assetRevision + '/',
+    'https://cdn.jsdelivr.net/gh/momenarman-max/Maydan-@' + assetRevision + '/'
   ];
   for (const origin of origins) {
     try {

@@ -11,12 +11,12 @@
 
 ## Contribution register
 
-The table connects the proposed team roles to the current implementation. A file link identifies the work area. It does not establish individual authorship.
+يوثّق الجدول مسؤوليات الفريق ومثالًا من الملفات التي رفعها كل عضو إلى مستودع مَيْدان. يوضّح سجلّ Git مَن رفع الملف، وقد يشارك أكثر من عضو في تطويره.
 
-| Member | Role shown on the site | Artifact and attribution |
-| --- | --- | --- |
-| مؤمن · Momen | Cross-sector integration | Git records Momen.N.Arman as author of the [four-scenario integration change](https://github.com/momenarman-max/EduVerse-AI/commit/6b6f889debba4bd1bfe2c79b01b8064bff4097df). |
-| وديع | Curriculum | [Subject lesson definitions](../frontend/scripts/subject-lessons.js). Individual authorship pending evidence. |
-| محمود | Activity design | [Interactive lesson activities](../frontend/scripts/lesson-labs.js). Individual authorship pending evidence. |
-| محمد | Guidance | [Guidance and hints](../frontend/scripts/water-hints.js). Individual authorship pending evidence. |
-| محيي | Assessment and teacher view | [Teacher report implementation](../frontend/scripts/report.js). Individual authorship pending evidence. |
+| العضو | المسؤولية | مثال من المشروع | سجلّ الرفع |
+| --- | --- | --- | --- |
+| مؤمن | قيادة الفريق وربط القطاعات | [ربط البيانات](../integration/education-hub.js) | [dab80b6](https://github.com/momenarman-max/Maydan-/commit/dab80b64f67624e85eb3eab9d9483ee90e1b62a3) |
+| محمود | تصميم الأنشطة | [الأنشطة التفاعلية](../frontend/scripts/lesson-labs.js) | [a0eaac0](https://github.com/momenarman-max/Maydan-/commit/a0eaac06fe44c7f7d10b7f5b2d3d057c2d400ea0) |
+| محي الدين | التقييم وشاشة المعلّم | [تقارير المعلّم](../frontend/scripts/report.js) | [e1cd0b8](https://github.com/momenarman-max/Maydan-/commit/e1cd0b8af45f9e6ed650d1feb3cb3b9eef7577f9) |
+| وديع | المناهج ودروس المواد | [دروس المواد](../frontend/scripts/subject-lessons.js) | [2e2cba8](https://github.com/momenarman-max/Maydan-/commit/2e2cba8d48fad01bd70e38fb233d1b30adbc2abc) |
+| محمد | تلميحات الطالب ومتابعته | [تلميحات المياه](../frontend/scripts/water-hints.js) | [e7b326b](https://github.com/momenarman-max/Maydan-/commit/e7b326be969437439e05e87508b2e57cc388cd91) |

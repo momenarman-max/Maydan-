@@ -144,7 +144,7 @@ if (existsSync('locales')) {
 
 // Worker archives have no static asset binding. Store only metadata here and
 // populate R2 on first access using the matching immutable GitHub release source.
-const revision = process.env.EDUVERSE_ASSET_REVISION || 'e233633546a1afe9216af5dc29d1430cfe3652d3';
+const revision = process.env.EDUVERSE_ASSET_REVISION || '9b7e8f4872279e65bce46460e6006d6c1db443e4';
 if (!/^[0-9a-f]{40}$/.test(revision)) throw Error('EDUVERSE_ASSET_REVISION must be a full commit SHA.');
 const binaryAssets = {};
 function binary(filename, source = filename) {
