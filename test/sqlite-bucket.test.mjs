@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {sqliteBucket} from '../server/sqlite-bucket.mjs';
+
+test('SQLite keeps the cursor, metadata and bytes across restarts and rejects stale writes',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'maydan-db-'));
+  const file=join(dir,'education.sqlite');
+  let db=sqliteBucket(file);
+  t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true})});
+  const key='education/hub-v3/cursor';
+  const first=await db.put(key,'page %_1',{onlyIf:{etagDoesNotMatch:'*'}});
+  await db.put('audit/%_a','{"accepted":true}',{customMetadata:{agent:'ED1'}});
+  await db.put('audit/%_b',new Uint8Array([0,255]));
+  await db.put('audit/other','{}');
+  db.close();
+  db=sqliteBucket(file);
+  assert.equal(await (await db.get(key)).text(),'page %_1');
+  assert.equal(await db.put(key,'old',{onlyIf:{etagDoesNotMatch:'*'}}),null);
+  assert.ok(await db.put(key,'next',{onlyIf:{etagMatches:first.etag}}));
+  assert.equal(await db.put(key,'old',{onlyIf:{etagMatches:first.etag}}),null);
+  assert.equal(await db.put('missing','x',{onlyIf:{etagMatches:first.etag}}),null);
+  assert.equal(await (await db.get(key)).text(),'next');
+  const page=await db.list({prefix:'audit/%_',limit:1});
+  assert.equal(page.truncated,true);
+  assert.equal(page.objects[0].customMetadata.agent,'ED1');
+  assert.deepEqual(await (await db.get(page.objects[0].key)).json(),{accepted:true});
+  const end=await db.list({prefix:'audit/%_',limit:1,cursor:page.cursor});
+  assert.equal(end.truncated,false);
+  assert.equal(end.objects.length,1);
+  assert.deepEqual([...new Uint8Array(await (await db.get(end.objects[0].key)).arrayBuffer())],[0,255]);
+  await db.delete(key);
+  assert.equal(await db.get(key),null);
+});

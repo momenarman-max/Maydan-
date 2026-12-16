@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {"node": ">=22.13"},
   "scripts": {
     "dev": "node dev.mjs",
-    "rehearse": "node dev.mjs --rehearsal",
+    "rehearse": "node dev.mjs --rehearsal --sqlite",
+    "integration": "node --env-file=.env dev.mjs --sqlite",
     "build": "node build.mjs",
     "test": "node --test"
   },

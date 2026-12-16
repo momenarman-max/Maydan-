@@ -103,6 +103,7 @@ try {
       if(sector==='energy'){
         assert.equal(completed.return_message.event_type,'education.facility.context');
         assert.equal(completed.return_message.target_module,'energy');
+        assert.equal(completed.return_message.payload.source_ref,'FIX-LEARN-01');
       }else assert.ok(!completed.return_message);
       row.sector_return=completed.return_status;
       row.independent_retry='incorrect independent answer recorded for review, corrected without a hint';
@@ -138,6 +139,25 @@ try {
       assert.equal(await standalone.locator('#scenarioChoice').inputValue(),scenario);
       assert.equal(await standalone.locator('html').getAttribute('lang'),'ar');
       await standalone.close();
+      // Each locale gets a clean session and the same numeric answers.
+      row.completed_languages=['ar'];
+      for(const language of ['en','uk']){
+        const translated=await browser.newPage({viewport:{width:report.viewport_width,height:844}});
+        translated.setDefaultTimeout(6000);
+        try{
+          await translated.goto(full.href);
+          await translated.selectOption('#lang',language);
+          assert.equal(await translated.locator('html').getAttribute('lang'),language);
+          assert.equal(await translated.locator('#scenarioChoice').inputValue(),scenario);
+          const exercise=translated.locator('#activity');
+          for(const value of answers)await answer(exercise,value);
+          await exercise.locator('button').filter({hasText:'ED5'}).waitFor();
+          const copy=await trace(translated,translated);
+          assert.equal(copy.relationship_id,route);
+          assert.deepEqual(copy.readings.map(p=>p.message_id),completed.readings.map(p=>p.message_id));
+          row.completed_languages.push(language);
+        }finally{await translated.close()}
+      }
       row.case_evidence_and_navigation='passed';
       await openDetails(page.locator('#exchangeTitle'));
       await page.locator('#reject').click();

@@ -30,6 +30,10 @@ async function serve(request,env){
     if(request.method==='GET'&&body==null)return new Response(null,{status:503,headers:{'Retry-After':'15'}});
     return new Response(body,{headers});
   }
+  // The old classroom simulator can issue local team keys only in standalone mode.
+  if((env.HUB_URL||env.HUB_API_KEY)&&request.method!=='GET'&&['/api/transport','/api/transport/key','/api/sector-inbox'].includes(path)){
+    return json({error:{code:'HUB_REQUIRED',message:'Use the V3 Integration Hub',details:{}}},403);
+  }
   if(['/api/sessions','/api/extension','/api/power-project','/api/sector-inbox','/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
   if(path==='/api/transport-example' && request.method==='GET')return json({data_mode:'demo',period:{from:'2026-11-01',to:'2026-11-07'},stops:[
     {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},

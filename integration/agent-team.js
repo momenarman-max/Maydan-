@@ -12,8 +12,6 @@ export function intake(messages){
  eduComparison(events);
  const e=events[0],route=e.relationship_id,[field,unit]=fields[route];
  const values=events.map(e=>e.payload[field]);
- if(route==='R23'&&e.payload.approval_ref===e.payload.source_ref)throw Error('AMBIGUOUS_APPROVAL');
- if(values.some(x=>typeof x==='number'&&x>Number.MAX_SAFE_INTEGER/10000))throw Error('OUT_OF_RANGE');
  const skill=values.length===2?(values[0]===0?'delta':'percent'):route;
  return {events,values,skill,unit,route,kind:e.payload.data_kind,scenario:e.scenario_id,ids:events.map(x=>x.message_id)};
 }

@@ -4,9 +4,14 @@ function eduDated(value){
  return typeof value==='string'&&/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value.slice(0,10)).toISOString().slice(0,10)===value.slice(0,10);
 }
 function eduStable(v){return !v||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(eduStable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+eduStable(v[k])).join(',')+'}'}
-function eduEnvelope(e,eduSchemas){
- const schema=typeof e?.event_type==="string"&&eduSchemas[e.event_type],p=e?.payload;
- if(!schema||!Object.hasOwn(eduSchemas,e.event_type)||e.event_type==='education.facility.context'||e.target_module!=='education'||e.source_agent_id!==schema.properties.source_agent_id.const||e.source_module!==schema.properties.source_module.const||e.relationship_id!==schema.properties.relationship_id.const)throw eduFault('UNAUTHORIZED_DIRECTION',403);
+const eduRoster=['city-data','curriculum','activity-design','guidance','assessment'];
+function eduSchema(e,schemas){
+ return typeof e?.event_type==='string'&&Object.hasOwn(schemas,e.event_type)?schemas[e.event_type]:null;
+}
+function eduEnvelope(e,eduSchemas,direction='in'){
+ const schema=eduSchema(e,eduSchemas),p=e?.payload;
+ const outbound=e?.event_type==='education.facility.context';
+ if(!schema||outbound!==(direction==='out')||['target_module','source_agent_id','source_module','relationship_id'].some(k=>e[k]!==schema.properties[k].const))throw eduFault('UNAUTHORIZED_DIRECTION',403);
  if(typeof e.scenario_id!=='string'||!eduUUID.test(e.message_id)||!eduUUID.test(e.correlation_id)||e.simulated!==true||e.schema_version!=='3.0'||e.message_type!=='event'||!/^SCN-[\w-]+$/.test(e.scenario_id)||!p||typeof p!=='object'||Array.isArray(p))throw eduFault('INVALID_MESSAGE');
  if(!schema.properties.scenario_id.enum.includes(e.scenario_id)||typeof e.message_id!=='string'||typeof e.correlation_id!=='string')throw eduFault('INVALID_MESSAGE');
  if('incident_id' in e&&(typeof e.incident_id!=='string'||!/^INC-\d{8}-\d{4}$/.test(e.incident_id)))throw eduFault('INVALID_MESSAGE');
@@ -17,7 +22,10 @@ function eduEnvelope(e,eduSchemas){
   const value=p[name];
   if(rule.type==='string'?typeof value!=='string'||!value.trim():!Number.isFinite(value)||value<0||rule.type==='integer'&&!Number.isInteger(value))throw eduFault('INVALID_MESSAGE');
  }
- if(!eduDated(e.timestamp)||!eduDated(p.window_start)||!eduDated(p.window_end)||Date.parse(p.window_end)<=Date.parse(p.window_start)||!(def.data_kind.enum||[def.data_kind.const]).includes(p.data_kind))throw eduFault('INVALID_MESSAGE');
+ if(!eduDated(e.timestamp)||!eduDated(p.window_start)||!eduDated(p.window_end)||Date.parse(p.window_end)<=Date.parse(p.window_start))throw eduFault('INVALID_MESSAGE');
+ if(def.data_kind&&!(def.data_kind.enum||[def.data_kind.const]).includes(p.data_kind))throw eduFault('INVALID_MESSAGE');
+ if(e.relationship_id==='R23'&&p.approval_ref.trim()===p.source_ref.trim())throw eduFault('AMBIGUOUS_APPROVAL');
+ if(Object.values(p).some(x=>typeof x==='number'&&x>Number.MAX_SAFE_INTEGER/10000))throw eduFault('OUT_OF_RANGE');
 }
 function eduComparison(events){
  const first=events[0],last=events.at(-1);
@@ -29,4 +37,4 @@ async function eduFingerprint(e){
  const bytes=new TextEncoder().encode(eduStable(e));
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 }
-export {eduEnvelope,eduComparison,eduFingerprint};
+export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated};

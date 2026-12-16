@@ -20,9 +20,64 @@ const errors={INVALID_MESSAGE:'الرسالة لا تطابق حقول العق�
 function line(parent,s,tag='p'){
  const node=document.createElement(tag);node.textContent=s;parent.append(node);return node;
 }
+const reasons={...errors,STALE_DATA:'تاريخ القراءة خارج الفترة المسموحة. اطلب قراءة حديثة.',CONFLICT:'استُخدم المعرّف سابقًا لرسالة مختلفة.'};
+function prepareSyncReport(){
+ if($('syncStatus'))return;
+ const report=document.createElement('div');
+ report.id='syncReport';report.hidden=true;
+ const status=line(report,'');
+ status.id='syncStatus';status.setAttribute('role','status');
+ const details=document.createElement('details');
+ details.id='rejections';details.hidden=true;report.append(details);
+ line(details,'راجع أسباب الرفض','summary');
+ const list=document.createElement('ul');list.id='rejectedMessages';details.append(list);
+ $('liveActions').after(report);
+}
+function showBatch(result){
+ const list=$('rejectedMessages');
+ list.replaceChildren();
+ $('rejections').hidden=!result.rejected.length;
+ for(const row of result.rejected){
+  const li=document.createElement('li');
+  list.append(li);
+  const missing={source_ref:'ينقص مرجع المصدر',approval_ref:'ينقص مرجع الموافقة',window_start:'تنقص بداية الفترة',window_end:'تنقص نهاية الفترة'};
+  const reason=row.field?(missing[row.field]||'ينقص حقل إلزامي')+' · '+row.field:reasons[row.code];
+  line(li,(row.relationship_id?row.relationship_id+' · ':'')+(reason||'راجع عقد الرسالة.'),'span');
+  line(li,row.message_id||'لا يوجد معرّف صالح','code');
+ }
+ const time=new Date(result.time).toLocaleTimeString('ar-PS',{hour:'2-digit',minute:'2-digit'});
+ const summary='مزامنة '+time+' · قُبلت '+result.received+' جديدة · تكرّرت '+result.duplicates+' · رُفضت '+result.rejected.length;
+ const archived=result.excluded?.length?' · قراءات سابقة خارج الفترة المسموحة '+result.excluded.length:'';
+ $('syncStatus').textContent=summary+archived+(result.items.length?'':' · لا توجد قراءات سارية. اطلب بيانات حديثة ثم أعد المزامنة.');
+}
+function showHandoffs(parent,trace){
+ const sends=trace.filter(e=>e.status==='sending');
+ if(!sends.length)return;
+ const details=document.createElement('details');
+ details.id='handoffs';parent.append(details);
+ line(details,'تتبّع التسليمات بين الوكلاء · '+sends.length+' من 8','summary');
+ line(details,'معرّف التتبّع المشترك','small');
+ line(details,sends[0].correlation_id,'code');
+ const list=document.createElement('ol');
+ details.append(list);
+ const stages={design:'تصميم النشاط',guide:'التوجيه',assess:'التقييم'};
+ for(const s of sends){
+  const receiver=s.payload.counterpart_agent_id;
+  const received=trace.find(e=>e.status==='processing'&&e.source_agent_id===receiver&&e.payload.counterpart_agent_id===s.source_agent_id&&e.payload.action===s.payload.action&&e.correlation_id===s.correlation_id);
+  const li=document.createElement('li');list.append(li);
+  line(li,stages[s.payload.action]+' · '+(received?'بدأ المستلم المعالجة':'بانتظار المعالجة'),'strong');
+  line(li,s.source_agent_id+' → '+receiver,'code');
+  line(li,'إرسال','small');line(li,s.message_id,'code');
+  if(received){line(li,'استلام','small');line(li,received.message_id,'code')}
+ }
+}
 async function post(path,body){
  const res=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!res.ok)throw Error(res.status===403?'سجّل دخول المعلّم أولًا.':'تعذّر إتمام الربط. راجع إعداد المركز وأعد المحاولة.');
+ if(!res.ok){
+  const code=(await res.json().catch(()=>null))?.error?.code;
+  const recovery={FORBIDDEN:'سجّل دخول المعلّم أولًا.',HUB_401:'راجع مفتاح المركز على الخادم.',HUB_403:'راجع صلاحيات قطاع التعليم في المركز.',SYNC_CONFLICT:'سبقتك مزامنة أخرى. أعد المزامنة لتحديث السجلّ.',RECEIVE_PENDING:'لم يصل إقرار الاستلام. أعد المزامنة أولًا.'};
+  throw Error(recovery[code]||reasons[code]||'تعذّر إتمام الربط. راجع اتصال المركز ثم أعد المحاولة.');
+ }
  return res.json();
 }
 export function groups(items){
@@ -52,6 +107,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
   const {report:r}=run,checks=$('checks');checks.replaceChildren();
   const where=r.environment==='local-rehearsal'?'مركز محلي وشركاء محاكون':r.environment==='configured-hub'?'المركز المهيّأ على الخادم':local?'سجلّ محاكاة محفوظ دون اتصال':'فحص محلي دون إرسال';
   $('origin').textContent=where+' · '+r.source;
+  $('hubNote').classList.toggle('bad',!!run.error||!!r.blocked);
   $('hubNote').textContent=run.error||run.note||'';
   $('repeatSync').hidden=!run.failed;
   $('checkReturn').hidden=!r.schedule;
@@ -61,11 +117,15 @@ export function liveTeam({cases,records,download,initial,onCase}){
     const d=document.createElement('details');checks.append(d);
     line(d,statusText[a.status]+' · '+a.message_id.slice(0,8),'summary');
     line(d,a.message_id+'\nSHA-256 · '+a.hash,'code');
-    if(a.activity)line(d,'ED1 · '+a.activity.message_id,'code');
+    if(a.activity){
+     const source=run.messages.find(m=>m?.message_id===a.message_id);
+     if(source)line(d,source.source_agent_id+' → '+a.activity.source_agent_id,'code');
+     line(d,'ED1 · '+a.activity.message_id,'code');
+    }
     for(const e of a.errors)line(d,e.code+' · '+e.time,'code');
    }
   }else line(checks,local?'افتح النسخة المتصلة لمطابقة الاستلام مع المركز. يمكنك الآن اختبار قرارات الوكلاء محليًا.':'اختر المزامنة لمقارنة الرسائل ببيانات المركز. لا تُرسَل ملفات الاختبار إليه.');
-  if(r.trace.length)line(checks,'التسليمات بين الوكلاء التي أقرّها المركز · '+r.trace.filter(e=>e.status==='sending').length+' من 8');
+  showHandoffs(checks,r.trace);
   if(r.schedule){
    const latest=r.receipts.at(-1);
    line(checks,'أقرّ المركز جدول الحصص. '+(!latest?'بانتظار ردّ الطاقة.':latest.status==='error'?'أفاد مستقبِل الطاقة بخطأ.':latest.status==='completed'?'أكد مستقبِل الطاقة إتمام المعالجة.':'بدأ مستقبِل الطاقة المعالجة.')+(r.environment==='local-rehearsal'?' هذا ردّ محاكاة فقط.':''));
@@ -133,20 +193,32 @@ export function liveTeam({cases,records,download,initial,onCase}){
  selector.onchange=launch;$('newTeam').onclick=launch;
  $('badTeam').onclick=()=>start([rejectionCopy(selected().messages[0])],'اختبار الرفض');
  $('syncTeam').hidden=local;
+ if(!local)prepareSyncReport();
  $('syncTeam').onclick=async()=>{
-  const button=$('syncTeam');button.disabled=true;
+  const button=$('syncTeam');button.disabled=true;connected=false;
+  $('syncReport').hidden=false;
+  $('rejections').hidden=true;$('rejections').open=false;
+  $('syncStatus').classList.remove('bad');
+  $('syncStatus').textContent='جارٍ مطابقة الرسائل مع سجلّ المركز…';
   try{
    const result=await post('sync',{});
    const synced=groups(result.items).map(messages=>{
     const e=messages[0],key=Object.keys(records).find(k=>records[k][0].relationship_id===e.relationship_id&&records[k][0].scenario_id===e.scenario_id);
     return {messages,synced:true,title:(cases[key]?.name||e.relationship_id)+' · '+messages.map(m=>m.payload.dataset_id).join(' / ')};
    });
-   if(!synced.length)throw Error('لا توجد قراءات سارية. راجع تاريخ رسائل القطاع.');
+   showBatch(result);
+   if(!synced.length){
+    active.error='توقّف التسليم لحين وصول قراءة سارية.';describe(active);
+    return;
+   }
    const was=selected().messages[0];
    const index=synced.findIndex(r=>r.messages[0].relationship_id===was.relationship_id&&r.messages[0].scenario_id===was.scenario_id);
    connected=true;runs.splice(0,runs.length,...synced);choices(Math.max(0,index));launch();
-  }catch(err){active.error=err.message;describe(active)}
-  finally{button.disabled=false}
+  }catch(err){
+   $('syncStatus').classList.add('bad');
+   $('syncStatus').textContent=err instanceof TypeError?'انقطع الاتصال. تحقّق من الشبكة ثم أعد المزامنة.':err.message;
+   active.error='توقّف التسليم. السجلّ المعروض من الجولة السابقة.';describe(active);
+  }finally{button.disabled=false}
  };
  $('senderCopy').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;

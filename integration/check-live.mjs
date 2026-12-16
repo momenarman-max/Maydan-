@@ -28,6 +28,14 @@ try{
  await p.goto(url+'/dev/training');await p.goto(url+'/review.html#live');
  await p.click('#syncTeam');
  await p.waitForFunction(()=>document.getElementById('origin').innerText.includes('محاكون'));
+ const batchText=await p.innerText('#syncStatus');
+ assert.match(batchText,/قُبلت 10 جديدة .*تكرّرت 0 .*رُفضت 10/);
+ assert.equal(await p.locator('#rejectedMessages li').count(),10);
+ await p.click('#rejections summary');
+ assert.match(await p.innerText('#rejectedMessages'),/R23 .*approval_ref/);
+ assert.match(await p.innerText('#rejectedMessages'),/R24 .*source_ref/);
+ await p.screenshot({path:out+'/batch.png'});
+ await p.click('#rejections summary');
  const options=await p.locator('#channel option').allTextContents();
  assert.equal(options.length,8);
  const correct={energy:['16.67','20','40','-10'],waste:['37.5','-25'],transportation:['2','2.5'],healthcare:['3','5'],water:['8000','9000'],emergency:['permit','hold','permit'],agriculture:['30000','31000'],market:['30000','31000']};
@@ -69,6 +77,12 @@ try{
    assert.equal(positive.receipts.length,1);assert.equal(positive.receipts[0].status,'completed');
    assert.equal(positive.receipts[0].related_message_id,positive.schedule.message_id);
    await p.screenshot({path:out+'/energy-receipt.png',fullPage:true});
+   await p.click('#handoffs summary');
+   assert.equal(await p.locator('#handoffs li').count(),8);
+   const trace=await p.innerText('#handoffs');
+   assert.ok(trace.includes(first.correlation_id)&&sends.every(s=>trace.includes(s.message_id)));
+   await p.locator('#handoffs').evaluate(e=>e.scrollIntoView());
+   await p.screenshot({path:out+'/handoffs.png'});
   }else assert.ok(!positive.schedule);
   const changed=structuredClone(messages);changed[0].payload.dataset_id+='-CHANGED';
   await upload(changed);
@@ -82,7 +96,20 @@ try{
  await p.click('#newTeam');
  await p.waitForFunction(()=>!document.getElementById('saveAudit').disabled);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.click('#handoffs summary');
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.screenshot({path:out+'/mobile.png',fullPage:true});
+ await p.route('**/api/education/hub/sync',route=>route.abort());
+ await p.click('#syncTeam');
+ await p.waitForFunction(()=>document.getElementById('syncStatus').textContent.includes('انقطع الاتصال'));
+ assert.ok(await p.isEnabled('#syncTeam'));
+ await p.unroute('**/api/education/hub/sync');
+ await p.click('#syncTeam');
+ await p.waitForFunction(()=>document.getElementById('syncStatus').textContent.includes('قُبلت 0 جديدة'));
+ assert.ok(await p.isHidden('#rejections'));
+ await p.route('**/api/education/hub/sync',route=>route.fulfill({json:{time:new Date().toISOString(),received:0,duplicates:0,rejected:[],items:[]}}));
+ await p.click('#syncTeam');
+ await p.waitForFunction(()=>document.getElementById('syncStatus').textContent.includes('لا توجد قراءات سارية'));
  assert.deepEqual(errors,[]);
  await writeFile(out+'/exchanges.json',JSON.stringify({external_approval:null,cases:casesSeen},null,2));
 } finally {await browser.close()}

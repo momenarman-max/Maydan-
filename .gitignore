@@ -2,4 +2,7 @@ dist/
 /run/
 node_modules/
 .env
-.env.local
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*

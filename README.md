@@ -5,6 +5,10 @@ Your city. Your classroom. Your future.
 
 [افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/) · [شاهد الحصّة في دقيقة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [نزّل ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) · [صور التجربة ونتائجها](docs/demo-v105/README.md) · [مساهمات الفريق](docs/R24-REVIEW.md#contribution-register)
 
+**المهمة الثانية · قطاع التعليم V3.0**　[التشغيل والتسليم](integration/TASK-2.md) · [سجلّات الاختبار المحلي](integration/evidence/task2/) · [مراحل الأعضاء الخمسة](docs/TEAM-PHASES.md)
+
+للتجربة بعد تثبيت الحزم شغّل `npm run rehearse` وافتح [شاشة الوكلاء](http://127.0.0.1:4173/dev/team) ثم اختر «زامن مع المركز». يستعمل هذا الأمر مركزًا محليًا وبيانات اصطناعية. القبول مع القطاعات يحتاج اختبارًا مشتركًا عبر مركز الإدارة.
+
 [![مَيْدان، المدينة صفّك والمستقبل قرارك](social-preview.jpg)](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/)
 
 **هل تكفي طاقة المدرسة لتشغيل مختبرين؟** اختر الطاقة على خريطة الخليل، ووزّع تشغيل المختبرين على ساعتين. قارن السحب بحدّ المدرسة، ثم اختبر قرارك عندما تحجب الغيوم ضوء الشمس.
@@ -48,7 +52,7 @@ Your city. Your classroom. Your future.
 
 ## التشغيل
 
-نزّل [ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) وفكّ الضغط، أو استنسخ المستودع. من المجلّد الذي يحتوي على `package.json`، استخدم Node.js 22 أو أحدث وشغّل الأوامر التالية.
+نزّل [ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) وفكّ الضغط، أو استنسخ المستودع. من المجلّد الذي يحتوي على `package.json`، استخدم Node.js 22.13 أو أحدث، ونوصي بالإصدار 24، وشغّل الأوامر التالية.
 
 ```sh
 npm ci

@@ -33,9 +33,15 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   if(!process.argv.includes('--prebuilt'))execFileSync(process.execPath,['build.mjs'],{cwd:root,env:{...process.env,TEACHER_OWNER_EMAIL:owner},stdio:'inherit'});
   const worker=(await import(new URL('./dist/server/index.js',import.meta.url))).default;
   const rehearsal=process.argv.includes('--rehearsal');
-  const env={TEACHER_OWNER_EMAIL:owner,TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:localBucket(rehearsal?join(tmpdir(),'eduverse-rehearsal-'+session):process.env.DEV_DATA_DIR||join(tmpdir(),'eduverse-dev-'+createHash('sha256').update(root).digest('hex').slice(0,12))),LOCAL_ASSETS:path=>readFileSync(join(root,path.slice(1)))};
+  const sqlite=process.argv.includes('--sqlite');
+  const fingerprint=value=>createHash('sha256').update(value).digest('hex').slice(0,12);
+  const dir=rehearsal?join(tmpdir(),'eduverse-rehearsal-'+session):process.env.DEV_DATA_DIR||
+    (sqlite?join(root,'run','db'):join(tmpdir(),'eduverse-dev-'+fingerprint(root)));
+  const database=rehearsal?'rehearsal.sqlite':'education-'+fingerprint(process.env.HUB_URL||'offline')+'.sqlite';
+  const bucket=sqlite?(await import('./server/sqlite-bucket.mjs')).sqliteBucket(join(dir,database)):localBucket(dir);
+  const env={TEACHER_OWNER_EMAIL:owner,TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:bucket,LOCAL_ASSETS:path=>readFileSync(join(root,path.slice(1)))};
   // Optional provider credentials stay in the local Worker runtime.
-  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','ENERGY_RECEIPT_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
+  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
     if(!rehearsal&&process.env[key])env[key]=process.env[key];
   }
   if(rehearsal){
@@ -55,6 +61,10 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     env.HUB_URL='http://127.0.0.1:'+hub.server.address().port;
     env.EDUCATION_TEST_CLOCK='2026-12-05T10:42:00+02:00';
     console.log('Local simulated Hub only. A new rehearsal starts with empty teacher records.');
+  }
+  if(env.HUB_URL&&env.HUB_API_KEY){
+    const ready=await worker.fetch(new Request(url+'/health'),env);
+    if(!ready.ok)console.warn('Hub unavailable. Check /health to retry registration.');
   }
   http.createServer(async(req,res)=>{
     try{

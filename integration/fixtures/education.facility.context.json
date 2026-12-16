@@ -14,7 +14,7 @@
     "window_start": "2026-12-05T10:00:00+02:00",
     "window_end": "2026-12-05T10:52:00+02:00",
     "schedule_label": "class session",
-    "source_ref": "FIX-MAP-01"
+    "source_ref": "FIX-LEARN-01"
   },
   "relationship_id": "R15",
   "event_type": "education.facility.context"

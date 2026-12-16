@@ -5,11 +5,45 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {localBucket} from '../dev.mjs';
+import {sqliteBucket} from '../server/sqlite-bucket.mjs';
+import {fixtureEvents,mockHub} from '../integration/mock-hub.mjs';
 execFileSync(process.execPath,['build.mjs'],{env:{...process.env,TEACHER_OWNER_EMAIL:'owner@example.test'}});
 const worker=(await import('../dist/server/index.js')).default;
 const gatewaySecret=crypto.randomUUID();
 const gateway={'x-eduverse-gateway-key':gatewaySecret};
 const base='http://127.0.0.1:4173',owner={...gateway,'oai-authenticated-user-id':'t1','oai-authenticated-user-email':'owner@example.test'},guest={...gateway,'oai-authenticated-user-id':'t2','oai-authenticated-user-email':'t2@example.test'};
+test('the built Worker resumes its Hub cursor and deduplicates persisted readings after reopening SQLite',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'maydan-sync-')),file=join(dir,'team.sqlite');
+  const key=crypto.randomUUID(),items=fixtureEvents(),hub=mockHub(key,items);
+  await new Promise(ok=>hub.server.listen(0,'127.0.0.1',ok));
+  const env={TEACHER_GATEWAY_SECRET:gatewaySecret,BUCKET:sqliteBucket(file),HUB_API_KEY:key,
+    HUB_URL:'http://127.0.0.1:'+hub.server.address().port,EDUCATION_TEST_CLOCK:'2026-12-05T10:42:00+02:00'};
+  t.after(()=>{hub.server.close();env.BUCKET.close();rmSync(dir,{recursive:true,force:true})});
+  const sync=async()=>{
+    const response=await worker.fetch(new Request(base+'/api/education/hub/sync',{
+      method:'POST',headers:{origin:base,...owner,'Content-Type':'application/json'},body:'{}'}),env);
+    assert.equal(response.status,200);
+    return response.json();
+  };
+  assert.equal((await sync()).received,10);
+  env.BUCKET.close();
+  env.BUCKET=sqliteBucket(file);
+  items.push(items[0],{...items[0],message_id:crypto.randomUUID()});
+  const batch=await sync();
+  assert.equal(batch.received,1);
+  assert.equal(batch.duplicates,1);
+  assert.equal(batch.items.length,11);
+  assert.equal([...hub.events.values()].filter(e=>e.payload.action==='validated_dataset').length,11);
+});
+test('a configured V3 server disables direct partner writes and key issuance',async()=>{
+  const env={HUB_URL:'https://hub.test',TEACHER_GATEWAY_SECRET:gatewaySecret};
+  for(const [path,method] of [['/api/transport/key','POST'],['/api/sector-inbox?key=1','POST'],['/api/transport','PUT'],['/api/sector-inbox','PUT']]){
+    const req=new Request(base+path,{method,headers:{origin:base,...owner}});
+    const result=await worker.fetch(req,env);
+    assert.equal(result.status,403);
+    assert.equal((await result.json()).error.code,'HUB_REQUIRED');
+  }
+});
 test('API responses, room isolation and write limits',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'eduverse-test-'));t.after(()=>rmSync(dir,{force:true,recursive:true}));
   const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret};

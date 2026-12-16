@@ -70,6 +70,8 @@ test('seven education links: registration, scoped polling, rejection, restart-sa
  const receipt={schema_version:'3.0',message_type:'agent_activity',source_module:'energy',source_agent_id:'energy.energy-analysis',target_module:'platform',message_id:crypto.randomUUID(),simulated:true,incident_id:incident,correlation_id:context.correlation_id,scenario_id:context.scenario_id,timestamp:context.timestamp,status:'processing',payload:{action:'received_schedule',summary:'Received schedule',related_message_id:context.message_id}};
  assert.equal((await submit(receipt,'local-energy')).status,503);
  env.ENERGY_RECEIPT_KEY='local-energy';
+ assert.equal((await submit(receipt,'local-energy')).status,503);
+ env.REHEARSAL_MODE=true;
  assert.equal((await submit(receipt,'wrong-key')).status,403);
  assert.equal((await submit({...receipt,correlation_id:crypto.randomUUID()},'local-energy')).status,409);
  assert.equal((await submit({...receipt,payload:{...receipt.payload,related_message_id:crypto.randomUUID()}},'local-energy')).status,404);
@@ -82,6 +84,7 @@ test('seven education links: registration, scoped polling, rejection, restart-sa
  assert.equal((await (await call(contextPath,{ids:[...energyIds].reverse()})).json()).event,null);
  assert.equal((await call(contextPath,{ids:[energyIds[0],energyIds[0]]})).status,400);
  assert.equal(schedules[0]?.incident_id,incident);
+ assert.equal(schedules[0]?.payload.source_ref,'FIX-LEARN-01');
  assert.ok([...hub.events.values()].some(e=>e.message_type==='agent_activity'&&e.incident_id===incident));
  assert.equal(schedules.length,1);assert.deepEqual(Object.keys(schedules[0].payload).sort(),['facility_group','schedule_label','source_ref','window_end','window_start']);
  assert.equal(new Set(fixtures.map(e=>e.relationship_id)).size,7);
@@ -95,7 +98,9 @@ test('seven education links: registration, scoped polling, rejection, restart-sa
  env.EDUCATION_TEST_CLOCK='2026-12-08T10:42:00+02:00';
  const expired=await(await call(path,{})).json();
  assert.equal(expired.items.length,0);
- assert.equal(expired.rejected.length,fixtures.length);
+ assert.equal(expired.rejected.length,0);
+ assert.equal(expired.excluded.length,fixtures.length);
+ assert.ok(expired.excluded.every(x=>x.code==='STALE_DATA'));
  assert.equal((await(await call('/api/education/hub/step',{ids:energyIds,step:'design'})).json()).error.code,'STALE_DATA');
  env.EDUCATION_TEST_CLOCK=firstTime;
  for(const f of fixtures){

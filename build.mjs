@@ -102,6 +102,11 @@ assets['/integration/evidence/classroom-check.json']=JSON.stringify({
 });
 const followUpBundle=await build({entryPoints:['integration/agent-view.js'],bundle:true,globalName:'learningTeam',format:'iife',write:false,minify:true,charset:'utf8',target:'es2022'});
 const educationPage=r24Downloads(read('education-v8.html'))
+  .replace(/(<script type="application\/json" id="fixtures">)([\s\S]*?)<\/script>/,(_,tag,data)=>{
+    const fixtures=JSON.parse(data);
+    fixtures['education.facility.context'].events=[JSON.parse(read('integration/fixtures/education.facility.context.json'))];
+    return tag+JSON.stringify(fixtures).replaceAll('<','\\u003c')+'</script>';
+  })
   .replace('const adaptiveSessions=new Map();',()=>followUpBundle.outputFiles[0].text+'\nconst adaptiveSessions=new Map();')
   .replace('<script src="sector-cases.js"></script>','')
   .replace('<script src="energy-evidence.js"></script>','')
