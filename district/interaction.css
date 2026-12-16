@@ -73,3 +73,13 @@
  html {scroll-behavior:auto!important}
  *,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
 }
+
+@media screen {
+ html[data-surface] body #hubReadiness:not([hidden]) {
+  display:block;margin-block:.75rem;padding:.75rem 1rem;line-height:1.75;border-radius:10px;
+  color:var(--campus-text);background:var(--campus-soft);border-inline-start:4px solid var(--campus-green)
+ }
+ html[data-surface] body #hubReadiness.bad {background:var(--campus-warm);border-color:var(--campus-gold)}
+ html[data-surface=lab] #checkHub {margin-inline-end:.5rem}
+ html[data-surface=review] #liveActions .tools #checkHub {min-height:44px}
+}

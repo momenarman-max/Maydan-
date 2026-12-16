@@ -1,6 +1,7 @@
 import {enterStep} from '../district/step.js';
 import {teamSession} from './agent-team.js';
 export {groups,verifyReading} from './readings.js';
+export {addHubCheck,hubText} from './hub-check.js';
 const modes={probe:'محاولة أولى',coach:'تدريب بمساعدة',transfer:'اختبار بأرقام جديدة',complete:'اكتملت الجولة'};
 const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
 export function showTeam(host,session,onStep=()=>{}){

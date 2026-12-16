@@ -206,3 +206,45 @@ test('corrected rejected content needs a new message ID',async t=>{
   log.items=[{...valid,message_id:crypto.randomUUID()}];
   assert.equal((await call()).received,1);
 });
+
+test('missing Hub settings and self-references stop before transport and recover when configured',async t=>{
+ const {call,log,env}=setup(t,[fixture('R15')]);
+ const purpose='diagnostic-test-key';
+ env.HUB_API_KEY=purpose;
+ for(const [address,reason] of [
+  ['', 'HUB_NOT_CONFIGURED'],
+  ['https://education.test/', 'INVALID_HUB_CONFIG'],
+  ['http://hub.test', 'INVALID_HUB_CONFIG'],
+  ['https://hub.test/?secret='+purpose, 'INVALID_HUB_CONFIG']
+ ]){
+  env.HUB_URL=address;
+  const check=await call('health');
+  assert.equal(check.status,503);
+  assert.equal(check.error.code,'SERVICE_UNAVAILABLE');
+  assert.deepEqual(check.error.details,{reason});
+  assert.ok(!JSON.stringify(check).includes(purpose));
+  assert.equal((await call()).error.code,reason);
+ }
+ env.HUB_URL='https://hub.test///';env.HUB_API_KEY=' ';
+ assert.equal((await call('health')).error.details.reason,'HUB_NOT_CONFIGURED');
+ assert.deepEqual([log.registrations.length,log.sent.length,log.cursors.length],[0,0,0]);
+ env.HUB_API_KEY=purpose;
+ assert.equal((await call('health')).version,'3.0');
+ assert.equal(log.registrations.length,5);
+ assert.equal((await call()).received,1);
+ assert.equal(log.registrations.length,5);
+});
+
+test('readiness distinguishes an unavailable Hub, denied access and wrong V3 version',async t=>{
+ const {call,log}=setup(t,[]);
+ for(const [status,reason] of [[503,'HUB_UNAVAILABLE'],[401,'HUB_ACCESS_DENIED'],[403,'HUB_ACCESS_DENIED']]){
+  log.health=status;
+  assert.deepEqual((await call('health')).error.details,{reason});
+ }
+ log.health=200;log.version='2.0';
+ assert.equal((await call('health')).error.details.reason,'HUB_PROTOCOL_ERROR');
+ assert.equal(log.registrations.length,0);
+ log.version='3.0';
+ assert.equal((await call('health')).status,'ok');
+ assert.equal(log.registrations.length,5);
+});

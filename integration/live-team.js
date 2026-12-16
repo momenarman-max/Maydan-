@@ -1,6 +1,7 @@
 import {teamSession} from './agent-team.js';
 import {groups} from './readings.js';
 import {showTeam} from './agent-view.js';
+import {addHubCheck,hubText} from './hub-check.js';
 import {eduFingerprint} from './contract-rules.js';
 import {rejectionCopy} from './partner-rehearsal.js';
 import rehearsal from '../docs/demo-v105/results/exchanges.json' with {type:'json'};
@@ -78,7 +79,7 @@ async function post(path,body){
  if(!res.ok){
   const code=(await res.json().catch(()=>null))?.error?.code;
   const recovery={SERVICE_UNAVAILABLE:'مركز الربط غير متاح. تحقّق من إعدادات الخادم والاتصال ثم أعد المزامنة.',STEP_OUT_OF_ORDER:'أكمل الخطوة السابقة ثم أعد المحاولة.',FORBIDDEN:'سجّل دخول المعلّم أولًا.',HUB_401:'راجع مفتاح المركز على الخادم.',HUB_403:'راجع صلاحيات قطاع التعليم في المركز.',SYNC_CONFLICT:'سبقتك مزامنة أخرى. أعد المزامنة لتحديث السجلّ.',RECEIVE_PENDING:'لم يصل إقرار الاستلام. أعد المزامنة أولًا.'};
-  throw Error(recovery[code]||reasons[code]||'تعذّر إتمام الربط. راجع اتصال المركز ثم أعد المحاولة.');
+  throw Error(recovery[code]||hubText(code)||reasons[code]||'تعذّر إتمام الربط. راجع اتصال المركز ثم أعد المحاولة.');
  }
  return res.json();
 }
@@ -183,7 +184,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
  selector.onchange=launch;$('newTeam').onclick=launch;
  $('badTeam').onclick=()=>start([rejectionCopy(selected().messages[0])],'اختبار الرفض');
  $('syncTeam').hidden=local;
- if(!local)prepareSyncReport();
+ if(!local){prepareSyncReport();addHubCheck($('syncTeam'),$('liveActions'))}
  $('syncTeam').onclick=async()=>{
   const button=$('syncTeam');button.disabled=true;connected=false;
   button.setAttribute('aria-busy','true');

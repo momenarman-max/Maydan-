@@ -6,24 +6,35 @@ function eduFresh(env,e){
  const age=Date.parse(eduTime(env))-Date.parse(e.timestamp);
  return Number.isFinite(age)&&age>=-300000&&age<=Number(env.EDUCATION_MAX_AGE_SECONDS||86400)*1000;
 }
-function eduConfigured(env){
- try{
-  const u=new URL(env.HUB_URL);
-  return !!env.HUB_API_KEY?.trim()&&!u.username&&!u.password&&!u.search&&!u.hash&&
-   (u.protocol==='https:'||u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname));
- }catch{return false}
+// Keep diagnostics free of addresses, credentials, upstream bodies and exceptions.
+function eduHubBase(env,origin){
+ if(!env.HUB_URL?.trim()||!env.HUB_API_KEY?.trim())throw eduFault('HUB_NOT_CONFIGURED',503);
+ let u;
+ try{u=new URL(env.HUB_URL.trim())}catch{throw eduFault('INVALID_HUB_CONFIG',503)}
+ const local=u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname);
+ if((u.protocol!=='https:'&&!local)||u.username||u.password||u.search||u.hash||
+    u.origin===origin||u.origin===env.EDUVERSE_SITES_ORIGIN||/[\r\n]/.test(env.HUB_API_KEY.trim())){
+  throw eduFault('INVALID_HUB_CONFIG',503);
+ }
+ return u.origin+u.pathname.replace(/\/+$/,'');
+}
+function eduHubReason(code){
+ if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','REGISTRATION_FAILED','INVALID_CLOCK_POLICY'].includes(code))return code;
+ if(code==='HUB_401'||code==='HUB_403')return 'HUB_ACCESS_DENIED';
+ if(['INVALID_HUB_HEALTH','INVALID_HUB_RESPONSE','INVALID_HUB_STATUS','INVALID_HUB_ACK','INVALID_HUB_BATCH'].includes(code))return 'HUB_PROTOCOL_ERROR';
+ return 'HUB_UNAVAILABLE';
 }
 async function eduCall(env,path,body){
- if(!eduConfigured(env))throw eduFault('SERVICE_UNAVAILABLE',503);
+ const base=eduHubBase(env);
  const probe=path==='/health';
  const options={method:body?'POST':'GET',redirect:'error',
-  headers:probe?{}:{'X-API-Key':env.HUB_API_KEY,'Content-Type':'application/json'},
+  headers:probe?{}:{'X-API-Key':env.HUB_API_KEY.trim(),'Content-Type':'application/json'},
   body:body?JSON.stringify(body):undefined};
  for(const delay of probe?[0]:[0,2000,10000,30000]){
  if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
  let res;
  try{
-  res=await fetch(env.HUB_URL.replace(/\/$/,'')+path,{...options,signal:AbortSignal.timeout(8000)});
+  res=await fetch(base+path,{...options,signal:AbortSignal.timeout(8000)});
  }catch{
   if(probe||delay===30000)throw eduFault('SERVICE_UNAVAILABLE',503);
   continue;
@@ -109,8 +120,8 @@ async function energyEvidence(env,ids){
  return {event:event||null,incoming,receipts:receipts.sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp))};
 }
 const eduRegistrations=new WeakMap();
-async function eduRegister(env){
- if(!eduConfigured(env))throw eduFault('SERVICE_UNAVAILABLE',503);
+async function eduRegister(env,origin){
+ eduHubBase(env,origin);
  const maxAge=Number(env.EDUCATION_MAX_AGE_SECONDS||86400);
  if(!eduDated(eduTime(env))||!Number.isFinite(maxAge)||maxAge<=0)throw eduFault('INVALID_CLOCK_POLICY',503);
  const hub=await eduCall(env,'/health');
@@ -252,9 +263,13 @@ async function educationIntegration(request,url,env){
   if(url.pathname==='/health'){
    if(request.method!=='GET')throw eduFault('METHOD_NOT_ALLOWED',405);
    try{
-    await eduRegister(env);
-   }catch{throw eduFault('SERVICE_UNAVAILABLE',503)}
-   return json({status:'ok',version:'3.0',time:eduTime(env)});
+    await eduRegister(env,url.origin);
+   }catch(err){
+    return json({error:{code:'SERVICE_UNAVAILABLE',message:'Education integration is not ready',details:{reason:eduHubReason(err.code)}}},503);
+   }
+   const response=json({status:'ok',version:'3.0',time:eduTime(env)});
+   response.headers.set('X-Education-Mode',env.REHEARSAL_MODE===true?'local-rehearsal':'configured-hub');
+   return response;
   }
   if(url.pathname==='/api/education/hub/energy-receipt')return await energyReceipt(request,env);
   if(!siteOwner(request))throw eduFault('FORBIDDEN',403);
@@ -269,12 +284,12 @@ async function educationIntegration(request,url,env){
   }
   if(url.pathname==='/api/education/hub/step'){
    if(Object.keys(body).some(k=>k!=='step'&&k!=='ids')||typeof body.step!=='string')throw eduFault('INVALID_MESSAGE');
-   await eduRegister(env);
+   await eduRegister(env,url.origin);
    return json({trace:await eduStep(env,body)});
   }
   if(url.pathname!=='/api/education/hub/sync')throw eduFault('NOT_FOUND',404);
   if(Object.keys(body).length)throw eduFault('INVALID_MESSAGE');
-  await eduRegister(env);
+  await eduRegister(env,url.origin);
   const result=await eduPoll(env),items=[],excluded=[];
   let cursor;
   do{const page=await env.BUCKET.list({prefix:eduPrefix+'in/',cursor});

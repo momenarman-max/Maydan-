@@ -892,7 +892,13 @@ function loadEvents(key,raw,allowSingle=false){
 }
 async function hubPost(path,body){
  const response=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!response.ok)throw Error(response.status===403?'hubOwner':'hubMissing');return response.json();
+ if(!response.ok){
+  const code=(await response.json().catch(()=>null))?.error?.code;
+  if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','INVALID_CLOCK_POLICY','REGISTRATION_FAILED'].includes(code))throw Error(code);
+  if(code==='HUB_401'||code==='HUB_403')throw Error('HUB_ACCESS_DENIED');
+  throw Error(response.status===403?'hubOwner':'hubMissing');
+ }
+ return response.json();
 }
 const waitingSteps=new Map(),confirmedSteps=new Set();
 const retrySteps=el('button','');retrySteps.type='button';retrySteps.hidden=true;
@@ -958,6 +964,7 @@ function sendSteps(){
 }
 retrySteps.onclick=sendSteps;
 get('hubBox').hidden=location.protocol==='file:';
+if(!get('hubBox').hidden)learningTeam.addHubCheck(get('hubSync'),get('hubState'));
 get('hubSync').onclick=async()=>{
  const button=get('hubSync');button.disabled=true;button.setAttribute('aria-busy','true');
  hubGroups=[];get('hubChoice').hidden=get('hubUse').hidden=true;
@@ -971,7 +978,7 @@ get('hubSync').onclick=async()=>{
   get('hubChoice').hidden=get('hubUse').hidden=!hubGroups.length;
   hubNotice(t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length);
   if(waitingSteps.size)sendSteps();
- }catch(err){hubNotice(t(err.message==='hubOwner'?'hubOwner':'hubMissing'),true)}
+ }catch(err){hubNotice(learningTeam.hubText(err.message)||t(err.message==='hubOwner'?'hubOwner':'hubMissing'),true)}
  finally{button.disabled=false;button.removeAttribute('aria-busy')}
 };
 get('hubUse').onclick=()=>{

@@ -26,6 +26,9 @@ async function download(){
 const upload=messages=>p.setInputFiles('#senderCopy',{name:'sender.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(messages))});
 try{
  await p.goto(url+'/dev/training');await p.goto(url+'/review.html#live');
+ await p.click('#checkHub');
+ await p.waitForFunction(()=>document.getElementById('hubReadiness').textContent.includes('محاكاة محلية فقط'));
+ assert.equal(requests.length,0,'readiness must not consume or send practice data');
  await p.click('#syncTeam');
  await p.waitForFunction(()=>document.getElementById('origin').innerText.includes('محاكون'));
  const batchText=await p.innerText('#syncStatus');
