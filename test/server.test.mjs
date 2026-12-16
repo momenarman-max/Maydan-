@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {localBucket} from '../dev.mjs';
+execFileSync(process.execPath,['build.mjs'],{env:{...process.env,TEACHER_OWNER_EMAIL:'owner@example.test'}});
+const worker=(await import('../dist/server/index.js')).default;
+const gatewaySecret=crypto.randomUUID();
+const gateway={'x-eduverse-gateway-key':gatewaySecret};
+const base='http://127.0.0.1:4173',owner={...gateway,'oai-authenticated-user-id':'t1','oai-authenticated-user-email':'owner@example.test'},guest={...gateway,'oai-authenticated-user-id':'t2','oai-authenticated-user-email':'t2@example.test'};
+test('API responses, room isolation and write limits',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'eduverse-test-'));t.after(()=>rmSync(dir,{force:true,recursive:true}));
+  const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret};
+  const req=(url,method='GET',headers={},body)=>worker.fetch(new Request(base+url,{method,headers:{origin:base,...headers},body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)}),env);
+  for(const proof of [undefined,'incorrect']) {
+    const identityHeaders={...owner};
+    delete identityHeaders['x-eduverse-gateway-key'];
+    if(proof)identityHeaders['x-eduverse-gateway-key']=proof;
+    assert.equal((await req('/api/teachers','GET',identityHeaders)).status,403);
+  }
+  const list=()=>req('/api/sessions?action=list','GET',guest);
+  assert.equal((await list()).status,403);
+  assert.equal((await req('/api/teachers','POST',owner,{action:'grant',email:guest['oai-authenticated-user-email']})).status,200);
+  const create=async who=>(await (await req('/api/sessions?action=create','POST',who,{lesson:'energy',place:'school'})).json()).code;
+  const one=await create(owner),two=await create(guest);
+  assert.ok(one&&two&&one!==two);assert.deepEqual((await (await list()).json()).map(r=>r.code),[two]);
+  assert.equal((await req('/api/sessions?action=review&code='+one,'GET',guest)).status,403);
+  assert.equal((await req('/api/class?key=class/'+('a'.repeat(64))+'/shelter','PATCH',owner,'{')).status,400);
+  assert.equal((await req('/api/teachers','POST',owner,{action:'revoke',email:guest['oai-authenticated-user-email']})).status,200);assert.equal((await list()).status,403);
+  const page=await req('/');assert.match(page.headers.get('content-security-policy'),/frame-ancestors/);assert.equal(page.headers.get('x-content-type-options'),'nosniff');
+  const answer={name:'اختبار',activity:'energy',rows:[]},learner={'X-Learner-Key':crypto.randomUUID(),'cf-connecting-ip':'local-test'};
+  for(let n=0;n<80;n++)assert.equal((await req('/api/attempt','POST',learner,answer)).status,200);
+  const address='shared-school',bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(address)),ipHash=Buffer.from(bytes).toString('hex');
+  await env.BUCKET.put('limits/ip/'+ipHash,JSON.stringify({count:299,until:Date.now()+60000}));
+  for(const status of [200,429])assert.equal((await req('/api/attempt','POST',{'X-Learner-Key':crypto.randomUUID(),'cf-connecting-ip':address},answer)).status,status);
+  const limit=await req('/api/attempt','POST',learner,answer);assert.equal(limit.status,429);assert.ok(Number(limit.headers.get('retry-after'))>0);
+});
+
+test('runtime owner and the managed Sites origin are deployment-specific',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'eduverse-ingress-'));
+  t.after(()=>rmSync(dir,{force:true,recursive:true}));
+  const env={BUCKET:localBucket(dir),EDUVERSE_SITES_ORIGIN:'https://example.chatgpt.site',TEACHER_OWNER_EMAIL:'runtime@example.test'};
+  const access=(origin,email,config)=>worker.fetch(new Request(origin+'/api/teachers',{
+    headers:{'oai-authenticated-user-id':'fixture-teacher','oai-authenticated-user-email':email}
+  }),config);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,env.TEACHER_OWNER_EMAIL,env)).status,200);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,'owner@example.test',env)).status,403);
+  assert.equal((await access(base,env.TEACHER_OWNER_EMAIL,env)).status,403);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,env.TEACHER_OWNER_EMAIL,{BUCKET:env.BUCKET})).status,403);
+});
+
+test('a scheduled water task retains its exact readings through correction and a second check',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'eduverse-recall-'));t.after(()=>rmSync(dir,{force:true,recursive:true}));
+  const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret},token=crypto.randomUUID(),student=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('hex');
+  await env.BUCKET.put('class/'+student+'/water','{}');
+  const teacherQuery='?class&activity=water&student='+student,studentQuery='?activity=water';
+  async function call(query,method,body){
+    const response=await worker.fetch(new Request(base+'/api/recall'+query,{method,headers:{origin:base,...(query.includes('class')?owner:{'X-Learner-Key':token})},body:body===undefined?undefined:JSON.stringify(body)}),env);
+    assert.equal(response.status,200);return response.json();
+  }
+  const key='recall/'+student+'/water';
+  async function makeDue(stage){
+    const record=await (await env.BUCKET.get(key)).json();
+    (stage==='initial'?record:record[stage]).due=Date.now()-1;
+    await env.BUCKET.put(key,JSON.stringify(record));
+  }
+  const first=await call(teacherQuery,'POST');
+  assert.deepEqual((await call(teacherQuery,'POST')).readings,first.readings);
+  assert.deepEqual(await call('','GET'),[]);
+  await makeDue('initial');
+  const [issued]=await call('','GET');
+  assert.equal(issued.prompt,(await call(teacherQuery,'GET')).prompt);
+  assert.equal(issued.values,undefined);
+  assert.equal((await call(studentQuery,'POST',{values:[0,0],choice:0,reason:'test'})).status,'review');
+  for(const stage of ['repair','recheck']){
+    await call(teacherQuery+'&'+stage,'POST');
+    if(stage==='recheck')await makeDue(stage);
+    const record=await call(teacherQuery,'GET'),rows=record.readings[stage];
+    assert.notDeepEqual(rows,record.readings.initial);
+    const question=(await call('','GET')).find(q=>q[stage]);
+    assert.equal(question.prompt,record.stagePrompts[stage==='repair'?0:1]);
+    const values=rows.map(([litres,percent])=>litres*percent/100);
+    assert.equal((await call(studentQuery+'&'+stage,'POST',{values,choice:values.indexOf(Math.max(...values)),reason:'test'})).status,'retained');
+  }
+});
+test('Synthetic teacher portfolio: isolated access, retry, concurrent edits and restore',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'progress-lab-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret};
+ const request=(code,body,who=owner)=>worker.fetch(new Request(base+'/api/training?code='+code,{method:body?'POST':'GET',headers:{origin:base,...who},body:body&&JSON.stringify(body)}),env);
+ assert.equal((await request('D100',null,{})).status,403);
+ assert.equal((await request('D100',null,guest)).status,403);
+ assert.equal((await request('realname')).status,400);
+ const r={subject:'science',date:'2026-11-08',grade:55,present:3,bus:'overlap',check:'pending',action:null,due:null};
+ const save={mode:'append',rows:[r],version:null};
+ for(const invalid of [{...r,present:5},{...r,date:'2026-02-30'},{...r,grade:null},{...r,name:'extra'}])assert.equal((await request('D100',{...save,rows:[invalid]})).status,400);
+ const one=await(await request('D100',save)).json();
+ assert.deepEqual(await(await request('D100',save)).json(),one);
+ const decide=action=>({mode:'decide',rows:[{...r,action,due:'2026-11-15'}],version:one.version});
+ const results=await Promise.all(['individual','lab'].map(a=>request('D100',decide(a))));
+ assert.deepEqual(results.map(x=>x.status).sort(),[200,409]);
+ const now=await(await request('D100')).json();
+ await worker.fetch(new Request(base+'/api/teachers',{method:'POST',headers:{origin:base,...owner},body:JSON.stringify({action:'grant',email:guest['oai-authenticated-user-email']})}),env);
+ assert.deepEqual((await(await request('D100',null,guest)).json()).rows,[]);
+ const restore={mode:'restore',rows:now.rows,version:null};
+ assert.deepEqual((await(await request('D101',restore)).json()).rows,now.rows);
+ assert.equal((await request('D101',{...restore,rows:[r]})).status,409);
+});
