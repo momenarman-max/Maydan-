@@ -50,6 +50,7 @@ try{
   assert.equal(negative.audit[0].hash,await eduFingerprint(rejectionCopy(first)));
   assert.equal(negative.audit[0].errors[0].code,'INVALID_MESSAGE');
   await upload(messages);
+  await p.locator('#teamRun form').waitFor();
   for(const v of answers){
    if(!await p.locator('#teamRun form').count())break;
    await answer(v);
@@ -86,6 +87,7 @@ try{
   }else assert.ok(!positive.schedule);
   const changed=structuredClone(messages);changed[0].payload.dataset_id+='-CHANGED';
   await upload(changed);
+  await p.locator('#checks [data-outcome="conflict"]').first().waitFor();
   const conflict=await download();
   assert.equal(conflict.audit[0].status,'conflict');assert.equal(conflict.trace.length,0);
   casesSeen.push({key,positive,negative,modified_copy:conflict.audit[0].status});

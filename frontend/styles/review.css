@@ -103,3 +103,64 @@ footer{border-top:1px solid var(--line);margin:1rem 0;padding:1rem 0}
  td,th{padding:.22rem}
  tr,article,li{break-inside:avoid}
 }
+
+@media screen {
+ #live #origin {font-weight:500;color:var(--campus-tone)}
+ #live #channel {max-inline-size:100%}
+ #live :is(#syncStatus,#hubNote):not(:empty) {
+  margin-block:12px;border-radius:10px;background:var(--campus-soft);border-inline-start:4px solid var(--campus-green);
+  font-size:1rem;font-weight:500;padding:12px 16px;line-height:1.8;color:var(--campus-text)
+ }
+ #live :is(#syncStatus,#hubNote).bad:not(:empty) {background:var(--campus-warm);border-color:var(--campus-gold)}
+ #live #syncReport,#live #checks {min-inline-size:0}
+ #live :is(#syncReport,#checks) summary {padding-block:.65rem;color:var(--campus-green);cursor:pointer;overflow-wrap:anywhere}
+ #live #checks details[data-outcome]:not([data-outcome=accepted]) summary {color:var(--campus-text)}
+ #live #checks summary::marker,#live #rejections summary::marker {color:var(--campus-green)}
+ #live :is(#handoffs,#rejections) :is(ol,ul) {padding:0;margin-block:.75rem;list-style:none;display:grid;gap:10px}
+ #live :is(#handoffs,#rejections) li {
+  padding:14px;background:var(--campus-bg);border:1px solid var(--campus-border);border-radius:12px;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 12px;margin:0;min-width:0
+ }
+ #live #handoffs li :is(strong,code:first-of-type),#live #rejectedMessages li>* {grid-column:1/-1}
+ #live #handoffs strong {color:var(--campus-green)}
+ #live #handoffs li[data-received=false] {border-inline-start:4px solid var(--campus-gold)}
+ #live #handoffs small {font-size:.875rem;color:var(--campus-tone)}
+ #live :is(#checks,#syncReport) code {
+  display:block;direction:ltr;unicode-bidi:isolate;text-align:left;color:var(--campus-text);background:transparent;
+  font:500 .86rem/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:0;margin:0
+ }
+ #live #handoffs li code:first-of-type {background:var(--campus-soft);padding:.4rem .65rem;border-radius:6px;margin-bottom:.35rem}
+ #live #checks details[open]>code {margin-block:8px}
+ #live #checks details {border-block-end:1px solid var(--campus-border)}
+ #live .agentSteps dt {display:flex;align-items:center;gap:9px}
+ #live .agentSteps dt::before {content:"";width:9px;height:9px;border:2px solid var(--campus-green);border-radius:50%;box-sizing:border-box}
+ #live .agentSteps dd {margin-inline-start:4px;border-inline-start:1px solid var(--campus-border);padding-inline-start:13px}
+ #live .agentSteps dt:last-of-type::before {background:var(--campus-gold);border-color:var(--campus-gold)}
+ #live .agentSteps dd:last-child {border-color:transparent}
+}
+@media screen and (min-width:980px){
+ #live :is(#handoffs,#rejections) :is(ol,ul){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:520px) {
+ #live :is(#handoffs,#rejections) li{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px}
+ #live :is(#checks,#syncReport) code {font-size:.8rem}
+ #live #liveActions .tools{width:100%}
+ #live #liveActions .tools button{min-width:0}
+}
+
+@media screen{
+ #profiles nav{display:flex;gap:8px;min-inline-size:0}
+ #profiles [data-pupil]{display:grid;align-content:center;justify-items:start;gap:2px;min-inline-size:7.25rem;padding:8px 16px;line-height:1.55}
+ #profiles [data-pupil] small{color:inherit;font-size:.84rem;font-weight:400}
+ #lookup{align-items:end;column-gap:12px}
+ #student #devTeacher:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:var(--campus-green)}
+}
+@media screen and (max-width:640px){
+ #profiles nav,#profiles #lookup{width:100%}
+ #profiles [data-pupil]{flex:1}
+ #profiles #lookup label{width:100%}
+ #profiles #code{max-width:none}
+ #profiles #lookup button{flex:auto}
+ #student #record nav{gap:6px}
+ #student #record nav button{flex:1 1 auto;font-size:.9rem;min-height:44px}
+}

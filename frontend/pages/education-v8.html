@@ -803,7 +803,15 @@ function render(){
    }
   }
   if(lang==='ar'&&typeof learningTeam!=='undefined')learningTeam.followUp(box,events,adaptiveSessions,version(key));
-  const reset=el('button',t('restart'));reset.onclick=()=>{save(key,[]);actualTrace.delete(version(key));adaptiveSessions.delete(version(key));render()};box.append(reset);return;
+  const reset=el('button',t('restart'));
+  reset.onclick=()=>{
+   const id=version(key);
+   save(key,[]);adaptiveSessions.delete(id);
+   // A restart clears practice answers. Receipts belong to the original messages.
+   if(!events.every(e=>readingOrigins.get(JSON.stringify(e))==='hub'))actualTrace.delete(id);
+   render();
+  };
+  box.append(reset);return;
  }
  const q=question(events,stage),last=rows.at(-1),retry=last?.stage===stage&&!last.correct;
  box.append(el('h2',t(stage)),el('p',q.text));
@@ -874,6 +882,11 @@ function loadEvents(key,raw,allowSingle=false){
  const names=bundle.contract.split('; ').map(s=>s.split(':')[0]);
  for(const e of events){
   if(Object.keys(e.payload).some(k=>!names.includes(k))||Object.keys(e).some(k=>k!=='incident_id'&&!Object.hasOwn(bundle.events[0],k)))throw Error('fields');
+  try{learningTeam.verifyReading(e)}
+  catch(err){
+   const reason=err.code==='AMBIGUOUS_APPROVAL'?'badApproval':err.code==='OUT_OF_RANGE'?'badUnit':'invalid';
+   throw Object.assign(Error(reason),{comparison:diagnosticRows(key,events,reason)});
+  }
  }
  return events;
 }
@@ -881,59 +894,85 @@ async function hubPost(path,body){
  const response=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!response.ok)throw Error(response.status===403?'hubOwner':'hubMissing');return response.json();
 }
+const waitingSteps=new Map(),confirmedSteps=new Set();
+const retrySteps=el('button','');retrySteps.type='button';retrySteps.hidden=true;
+get('hubState').after(retrySteps);
+function hubNotice(value,failed=false){
+ const state=get('hubState');state.textContent=value;state.classList.toggle('bad',failed);
+ retrySteps.hidden=!failed||!waitingSteps.size;
+ retrySteps.textContent=local('إعادة إرسال الخطوات المعلّقة','Retry pending steps','Повторити незавершені кроки');
+}
 function recordStep(key,step,complete=true){
  const rows=imported.get(key)||fixtures[key].events,id=version(key);
  const label={design:'ED1 → ED2 → ED3',guide:'ED3 → ED4',assess:'ED4 → ED5'}[step];
- const items=actualTrace.get(id)||[];items.push(new Date().toLocaleTimeString()+' · '+label);actualTrace.set(id,items.slice(-20));
+ const items=actualTrace.get(id)||[];
+ if(!items.some(line=>line.endsWith(' · '+label)))items.push(new Date().toLocaleTimeString()+' · '+label);
+ actualTrace.set(id,items);
  if(!complete||savedLesson||!rows.every(e=>readingOrigins.get(JSON.stringify(e))==='hub'))return;
+ const token=id+'/'+step;
+ if(confirmedSteps.has(token)||waitingSteps.has(token))return;
+ waitingSteps.set(token,{id,rows,step});
+ sendSteps();
+}
+function sendSteps(){
+ // Keep the original message IDs in order. A later click must not skip a failed handoff.
  hubChain=hubChain.then(async()=>{
+  if(!waitingSteps.size)return;
+  retrySteps.disabled=true;retrySteps.setAttribute('aria-busy','true');
   try{
-   if(!rows.every(e=>hubIDs.has(e.message_id))){
-    // After a reload, verify the saved readings against the owner's Hub before resuming.
-    const {items}=await hubPost('sync',{});
-    if(!rows.every(row=>items.some(e=>e.message_id===row.message_id&&JSON.stringify(e)===JSON.stringify(row))))throw Error('hubMissing');
-    rows.forEach(e=>hubIDs.add(e.message_id));
-   }
-   const ids=rows.map(e=>e.message_id),result=await hubPost('step',{ids,step});
-   const trace=actualTrace.get(id)||[];
-   for(const e of result.trace){
-    trace.push(e.timestamp+' · '+e.source_agent_id+' · '+(e.status||e.event_type));
-    if(e.event_type==='education.facility.context')confirmedSchedules.set(ids.join('_'),e);
-   }
-   actualTrace.set(id,trace.slice(-20));
-   if(version(topics[topic][0])===id){
-    // A Hub reply can arrive while the next question is already being answered.
-    const box=get('activity'),draft=box.querySelector('form'),cue=box.dataset.motionCue,extension=draft?.closest('details');
-    const focused=draft?.contains(document.activeElement)?document.activeElement:null;
-    render();
-    const fresh=box.querySelector('form');
-    if(draft&&fresh&&box.dataset.motionCue===cue){
-     if(extension&&fresh.closest('details'))fresh.closest('details').replaceWith(extension);
-     else fresh.replaceWith(draft);
-     focused?.focus({preventScroll:true});
+   for(const [token,{id,rows,step}] of waitingSteps){
+    if(!rows.every(e=>hubIDs.has(e.message_id))){
+     // After a reload, verify the saved readings against the owner's Hub before resuming.
+     const {items}=await hubPost('sync',{});
+     if(!rows.every(row=>items.some(e=>e.message_id===row.message_id&&JSON.stringify(e)===JSON.stringify(row))))throw Error('hubMissing');
+     rows.forEach(e=>hubIDs.add(e.message_id));
+    }
+    const ids=rows.map(e=>e.message_id),result=await hubPost('step',{ids,step});
+    const trace=actualTrace.get(id)||[];
+    for(const e of result.trace){
+     trace.push(e.timestamp+' · '+e.source_agent_id+' · '+(e.status||e.event_type)+' · '+e.message_id);
+     if(e.event_type==='education.facility.context')confirmedSchedules.set(ids.join('_'),e);
+    }
+    actualTrace.set(id,trace);
+    confirmedSteps.add(token);waitingSteps.delete(token);
+    if(version(topics[topic][0])===id){
+     // A Hub reply can arrive while the next question is already being answered.
+     const box=get('activity'),draft=box.querySelector('form'),cue=box.dataset.motionCue,extension=draft?.closest('details');
+     const focused=draft?.contains(document.activeElement)?document.activeElement:null;
+     render();
+     const fresh=box.querySelector('form');
+     if(draft&&fresh&&box.dataset.motionCue===cue){
+      if(extension&&fresh.closest('details'))fresh.closest('details').replaceWith(extension);
+      else fresh.replaceWith(draft);
+      focused?.focus({preventScroll:true});
+     }
     }
    }
-  }
-  catch{get('hubState').textContent=t('hubMissing')}
+   hubNotice(local('أقرّ المركز استلام خطوات النشاط.','The Hub acknowledged the activity steps.','Центр підтвердив отримання кроків вправи.'));
+  }catch(error){
+   get('hubBox').open=true;
+   const pending=local('خطوات بانتظار الإرسال. اترك الصفحة مفتوحة وأعد المحاولة.','Steps pending. Keep this page open and retry.','Деякі кроки очікують надсилання. Не закривайте сторінку й повторіть спробу.');
+   hubNotice((error.message==='hubOwner'?t('hubOwner')+' ':'')+pending,true);
+  }finally{retrySteps.disabled=false;retrySteps.removeAttribute('aria-busy')}
  });
 }
+retrySteps.onclick=sendSteps;
 get('hubBox').hidden=location.protocol==='file:';
 get('hubSync').onclick=async()=>{
- const button=get('hubSync');button.disabled=true;
+ const button=get('hubSync');button.disabled=true;button.setAttribute('aria-busy','true');
+ hubGroups=[];get('hubChoice').hidden=get('hubUse').hidden=true;
+ hubNotice(local('جارٍ جلب القراءات…','Fetching readings…','Отримуємо показання…'));
  try{
-  const result=await hubPost('sync',{}),groups=new Map();
-  for(const e of result.items){hubIDs.add(e.message_id);const k=JSON.stringify([e.event_type,e.correlation_id,e.scenario_id,e.incident_id,e.payload.zone_id,e.payload.facility_group,e.payload.material]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
-  hubGroups=[];
-  for(const rows of groups.values()){
-   if(embeddedSector&&(rows[0].event_type!==topics[topic][0]||rows[0].scenario_id!==selectedScenario))continue;
-   rows.sort((a,b)=>Date.parse(a.payload.window_start)-Date.parse(b.payload.window_start));
-   const pair=fixtures[rows[0].event_type].events.length===2||rows[0].event_type==='water.consumption.summary'&&rows.length>1;
-   if(pair&&rows.length>1){for(let i=1;i<rows.length;i++)hubGroups.push(rows.slice(i-1,i+1))}else hubGroups.push(...rows.map(e=>[e]));
-  }
+  const result=await hubPost('sync',{});
+  for(const e of result.items)hubIDs.add(e.message_id);
+  hubGroups=learningTeam.groups(result.items).filter(([e])=>!embeddedSector||
+   e.event_type===topics[topic][0]&&e.scenario_id===selectedScenario);
   options(get('hubChoice'),hubGroups.map((r,i)=>[i,r[0].scenario_id+' · '+r[0].event_type+' · '+r.map(e=>e.payload.dataset_id).join(' / ')]),0);
   get('hubChoice').hidden=get('hubUse').hidden=!hubGroups.length;
-  get('hubState').textContent=t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length;
- }catch(err){get('hubState').textContent=t(err.message==='hubOwner'?'hubOwner':'hubMissing')}finally{button.disabled=false}
+  hubNotice(t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length);
+  if(waitingSteps.size)sendSteps();
+ }catch(err){hubNotice(t(err.message==='hubOwner'?'hubOwner':'hubMissing'),true)}
+ finally{button.disabled=false;button.removeAttribute('aria-busy')}
 };
 get('hubUse').onclick=()=>{
  const rows=hubGroups[Number(get('hubChoice').value)];if(!rows)return;

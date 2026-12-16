@@ -1,4 +1,5 @@
 import {teamSession} from './agent-team.js';
+import {groups} from './readings.js';
 import {showTeam} from './agent-view.js';
 import {eduFingerprint} from './contract-rules.js';
 import {rejectionCopy} from './partner-rehearsal.js';
@@ -65,6 +66,7 @@ function showHandoffs(parent,trace){
   const receiver=s.payload.counterpart_agent_id;
   const received=trace.find(e=>e.status==='processing'&&e.source_agent_id===receiver&&e.payload.counterpart_agent_id===s.source_agent_id&&e.payload.action===s.payload.action&&e.correlation_id===s.correlation_id);
   const li=document.createElement('li');list.append(li);
+  li.dataset.received=String(!!received);
   line(li,stages[s.payload.action]+' · '+(received?'بدأ المستلم المعالجة':'بانتظار المعالجة'),'strong');
   line(li,s.source_agent_id+' → '+receiver,'code');
   line(li,'إرسال','small');line(li,s.message_id,'code');
@@ -75,26 +77,12 @@ async function post(path,body){
  const res=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!res.ok){
   const code=(await res.json().catch(()=>null))?.error?.code;
-  const recovery={FORBIDDEN:'سجّل دخول المعلّم أولًا.',HUB_401:'راجع مفتاح المركز على الخادم.',HUB_403:'راجع صلاحيات قطاع التعليم في المركز.',SYNC_CONFLICT:'سبقتك مزامنة أخرى. أعد المزامنة لتحديث السجلّ.',RECEIVE_PENDING:'لم يصل إقرار الاستلام. أعد المزامنة أولًا.'};
+  const recovery={SERVICE_UNAVAILABLE:'مركز الربط غير متاح. تحقّق من إعدادات الخادم والاتصال ثم أعد المزامنة.',STEP_OUT_OF_ORDER:'أكمل الخطوة السابقة ثم أعد المحاولة.',FORBIDDEN:'سجّل دخول المعلّم أولًا.',HUB_401:'راجع مفتاح المركز على الخادم.',HUB_403:'راجع صلاحيات قطاع التعليم في المركز.',SYNC_CONFLICT:'سبقتك مزامنة أخرى. أعد المزامنة لتحديث السجلّ.',RECEIVE_PENDING:'لم يصل إقرار الاستلام. أعد المزامنة أولًا.'};
   throw Error(recovery[code]||reasons[code]||'تعذّر إتمام الربط. راجع اتصال المركز ثم أعد المحاولة.');
  }
  return res.json();
 }
-export function groups(items){
- const byKey=new Map(),result=[];
- for(const e of items){
-  const p=e.payload,key=JSON.stringify([e.relationship_id,e.scenario_id,e.correlation_id,e.incident_id,p.zone_id,p.facility_group,p.material,p.source_ref,p.data_kind]);
-  if(!byKey.has(key))byKey.set(key,[]);
-  byKey.get(key).push(e);
- }
- for(const data of byKey.values()){
-  data.sort((a,b)=>Date.parse(a.payload.window_start)-Date.parse(b.payload.window_start));
-  if(['R15','R24','R19'].includes(data[0].relationship_id)&&data.length>1){
-   for(let i=1;i<data.length;i++)result.push(data.slice(i-1,i+1));
-  }else for(const e of data)result.push([e]);
- }
- return result;
-}
+export {groups};
 export function liveTeam({cases,records,download,initial,onCase}){
  const local=location.protocol==='file:',selector=$('channel');
  const runs=Object.entries(records).map(([key,messages])=>({messages,title:cases[key].name+' · '+messages[0].relationship_id}));
@@ -107,7 +95,8 @@ export function liveTeam({cases,records,download,initial,onCase}){
   const {report:r}=run,checks=$('checks');checks.replaceChildren();
   const where=r.environment==='local-rehearsal'?'مركز محلي وشركاء محاكون':r.environment==='configured-hub'?'المركز المهيّأ على الخادم':local?'سجلّ محاكاة محفوظ دون اتصال':'فحص محلي دون إرسال';
   $('origin').textContent=where+' · '+r.source;
-  $('hubNote').classList.toggle('bad',!!run.error||!!r.blocked);
+  $('hubNote').classList.toggle('bad',!!run.error||!!r.blocked||!!r.audit?.some(a=>a.status!=='accepted'));
+  $('checks').setAttribute('aria-busy',String(!!run.busy));
   $('hubNote').textContent=run.error||run.note||'';
   $('repeatSync').hidden=!run.failed;
   $('checkReturn').hidden=!r.schedule;
@@ -115,6 +104,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
   if(r.audit?.length){
    for(const a of r.audit){
     const d=document.createElement('details');checks.append(d);
+    d.dataset.outcome=a.status;
     line(d,statusText[a.status]+' · '+a.message_id.slice(0,8),'summary');
     line(d,a.message_id+'\nSHA-256 · '+a.hash,'code');
     if(a.activity){
@@ -196,6 +186,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
  if(!local)prepareSyncReport();
  $('syncTeam').onclick=async()=>{
   const button=$('syncTeam');button.disabled=true;connected=false;
+  button.setAttribute('aria-busy','true');
   $('syncReport').hidden=false;
   $('rejections').hidden=true;$('rejections').open=false;
   $('syncStatus').classList.remove('bad');
@@ -218,7 +209,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
    $('syncStatus').classList.add('bad');
    $('syncStatus').textContent=err instanceof TypeError?'انقطع الاتصال. تحقّق من الشبكة ثم أعد المزامنة.':err.message;
    active.error='توقّف التسليم. السجلّ المعروض من الجولة السابقة.';describe(active);
-  }finally{button.disabled=false}
+  }finally{button.disabled=false;button.removeAttribute('aria-busy')}
  };
  $('senderCopy').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
@@ -229,9 +220,11 @@ export function liveTeam({cases,records,download,initial,onCase}){
   }catch{start([],'ملف تعذّرت قراءته')}
  };
  $('repeatSync').onclick=()=>send(active);
- $('checkReturn').onclick=async()=>{
+ $('checkReturn').onclick=async({currentTarget:button})=>{
+  button.disabled=true;button.setAttribute('aria-busy','true');
   const run=active;
   try{await context(run);run.error=''}catch(e){run.error=e.message}
+  finally{button.disabled=false;button.removeAttribute('aria-busy')}
   describe(run);
  };
  $('saveAudit').onclick=()=>download(active.report,'education-'+(active.report.route||'blocked')+'-audit');

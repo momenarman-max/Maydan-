@@ -36,7 +36,8 @@ const districtBuild=await build({entryPoints:['district/app.js'],bundle:true,for
 const districtCode=districtBuild.outputFiles[0].text;
 const districtPath='/assets/district.'+hash(districtCode).slice(0,16)+'.js';
 const cityFaces=read('district/faces.css').replace(/url\((alexandria-[\w-]+\.woff2)\)/g,(_,name)=>'url(data:font/woff2;base64,'+readFileSync('district/'+name).toString('base64')+')');
-const districtCSS=cityFaces+read('district/style.css');
+const interaction=read('district/interaction.css');
+const districtCSS=cityFaces+read('district/style.css')+interaction;
 assets[districtPath]=districtCode;
 assets['/district/style.css']=districtCSS;
 assets['/district.html']=read('district.html').replace('type="module" src="district/app.js"','defer src="'+districtPath+'"');
@@ -128,10 +129,18 @@ for (const name of new Set([...offlineScripts, 'energy-offline-sw.js', 'paper.cs
 // The same navigation and typography travel with every screen, including exported lessons.
 const shellBundle=await build({entryPoints:['district/shell.js'],bundle:true,write:false,minify:true,charset:'utf8',target:'es2022',format:'iife',loader:{'.css':'text'}});
 const shell=shellBundle.outputFiles[0].text;
-const skin=cityFaces+read('district/shared.css');
+const skin=cityFaces+read('district/shared.css')+interaction;
 assets['/district/shell.js']=shell;
 assets['/district/shared.css']=skin;
+const descriptions={
+ council:'افحص بيانات مدينة الخليل، وجرّب البدائل في مجلس ٢٠٣٠، ثم دوّن قرارك ودليلك.',
+ review:'تابع استلام بيانات القطاعات وتعاون وكلاء التعليم الخمسة، وراجع تقدّم الطالب مع المعلّم.',
+ sectors:'استكشف كيف تستخدم مدارس الخليل بيانات القطاعات في الأنشطة التعليمية.',
+ lab:'قارن قراءات المدينة وتدرّب على تفسيرها في مختبر بيانات التعليم.',
+ field:'طبّق مفاهيم الماء والطاقة على بيانات المدينة في نشاط ميداني مع المعلّم.'
+};
 const applyIdentity=(page,area,saved=false)=>{
+  if(descriptions[area]&&!page.includes('name="description"'))page=page.replace('</head>','<meta name="description" content="'+descriptions[area]+'"></head>');
   const bundle=saved?'<style>'+skin+'</style><script>'+shell+'</script>':'<link rel="stylesheet" href="/district/shared.css"><script defer src="/district/shell.js"></script>';
   const icon=saved?'data:image/png;base64,'+readFileSync('madinati-tab-32.png').toString('base64'):'/favicon.ico?v=maydan';
  const branded=page.includes('rel="icon"')?page:page.replace('<head>','<head><link rel="icon" href="'+icon+'">');

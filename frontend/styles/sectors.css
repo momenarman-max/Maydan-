@@ -52,3 +52,11 @@ aside{border-top:3px solid var(--leaf)}aside h2{font-size:1rem;margin:.8rem .65r
 #institutionActivity[hidden],#institutionCaseChoices[hidden],#institutionCaseHeading[hidden]{display:none}
 #institutionRun{min-height:44px;padding:.55rem 1.35rem;margin:.65rem 0;font:inherit;font-weight:bold;border-radius:2rem;cursor:pointer}
 #institutionSource{font-size:.88rem;overflow-wrap:anywhere;color:var(--muted)}
+
+#labFrame[hidden],#activityState[hidden],#activityRetry[hidden]{display:none}
+#activityState{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+ padding:16px 20px;border-radius:12px;margin-block:12px;background:var(--campus-soft);color:var(--campus-text)}
+#activityState p{margin:0;flex:1 1 16rem}
+#activityState:has(#activityRetry:not([hidden])){background:var(--campus-warm);border-inline-start:4px solid var(--campus-gold)}
+#activityRetry{min-height:44px;padding:6px 16px;border-radius:8px;border:1px solid currentColor;
+ color:var(--campus-green);background:var(--campus-card);font:inherit;cursor:pointer}

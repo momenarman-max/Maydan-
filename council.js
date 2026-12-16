@@ -1,3 +1,4 @@
+import {enterStep} from './district/step.js';
 import {cases,records,worlds,plans,balance,scenarios,before,after,meter,lesson,review} from './council-model.js';
 const $=id=>document.getElementById(id);
 const ar=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2});
@@ -26,7 +27,7 @@ if(!canVisit(state.page))state.page=0;
 for(const [k,c] of Object.entries(cases))$('sector').add(new Option(c.name,k,false,k===id));
 $('sector').onchange=e=>{url.searchParams.set('case',e.target.value);url.hash='';location.assign(url)};
 $('guide').onclick=()=>$('info').showModal();
-$('reset').onclick=()=>$('confirmReset').showModal();
+$('reset').onclick=()=>{$('confirmReset').returnValue='';$('confirmReset').showModal()};
 $('confirmReset').onclose=()=>{
  if($('confirmReset').returnValue==='reset'){state={page:0,world:0,limit:150,notes:'',answers:[],readings:['','','']};render()}
 };
@@ -41,6 +42,18 @@ function save(){
   $('storage').textContent='تُحفظ الجولة في علامة التبويب هذه فقط.';
  }catch{$('storage').textContent='الحفظ غير متاح. اطبع المحضر قبل مغادرة الصفحة.'}
 }
+let previousPage=state.page;
+if(!file){
+ const remember=page=>history.replaceState({councilPage:page},'',location.href);
+ if(canVisit(history.state?.councilPage)&&[0,1,2].includes(history.state?.councilPage))state.page=history.state.councilPage;
+ remember(state.page);
+ window.addEventListener('popstate',event=>{
+  const page=event.state?.councilPage;
+  if(![0,1,2].includes(page))return;
+  state.page=canVisit(page)?page:0;
+  render();
+ });
+}
 function render(focus=true){
  $('trail').innerHTML=steps.map((s,i)=>'<button data-page="'+i+'" '+(canVisit(i)?'':'disabled')+(i===state.page?' aria-current="step"':'')+'><span>'+ar(i+1)+'</span>'+s+'</button>').join('');
  $('stage').innerHTML=[evidence,energy?simulation:extension,decision][state.page]();
@@ -50,6 +63,11 @@ function render(focus=true){
   document.querySelectorAll('[data-reading]').forEach((el,i)=>el.value=state.readings[i]);
   updateReview();
  }
+ $('stage').setAttribute('aria-label',steps[state.page]);
+ $('trail').style.setProperty('--step',state.page);
+ if(previousPage!==state.page)enterStep($('stage'),Math.sign(state.page-previousPage));
+ previousPage=state.page;
+ if(!file&&history.state?.councilPage!==state.page)history.replaceState({councilPage:state.page},'',location.href);
  if(focus){$('stage').focus({preventScroll:true});window.scrollTo(0,0)}
  save();
 }
@@ -208,7 +226,11 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button');
  if(!button||button.disabled)return;
  const d=button.dataset;
- if(d.page!=null&&canVisit(+d.page)){state.page=+d.page;render()}
+ if(d.page!=null&&canVisit(+d.page)&&+d.page!==state.page){
+  state.page=+d.page;
+  if(!file)history.pushState({councilPage:state.page},'',location.href);
+  render();
+ }
  if(d.answer!=null){
   const i=state.page;
   state[i?'second':'first']??=+d.answer;

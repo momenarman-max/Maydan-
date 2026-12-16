@@ -1,4 +1,5 @@
 import {languageControl,localize} from './language.js';
+import {enterStep} from './step.js';
 import {guide} from './landing.js';
 import {destinations} from './menu.js';
 import {measure,compare} from './measure.js';
@@ -103,6 +104,7 @@ function simulator(){
 function updateDial(v){
  const [,lo,hi,,,unit]=inputs[key];x=Math.min(hi,Math.max(lo,v));$('dial').value=x;
  $('amount').textContent=num(x)+' '+unit;$('metrics').innerHTML=metrics();$('adjust').textContent='';
+ rememberStep();
 }
 function task(){return live.banner()+header()+(stage===1?simulator():choicePanel())}
 function ticket(t){
@@ -148,11 +150,16 @@ function recalc(){
  const raw=Array.from(f.querySelectorAll('input'),n=>n.value);
  $('comparison').innerHTML=compare(metric,raw);
 }
+let lastScreen,previousStage=0;
 function render(scroll=true){
  nav();main.className='wrap '+view;
  document.title='مَيْدان | '+({landing:'المدينة صفّك، والمستقبل قرارك.',teacher:'مساحة المعلّم',journal:'إنجازاتي',calculator:'حاسبة المدرسة',worksheet:'ورقة عمل'}[view]||lessons[key].title);
  main.innerHTML=({landing,home,task,result,journal,teacher,worksheet,calculator:()=>measure(metric,button)})[view]();
  if(view==='calculator'){recalc();$('measure').onsubmit=e=>e.preventDefault()}
+ const screen=view==='task'?key+'-'+stage:view==='home'?key:view;
+ if(lastScreen&&screen!==lastScreen)enterStep(view==='home'?main.querySelector('.copy'):main,view==='task'&&stage<previousStage?-1:1);
+ lastScreen=screen;previousStage=view==='task'?stage:0;
+ if(view==='task')rememberStep();
  if(scroll){main.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 function openView(v){view=v;render()}
@@ -168,15 +175,38 @@ function showMissions(){
  main.querySelector('.tile').focus({preventScroll:true});
  $('missions').scrollIntoView({block:'center'});
 }
+// Answers stay in this document only. Back / Forward can revisit the current
+// attempt without creating a second completion card or replaying a submission.
+let attempt=0;
+const snapshots=new Map();
+function rememberStep(){snapshots.set(stage,{key,choice,first,x,cloud,tries})}
+function visitStep(index){
+ stage=index;choice=null;
+ if(!local)history.pushState({attempt,step:index},'',location.href);
+ openView('task');
+}
 function returnToPage(){
  const id=location.hash.slice(1);
  if(sheet.open)sheet.close();
+ const mark=history.state;
+ const draft=mark?.attempt===attempt&&snapshots.get(mark.step);
+ if(draft){
+  ({key,choice,first,x,cloud,tries}=draft);stage=mark.step;openView('task');return;
+ }
+ live.leave();
+ if(mark?.ticket){
+  const saved=mine.find(t=>t.id===mark.ticket);
+  if(saved){latest=saved;key=saved.key;openView('result');return}
+ }
  if(id==='missions'){showMissions();return}
  if(order.includes(id)){key=id;openView('home');return}
  openView(['teacher','journal','calculator'].includes(id)?id:'landing');
+ if(id==='join'&&!offline)live.join();
 }
 window.addEventListener('popstate',returnToPage);
-function start(){stage=0;choice=null;first=null;cloud=true;tries=0;x=inputs[key][4];openView('task')}
+function start(){
+ snapshots.clear();attempt++;first=null;cloud=true;tries=0;x=inputs[key][4];visitStep(0);
+}
 function collect(rows){
  let added=0,rejected=0,dup=0,firstAdded;
  for(const t of rows){
@@ -228,20 +258,24 @@ document.addEventListener('click',e=>{
  case 'start':start();break;
  case 'answer':if(choice!==null)return;choice=+arg;if(stage===0)first=choice;render(false);
   main.querySelector('.response').scrollIntoView({block:'nearest'});main.querySelector('.work .primary').focus({preventScroll:false});break;
- case 'next':stage=1;choice=null;render();break;
+ case 'next':visitStep(1);break;
  case 'plus':case 'minus':updateDial(x+(action==='plus'?1:-1)*inputs[key][3]);break;
  case 'sun':case 'cloud':cloud=action==='cloud';render(false);main.querySelector('[data-do="'+action+'"]').focus({preventScroll:true});break;
  case 'check':
-  tries=Math.min(999,tries+1);
+  tries=Math.min(999,tries+1);rememberStep();
   if(!solved(key,x,cloud)){
    $('adjust').textContent=key==='energy'&&!cloud?'بدّل الطقس إلى غيوم لاختبار خطتك مع الإنتاج الأقلّ.':tries>1?'جرّب قيمة '+num(findGoal())+' وراقب ما تغيّر.':'جرّب تعديلًا آخر. راجع المطلوب وقارن القيمتين.';
    return;
   }
-  stage=2;choice=null;render();break;
+  visitStep(2);break;
  case 'finish':{
   const id=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('');
+  snapshots.clear();
+  if(!local)history.replaceState({ticket:id},'',location.href);
   latest={v:1,id,key,first,last:choice,x,tries,time:Date.now()};live.finished(latest);mine.unshift(latest);put('mine',mine);openView('result');break}
- case 'show':latest=mine[+arg];key=latest.key;openView('result');break;
+ case 'show':latest=mine[+arg];key=latest.key;
+  if(!local)history.pushState({ticket:latest.id},'',location.href);
+  openView('result');break;
  case 'print':window.print();break;
  case 'upload':$('files').click();break;
  case 'include':collect(mine);break;

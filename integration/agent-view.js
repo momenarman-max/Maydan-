@@ -1,4 +1,6 @@
+import {enterStep} from '../district/step.js';
 import {teamSession} from './agent-team.js';
+export {groups,verifyReading} from './readings.js';
 const modes={probe:'محاولة أولى',coach:'تدريب بمساعدة',transfer:'اختبار بأرقام جديدة',complete:'اكتملت الجولة'};
 const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
 export function showTeam(host,session,onStep=()=>{}){
@@ -40,7 +42,15 @@ export function showTeam(host,session,onStep=()=>{}){
   info.append(make('summary','كيف اختيرت المهمة التالية؟'),make('p','يقدّر نموذج احتمالي محلي إتقان المهارة بعد كل إجابة. أثر النجاح بمساعدة أقل. يلزم نجاحان مستقلان متتاليان وتقدير ٩٠٪ على الأقل. القيم افتراضية للتجربة ولا تمثّل علامة الطالب.'));
   history.forEach((h,i)=>info.append(make('p',(i+1)+' · '+modes[h.mode]+' · '+(h.correct?'صحيح':'غير صحيح')+' · '+Math.round(h.mastery*100)+'٪')));
   work.append(info);host.replaceChildren(work,detail);
-  if(focus){title.tabIndex=-1;(input||title).focus({preventScroll:true})}
+  if(focus){
+   title.tabIndex=-1;
+   const target=input||title;
+   target.setAttribute('aria-describedby','teamQuestion');
+   message.id='teamQuestion';
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'nearest'});
+   enterStep(work);
+  }
  }
  paint();
 }

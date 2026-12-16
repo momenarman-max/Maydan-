@@ -114,6 +114,23 @@ for(const [id,title] of Object.entries(scenarioCatalogue)){
 const frame=get('labFrame'),panel=get('console');
 frame.title=local(labels.consoleTitle)+' · '+local(item.heading);
 let observer,jumpToAgents=false,jumpToProof=false;
+const activityState=get('activityState'),retryActivity=get('activityRetry');
+let activityTimer,requestedMode;
+retryActivity.textContent=local(['أعد المحاولة','Try again','Спробувати ще раз']);
+retryActivity.onclick=()=>openConsole(requestedMode,false);
+function frameStatus(status){
+ clearTimeout(activityTimer);
+ const loading=status==='loading',failed=status==='error';
+ activityState.hidden=!loading&&!failed;
+ retryActivity.hidden=!failed;
+ frame.hidden=loading||failed;
+ frame.setAttribute('aria-busy',String(loading));
+ get('activityMessage').textContent=loading
+  ?local(['جارٍ فتح النشاط…','Opening the activity…','Відкриваємо вправу…'])
+  :failed?local(['تعذّر فتح النشاط. تحقّق من الاتصال ثم أعد المحاولة.','Could not open the activity. Check your connection and try again.','Не вдалося відкрити вправу. Перевірте з’єднання й повторіть спробу.']):'';
+ if(loading)activityTimer=setTimeout(()=>frameStatus('error'),12000);
+}
+frame.addEventListener('error',()=>{if(!panel.hidden)frameStatus('error')});
 function showProof(doc){
  const panel=doc?.getElementById('partner-trace');if(!panel)return false;
  panel.open=true;const title=doc.getElementById('partnerTraceTitle');title.focus({preventScroll:true});title.scrollIntoView({block:'start'});return true;
@@ -128,10 +145,16 @@ function showAgents(doc){
 frame.addEventListener('load',()=>{
   observer?.disconnect();
   const doc=frame.contentDocument;
-  if(!doc?.body)return;
+  if(!requestedMode||doc?.URL==='about:blank')return;
+  if(!doc?.getElementById('activity')){
+   if(!panel.hidden)frameStatus('error');
+   return;
+  }
+  frameStatus('ready');
   const resize=()=>{frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height)+2+'px'};
   observer=new ResizeObserver(resize);observer.observe(doc.body);resize();
   if(!panel.hidden&&doc.getElementById('lessonReadingsSummary'))panel.scrollIntoView({block:'start',behavior:'instant'});
+  if(panel.hidden)return;
   if(jumpToAgents){showAgents(doc);jumpToAgents=false}
   if(jumpToProof){showProof(doc);jumpToProof=false}
 });
@@ -147,6 +170,7 @@ function openConsole(mode,record=true){
     history[alreadyOpen?'replaceState':'pushState']({sectorActivity:true},'',url);
   }
   panel.hidden=false;
+  requestedMode=mode;
   jumpToAgents=mode==='agents';jumpToProof=mode==='proof';
   if(jumpToProof&&showProof(frame.contentDocument)){jumpToProof=false;return}
   if(jumpToAgents&&showAgents(frame.contentDocument)){jumpToAgents=false;return}
@@ -158,10 +182,13 @@ function openConsole(mode,record=true){
     const field=frame.contentDocument.getElementById('incoming');
     field.focus();field.scrollIntoView({block:'center'});return;
   }
+  frameStatus('loading');
   frame.contentWindow.location.replace(target.href);
   get('consoleTitle').focus();
 }
 function closeConsole(){
+ clearTimeout(activityTimer);
+ frame.removeAttribute('aria-busy');
  panel.hidden=true;
  const trigger=get(lastTrigger);
  setTimeout(()=>{if(panel.hidden){trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'})}},0);

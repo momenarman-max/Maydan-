@@ -1,0 +1,75 @@
+/* Common navigation and motion for online pages and saved lessons. */
+@media screen {
+ html {--mast-offset:0px}
+ html,body {overflow-x:clip}
+ html[data-surface] body button:disabled:not([aria-busy=true]) {cursor:default;color:var(--campus-tone)}
+ html[data-surface] body button:disabled:not([aria-busy=true],#trail button) {background:var(--campus-bg);border-color:var(--campus-border)}
+ :is(#top,city-mast) {isolation:isolate}
+ body>.skip:focus {z-index:12}
+ :where(button,a,input,summary,select,textarea,[tabindex]) {touch-action:manipulation}
+ html[data-surface] body :is(button,a,input,select,textarea,summary):focus-visible {
+  outline:3px solid var(--ui-focus);outline-offset:3px
+ }
+ :is(dialog[open],.dialogbody) {overscroll-behavior:contain}
+ :is(dialog[open],#sheet[open]) {max-block-size:92dvh;overflow-y:auto}
+ html:has(dialog:modal) {overflow:hidden}
+ html[data-surface] body :is(button,select)[aria-busy=true] {cursor:progress;opacity:.88}
+ button[aria-busy=true]::before {content:"";display:inline-block;inline-size:.85em;block-size:.85em;
+  border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;margin-inline-end:.5em;vertical-align:middle}
+ html[data-surface] body :is(a#return,a#devTeacher,a#offline,.teacher-paths a) {
+  display:inline-flex;align-items:center;min-block-size:44px;color:var(--campus-green);text-underline-offset:.2em
+ }
+ html[data-surface] body :is(a#return,a#devTeacher,a#offline)[hidden]{display:none}
+ html[data-surface=review] #student .intro h1:focus,html[data-surface=review] #live .intro h1:focus {outline:none}
+ html[data-surface=field] main :is(label,legend) {line-height:1.7}
+ html[data-surface=field] main :is(input:not([type=checkbox],[type=radio]),button,select) {min-block-size:46px}
+ html[data-surface=field] :is(input,textarea,select):focus-visible {background:var(--campus-card)}
+ html[data-surface=lab] :is(#hubState,#hubBox select) {max-inline-size:100%;overflow-wrap:anywhere}
+ html[data-surface=lab] #hubState:not(:empty) {display:block;margin-block:.6rem;padding:.65rem .9rem;
+  background:var(--campus-soft);color:var(--campus-text);border-radius:8px}
+ html[data-surface=lab] #hubState.bad {background:var(--campus-warm);border-inline-start:4px solid var(--campus-gold)}
+}
+@media screen and (min-height:600px) {
+ html:has(body>#top,body>city-mast):not(.embedded-sector) {--mast-offset:73px;scroll-padding-block-start:calc(var(--mast-offset) + 12px)}
+ body>:is(#top,city-mast) {position:sticky;inset-block-start:0;z-index:6}
+ html[data-surface=sectors] .layout aside {top:calc(var(--mast-offset) + 1rem);max-height:calc(100dvh - var(--mast-offset) - 2rem)}
+ html[data-surface=sectors] .console-heading {top:var(--mast-offset)}
+}
+@media screen and (min-height:600px) and (max-width:880px){
+ html:has(body>#top,body>city-mast):not(.embedded-sector){--mast-offset:106px}
+}
+@media screen and (max-width:720px){
+ html[data-surface=sectors] .layout aside {max-height:none}
+ html[data-surface=sectors] #directory {display:flex;flex-wrap:wrap;justify-content:center}
+ html[data-surface=sectors] #directory a {flex:0 0 calc(25% - 6px);min-width:0;line-height:1.5}
+ html[data-surface=sectors][lang=ar] body #directory a{overflow-wrap:normal;font-size:clamp(12px,3.4vw,14px)}
+ html[data-surface=sectors]:not([lang=ar]) #directory a {flex-basis:calc(33.33% - 6px)}
+ html[data-surface=sectors] .console-heading {position:static}
+ html[data-surface=sectors] #caseBack {width:100%}
+ html[data-surface=council] .title .tools {display:grid;grid-template-columns:1fr 1fr}
+ html[data-surface=council] .title .tools button {min-height:44px}
+ html[data-surface=council] .title label {width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ html[data-surface=council] .title select {flex:1;min-width:0}
+ html[data-surface=council] #trail button {display:grid;justify-items:center;grid-template-rows:auto 1fr;text-align:center;
+  font-size:clamp(12px,3.65vw,15px);gap:5px;align-items:start;padding:9px 2px}
+ html[data-surface=council] #trail span {margin:0}
+}
+@media screen and (max-width:355px){
+ html[data-surface=sectors][lang=ar] body #directory a {flex-basis:calc(50% - 4px);flex-direction:row;gap:8px;min-height:45px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ /* Keep the masthead steady, even if the next navigation interrupts this one. */
+ :is(html:not([data-surface]),html[data-surface=council],html[data-surface=review],html[data-surface=sectors]) body>main {animation:campus-fade .18s ease-out}
+ dialog[open]:not(:has([data-entrance])) {animation:campus-rise 190ms cubic-bezier(.2,.75,.2,1)}
+ dialog[open]::backdrop {animation:campus-fade .16s ease-out}
+ :is(.response,.feedback,#syncReport,#console,#labFrame):not([hidden]),#record .callout:not(:empty) {animation:campus-rise .2s ease-out}
+ html[data-surface] body :is(button,.primary,summary):active:enabled {scale:.985}
+ button[aria-busy=true]::before {animation:campus-wait .85s linear infinite}
+ @keyframes campus-rise {from {opacity:.45;translate:0 7px}}
+ @keyframes campus-fade {from {opacity:.15}}
+ @keyframes campus-wait {to {rotate:1turn}}
+}
+@media (prefers-reduced-motion:reduce) {
+ html {scroll-behavior:auto!important}
+ *,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
+}

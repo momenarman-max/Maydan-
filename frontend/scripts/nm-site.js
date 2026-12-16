@@ -72,7 +72,7 @@ Third-Party Font & Engine Notices:
   }
   var ENTRANCES = {
     rise: function (e, o) {
-      var op = baseOpacity(e), t = moveKF(e, '0px 30px');
+      var op = baseOpacity(e), t = moveKF(e, '0px 10px');
       return [[t ? { opacity: 0, translate: t } : { opacity: 0 }, t ? { opacity: op, translate: '0px 0px' } : { opacity: op }], 760, NM.ease.enter];
     },
     fade: function (e) { var op = baseOpacity(e); return [[{ opacity: 0 }, { opacity: op }], 640, NM.ease.standard]; },
@@ -83,16 +83,16 @@ Third-Party Font & Engine Notices:
     scale: function (e) {
       var op = baseOpacity(e), cs = getComputedStyle(e);
       if (cs.scale !== 'none') return [[{ opacity: 0 }, { opacity: op }], 600, NM.ease.standard];
-      return [[{ opacity: 0, scale: '0.88' }, { opacity: op, offset: 0.35 }, { opacity: op, scale: '1' }], 820, NM.ease.spring];
+      return [[{ opacity: 0, scale: '0.97' }, { opacity: op, offset: 0.35 }, { opacity: op, scale: '1' }], 820, NM.ease.spring];
     },
     blur: function (e) {
       var op = baseOpacity(e);
-      return [[{ opacity: 0, filter: 'blur(16px)' }, { opacity: op, filter: 'blur(0px)' }], 820, NM.ease.standard];
+      return [[{ opacity: 0, filter: 'blur(4px)' }, { opacity: op, filter: 'blur(0px)' }], 820, NM.ease.standard];
     },
     slide: function (e, o) {
       var op = baseOpacity(e), t = moveKF(e), sx = travelSign(o.dir);
       if (!t && t !== undefined) return [[{ opacity: 0 }, { opacity: op }], 600, NM.ease.standard];
-      return [[{ opacity: 0, translate: (-sx * 72) + 'px 0px' }, { opacity: op, translate: '0px 0px' }], 780, NM.ease.enter];
+      return [[{ opacity: 0, translate: (-sx * 16) + 'px 0px' }, { opacity: op, translate: '0px 0px' }], 780, NM.ease.enter];
     }
   };
   // Site adapter: render the runtime's declared entrances on ordinary responsive
@@ -114,7 +114,7 @@ Third-Party Font & Engine Notices:
       rtl = getComputedStyle(node).direction === 'rtl';
       const [frames, duration, easing] = ENTRANCES[kind](node, {dir: node.dataset.motionDir === '-1' ? -1 : 1});
       const animation = node.animate(frames, {
-        duration: Math.round(duration * 0.41),
+        duration: Math.round(duration * 0.30),
         easing: CSS.supports('animation-timing-function', easing) ? easing : NM.ease.enter
       });
       running.set(node, animation);

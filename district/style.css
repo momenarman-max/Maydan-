@@ -179,7 +179,18 @@ dialog::backdrop{background:rgb(15 32 29 / 56%)}
 }
 :is(html[data-theme=dark],:host([data-night])) :is(header,.round,.tile,.paper,.evidence,.option,.dialogbody,.menuLink,.entry,select,#measure input){background:#193a34;color:var(--ink)}
 :is(html[data-theme=dark],:host([data-night])) :is(.primary,.weather button[aria-pressed=true]){background:#0b705f;color:white}
-:is(html[data-theme=dark],:host([data-night])) :is(.count,.impact,.response,.roomHint,.roomCode,#roomCode,#adjust:not(:empty),.tile[aria-pressed=true],.option b,.option.good,.option.miss,.timeline div){color:#10342e}
+:is(html[data-theme=dark],:host([data-night])) :is(.impact,.response,.roomCode,#roomCode,#adjust:not(:empty),.option b,.timeline div){color:#10342e}
+:is(html[data-theme=dark],:host([data-night])) .count{color:var(--light)}
+:is(html[data-theme=dark],:host([data-night])) :is(.menuLink[aria-current],.round:hover){background:var(--leaf);color:var(--ink)}
+html[data-theme=dark] .tile .coin svg{color:var(--green)}
+html[data-theme=dark] .tile[aria-pressed=true]{background:var(--leaf);color:var(--ink)}
+html[data-theme=dark] .tile[aria-pressed=true] .coin svg{color:var(--accent)}
+html[data-theme=dark] .tile i{color:var(--bg)}
+html[data-theme=dark] .option.good{background:#1b503e;color:var(--ink)}
+html[data-theme=dark] .option.miss{background:#583728;color:var(--ink)}
+html[data-theme=dark] .option:enabled:hover{background:var(--leaf)}
+html[data-theme=dark] .roomHint{background:var(--leaf);color:var(--ink)}
+html[data-theme=dark] .expand{color:#123e34}
 html[data-theme=dark] .mapCaption,html[data-theme=dark] .impact p{color:#10342e}
 html[data-theme=dark] .meter{background:#34564e}
 html[data-theme=dark] .meter i{border-color:#fff}
@@ -389,4 +400,52 @@ html[lang=ar] .nav .brand{font-size:clamp(1.24rem,2.1vw,1.68rem)}
  .work :is(.option,p),.paper p,.pad p{font-size:15px;line-height:1.7}
  .work .actions{gap:8px}
  .guideLink .guideTop{margin-bottom:8px}
+}
+
+@media screen {
+ .nav nav .tab{justify-content:center;min-width:0}
+ .nav .tab:hover:not([aria-current]){background:linear-gradient(transparent 92%,var(--leaf) 92%)}
+ .nav .joinTop,.nav .langControl,.nav .round{min-height:42px}
+ .nav .langControl{position:relative}
+ .menuLink[aria-current]{color:var(--green);background:var(--leaf);border-color:var(--green)}
+ .menuLink[aria-current] svg:last-child{margin-inline-start:auto}
+ .dialogbody .menuLink{gap:14px;min-height:52px}
+ .guideLink,.tile,.entry,.menuLink{transition:background-color .16s,border-color .16s,translate .16s,box-shadow .16s}
+ .track li[aria-current]{font-weight:600}
+ .track li:not(.current){color:var(--light)}
+ :is(.option,.primary,.outline,.entry,.menuLink,.tab):focus-visible{outline-offset:2px}
+}
+@media screen and (max-width:880px) {
+ .nav{padding-block-start:6px;row-gap:2px}
+ .nav nav{gap:0;display:grid;grid-template-columns:repeat(4,1fr)}
+ .nav nav .tab{width:100%;font-weight:500}
+ .nav .tab[aria-current]::after{inset-inline:12%}
+ .nav .round{width:40px}
+ .nav .tools .joinTop{min-height:40px;font-size:12px}
+ .nav .tools .langControl{min-height:40px}
+}
+@media screen and (max-width:340px) {
+ .nav .tools .joinTop{font-size:11px}
+ .nav .round{width:36px}
+ .nav nav .tab{font-size:12px;gap:0}
+}
+@media screen and (max-width:355px){
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles .tile{flex-direction:row;gap:7px;min-height:60px;padding:10px 6px}
+ .tile .coin{width:24px;height:24px}
+ .tile i{width:16px;height:16px}
+ .tile i svg{width:13px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ :is(.guideLink,.tile,.entry,.menuLink):hover{translate:0 -2px;box-shadow:0 4px 12px rgb(16 47 43 / .08);border-color:var(--green)}
+ .primary svg:last-child,.guideTop>svg:last-child{transition:translate .18s ease-out}
+ :is(.primary,.guideLink):hover svg:last-child{translate:-3px 0}
+ :dir(ltr):is(.primary,.guideLink):hover svg:last-child{translate:3px 0}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ :host dialog[open] {animation:menu-open .18s ease-out}
+ @keyframes menu-open {from{opacity:0;translate:0 8px}}
+}
+@media (prefers-reduced-motion:reduce) {
+ .nav *,.dialogbody *,.guideLink,.tile,.entry{transition:none}
 }

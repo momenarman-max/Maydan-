@@ -67,7 +67,14 @@ function setup(){
   const title=['أدوات المشروع','Project tools','Розділи'][i];
   menu.setAttribute('aria-label',title);
   menu.innerHTML='<div class="dialogbody"><button class="round close" aria-label="'+['إغلاق','Close','Закрити'][i]+'">'+icon('close')+'</button><h2>'+title+'</h2>' +menuItems({offline:local,lang,key})+'<slot name="settings"></slot></div>';
-  head.querySelector('.round').onclick=()=>menu.showModal();
+  for(const link of menu.querySelectorAll('.menuLink')){
+   const target=new URL(link.href);
+   if(target.pathname===location.pathname&&(doc.dataset.surface!=='review'||!teacher))link.setAttribute('aria-current','page');
+  }
+  const trigger=head.querySelector('.round');
+  trigger.setAttribute('aria-expanded',String(menu.open));
+  trigger.onclick=()=>{menu.showModal();trigger.setAttribute('aria-expanded','true')};
+  menu.onclose=()=>trigger.setAttribute('aria-expanded','false');
   menu.onclick=e=>{if(e.target===menu||e.target.closest('a,button'))menu.close()};
  }
  draw();

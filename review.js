@@ -1,6 +1,7 @@
 import log from './integration/evidence/mock-results.json' with {type:'json'};
 import browser from './docs/demo-v105/results/agents.json' with {type:'json'};
 import {cases,records} from './council-model.js';
+import {enterStep} from './district/step.js';
 import {liveTeam} from './integration/live-team.js';
 
 const $=id=>document.getElementById(id),file=location.protocol==='file:';
@@ -166,13 +167,21 @@ $('student').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  if(b.dataset.pupil){pupil=b.dataset.pupil;rows=structuredClone(seed[pupil]);subject='science';remote=false;version=null}
  else if(b.dataset.sub)subject=b.dataset.sub;else return;
+ const field=b.dataset.pupil?'pupil':'sub',value=b.dataset[field];
  $('status').textContent='';show();
+ const selected=[...$('student').querySelectorAll('button')].find(btn=>btn.dataset[field]===value);
+ selected?.focus({preventScroll:true});enterStep($('record'));
 };
 $('lookup').onsubmit=e=>{e.preventDefault();update(null,'read',$('code').value)};
 $('print').onclick=()=>window.print();
-function route(){
+function route(event){
  const report=location.hash==='#student';
  $('student').hidden=!report;$('live').hidden=report;
+ if(event){
+  const section=$(report?'student':'live');
+  const heading=section.querySelector('h1');
+  heading.tabIndex=-1;heading.focus({preventScroll:true});enterStep(section,report?1:-1);
+ }
  document.title='مَيْدان | '+(report?'تقرير المعلّم':'الوكلاء وسجلّ التعاون');
  if(location.hash==='#proof'||!location.hash&&incomingCase)$('proof').open=true;
  if(location.hash==='#proof')$('proof').scrollIntoView({block:'start'});
