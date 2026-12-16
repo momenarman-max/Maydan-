@@ -1,0 +1,100 @@
+{
+  "results": [
+    {
+      "id": "energy",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "waste",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "transportation",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "water",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "healthcare",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "emergency",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "agriculture",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "market",
+      "offline": true,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "id": "energy",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "waste",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "transportation",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "water",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "healthcare",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "emergency",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "agriculture",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    },
+    {
+      "id": "market",
+      "offline": false,
+      "width": 1280,
+      "passed": true
+    }
+  ]
+}
