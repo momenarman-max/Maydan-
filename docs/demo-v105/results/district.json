@@ -1,0 +1,14 @@
+{
+  "offline": [
+    "energy",
+    "water",
+    "transportation",
+    "agriculture",
+    "waste",
+    "healthcare",
+    "emergency",
+    "market"
+  ],
+  "live": true,
+  "errors": []
+}

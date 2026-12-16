@@ -1,0 +1,14 @@
+{
+  "environment": "local rehearsal",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "separateSessions": true,
+  "sameOriginInvitation": true,
+  "chosen": "الجهاز الثاني",
+  "reason": "قارنت القدرة مضروبة في زمن التشغيل.",
+  "exit": "تستهلك المروحة ٣ كيلوواط ساعة والمضخة ٢ كيلوواط ساعة.",
+  "assessment": "فسّر الفكرة باستقلالية",
+  "retainedAfterReload": true
+}

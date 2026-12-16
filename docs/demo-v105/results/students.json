@@ -1,0 +1,41 @@
+{
+  "base": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
+  "mode": "students",
+  "started": "2026-12-12T15:43:18.625Z",
+  "browser": "151.0.7922.34",
+  "errors": [],
+  "students": [
+    {
+      "path": "manual",
+      "tries": 1,
+      "correctFirst": true,
+      "correctLast": true,
+      "status": 200,
+      "fields": [
+        "action",
+        "code",
+        "first",
+        "id",
+        "key",
+        "last",
+        "repeat"
+      ]
+    },
+    {
+      "path": "link",
+      "tries": 2,
+      "correctFirst": false,
+      "correctLast": true,
+      "status": 200,
+      "fields": [
+        "action",
+        "code",
+        "first",
+        "id",
+        "key",
+        "last",
+        "repeat"
+      ]
+    }
+  ]
+}
