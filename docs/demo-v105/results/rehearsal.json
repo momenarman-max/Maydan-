@@ -1,0 +1,102 @@
+{
+  "base": "http://127.0.0.1:4417",
+  "mode": "rehearsal",
+  "started": "2026-12-12T15:49:53.755Z",
+  "browser": "151.0.7922.34",
+  "errors": [],
+  "water": "أكّد الخادم استلام المحاولة التجريبية. لم تُضف إلى أي صفّ. النتيجة من 2 · 2",
+  "energy": "وصلت إجابتك إلى المعلّم.",
+  "sentAfterReconnect": true,
+  "rooms": [
+    {
+      "mission": "energy",
+      "beforeShare": 0,
+      "totals": [
+        "٢",
+        "١",
+        "١",
+        "٢"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "water",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "transportation",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "agriculture",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "waste",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "healthcare",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "emergency",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    },
+    {
+      "mission": "market",
+      "beforeShare": 0,
+      "totals": [
+        "١",
+        "١",
+        "٠",
+        "١"
+      ],
+      "closedStatus": 404
+    }
+  ],
+  "resumed": true,
+  "closedStatus": 404
+}

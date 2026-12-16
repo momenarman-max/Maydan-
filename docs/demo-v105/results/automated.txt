@@ -1,0 +1,40 @@
+✔ original comparison recognises evidence, final weight used as gain, and unclear reasoning (6.0226ms)
+✔ the same rubric follows changed readings (1.3357ms)
+✔ solo variants are repeatable per learner and both materials can be the heavier one (4.5563ms)
+✔ energy check uses issued readings and retains earlier fixed questions (0.5421ms)
+✔ the same operands determine each question, its numerical answers and its comparison (3.0521ms)
+✔ Council examples map to eight distinct training records and retain the schedule boundary (3.1184ms)
+✔ One-hour budget includes equality and separates deferral from avoided demand (1.4766ms)
+✔ Three-day review catches exceedances even when mean is on target, never imputes missing days (1.2647ms)
+✔ Field calculator handles Arabic numbers, different durations, and a zero baseline (3.3496ms)
+✔ Every task has a single reachable target, separate from its starting point (4.7547ms)
+✔ Both time windows are enforced and a sunny rehearsal cannot pass the cloudy task (1.1524ms)
+✔ Live group permissions, duplicate retries, different teachers and closure (103.7112ms)
+✔ seven education links: registration, scoped polling, rejection, restart-safe delivery and four scenario assignments (1430.614ms)
+✔ ED1 groups by sector, scenario and context, sorts periods, and stops invalid messages (8.7074ms)
+✔ ED2 and ED3 select a defined skill and fresh tasks on zero, decline, and non-fixture inputs (2.2743ms)
+✔ ED4 identifies the denominator, no hints on transfer, ED5 uses independent evidence (1.1931ms)
+✔ All eight teaching cases close only after consecutive independent results (4.1673ms)
+✔ Energy receiver approves the matching schedule only and never echoes the body (8.7174ms)
+✔ Sender matching ignores JSON key order and detects a one-unit edit (26.7646ms)
+✔ Hebron validates inputs and resolves competing alerts and timetable conflicts (6.5511ms)
+✔ road lab distinguishes clock time, duration, marker errors and delayed eligibility (1.442ms)
+✔ storage listing follows cursors and preserves metadata options (0.572ms)
+✔ API responses, room isolation and write limits (531.753ms)
+✔ runtime owner and the managed Sites origin are deployment-specific (2.0747ms)
+✔ a scheduled water task retains its exact readings through correction and a second check (28.1553ms)
+✔ Synthetic teacher portfolio: isolated access, retry, concurrent edits and restore (21.1448ms)
+✔ water pilot sends only anonymous concepts, gates drafts on review and records stable alternate/rule cohorts (55.893ms)
+✔ unconfigured, refused, failed and out-of-vocabulary responses remain rules-only (23.2668ms)
+✔ a full class gets different readings per pupil at each stage (91.4963ms)
+✔ school consent, teacher isolation, issued secrets and actual removal (44.0775ms)
+✔ comparable forms reverse the percentage shortcut in both groups; outcome uses paired scores only (72.682ms)
+✔ ten synthetic pupils across a week and class-only field evidence (189.179ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1794.4651

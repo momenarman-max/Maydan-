@@ -1,0 +1,21 @@
+{
+  "mode": "synthetic local rehearsal",
+  "separateContexts": 2,
+  "proof": [
+    "energy",
+    "waste",
+    "transportation",
+    "water",
+    "healthcare",
+    "emergency",
+    "agriculture",
+    "market"
+  ],
+  "outcomes": [
+    "Eight cases with eight paired handoffs per case, recorded in the mock Hub",
+    "Two profiles, missing versus low, +10 from decision and -15 from baseline",
+    "Visitor denied, offline retry kept input, conflicting update blocked, decision read from second browser context",
+    "Restored four rows including decision to a separate training record",
+    "R24 values preserved in three languages, three specific hints, no independent hints"
+  ]
+}

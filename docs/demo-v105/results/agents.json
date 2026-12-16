@@ -1,0 +1,389 @@
+{
+  "base": "http://127.0.0.1:4411",
+  "started_at": "2026-12-12T15:41:34.731Z",
+  "browser": "151.0.7922.34",
+  "viewport_width": 390,
+  "cases": [
+    {
+      "sector": "energy",
+      "scenario": "SCN-energy-learning",
+      "route": "R15",
+      "institution": "ppu",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": "local_generation",
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط\nوُلّدت رسالة جدول التعليم للطاقة محليًا\n57c7d336-11ab-4051-baa8-673a13ade6dc",
+        "ED2": "حساب الفرق ونسبته إلى القراءة الأولى",
+        "ED3": "اختبار مستقل · ارتفع الاستهلاك من ٨٠ إلى ١٠٠ كيلوواط ساعة. ما مقدار الزيادة، وما نسبتها إلى الاستهلاك الأول؟",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "المقدار · صحيح\nالنسبة · صحيح\nمحاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badSpan",
+      "recovered": true,
+      "new_file_after_completed_demo": "started at first question",
+      "imported": "energy.consumption.summary.json",
+      "answers": [
+        "20",
+        "20",
+        [
+          "20",
+          "25"
+        ]
+      ],
+      "return_status": "local_generation",
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "waste",
+      "scenario": "SCN-waste-learning",
+      "route": "R24",
+      "institution": "smart",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "حساب الفرق ونسبته إلى القراءة الأولى",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية (80 → 100 kg). ما نسبة الزيادة إلى القراءة الأولى؟ (%)",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badMaterial",
+      "recovered": true,
+      "imported": "waste.collection.summary.json",
+      "answers": [
+        "15",
+        "37.5",
+        "25"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "transportation",
+      "scenario": "SCN-city-learning",
+      "route": "R04",
+      "institution": "26111066",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "تحويل متوسط التأخير من ثوانٍ إلى دقائق",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية · 360 s — حوّل مدة التأخير من ثوانٍ إلى دقائق.",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badTime",
+      "recovered": true,
+      "imported": "transportation.delay.summary.json",
+      "answers": [
+        "2",
+        "4",
+        "6"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "healthcare",
+      "scenario": "SCN-city-learning",
+      "route": "R10",
+      "institution": "qou",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "حساب عدد الأسرّة المتبقية بعد حجز افتراضي",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية · 12  — كم سريرًا يتبقّى بعد حجز 3?",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "healthcare.capacity.summary.json",
+      "answers": [
+        "3",
+        "6",
+        "9"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "water",
+      "scenario": "SCN-city-learning",
+      "route": "R19",
+      "institution": "26111016",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "تحويل حجم المياه من م³ إلى لترات",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية · 24 m³ — حوّل حجم المياه إلى لترات.",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "water.consumption.summary.json",
+      "answers": [
+        "8000",
+        "16000",
+        "24000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "emergency",
+      "scenario": "SCN-city-learning",
+      "route": "R23",
+      "institution": "qou",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "تمييز مرجع الموافقة على الاستخدام الصفّي من مرجع المصدر",
+        "ED3": "اختبار مستقل · هل يمكن بناء نشاط من ملخص بلا موافقة؟",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badApproval",
+      "recovered": true,
+      "imported": "emergency.teaching.summary.json",
+      "answers": [
+        "APR-DEMO-01",
+        "APR-DEMO-01",
+        "reject"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "agriculture",
+      "scenario": "SCN-city-learning",
+      "route": "R25",
+      "institution": "hu",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "تحويل وزن الحصاد من كغ إلى غرام مع إبقاء وسم التوقّع",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية · 90 kg — ما الوزن المتوقع بالغرام؟",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "agriculture.harvest.summary.json",
+      "answers": [
+        "30000",
+        "60000",
+        "90000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "agriculture",
+      "scenario": "SCN-harvest-market",
+      "route": "R25",
+      "institution": "hu",
+      "agent_states": {
+        "initial": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "waiting",
+          "ED5": "waiting"
+        },
+        "after_incorrect_first": "ED4 guiding",
+        "independent": "no guidance",
+        "completed": {
+          "ED1": "done",
+          "ED2": "done",
+          "ED3": "done",
+          "ED4": "done",
+          "ED5": "done"
+        }
+      },
+      "sector_return": null,
+      "independent_retry": "incorrect independent answer recorded for review, corrected without a hint",
+      "agent_outputs": {
+        "ED1": "قراءات صالحة للنشاط",
+        "ED2": "تحويل وزن الحصاد من كغ إلى غرام مع إبقاء وسم التوقّع",
+        "ED3": "اختبار مستقل · تطبيق جديد بأرقام تدريبية · 90 kg — ما الوزن المتوقع بالغرام؟",
+        "ED4": "الاختبار المستقل دون تلميح",
+        "ED5": "محاولات مسجّلة · 5\nتلميحات مسجّلة · 2\nاختبار مستقل · صحيح"
+      },
+      "case_evidence_and_navigation": "passed",
+      "rejection": "badSource",
+      "recovered": true,
+      "imported": "agriculture.harvest-market.json",
+      "answers": [
+        "30000",
+        "60000",
+        "90000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    }
+  ],
+  "finished_at": "2026-12-12T15:42:40.054Z"
+}
