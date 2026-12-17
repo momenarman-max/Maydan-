@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -9,6 +9,46 @@ import {sqliteBucket} from '../server/sqlite-bucket.mjs';
 import {fixtureEvents,mockHub} from '../integration/mock-hub.mjs';
 execFileSync(process.execPath,['build.mjs'],{env:{...process.env,TEACHER_OWNER_EMAIL:'owner@example.test'}});
 const worker=(await import('../dist/server/index.js')).default;
+
+test('Vercel publishes the built site and its media without publishing the Worker or hosting config',async()=>{
+  const {outputDirectory:dir,routes}=JSON.parse(readFileSync('vercel.json','utf8'));
+  assert.ok(existsSync(dir),'Missing Vercel output directory: '+dir);
+  for(const path of ['/','/health','/api/transport-example','/api/education/hub/sync']){
+    assert.equal(routes.find(r=>new RegExp(r.src).test(path))?.dest,'/api/maydan',path);
+  }
+  for(const path of ['server/index.js','.openai/hosting.json','.env','build.mjs','offline/start.html']){
+    assert.ok(!existsSync(join(dir,path)),path);
+  }
+  for(const path of ['district.html','index.html','council.html','education-v8.html','review.html','sectors.html','energy-task.html','water-field.html']){
+    const html=readFileSync(join(dir,path),'utf8');
+    assert.equal(html,await (await worker.fetch(new Request('https://maydan.test/'+path),{})).text());
+    for(const [,asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)){
+      assert.ok(existsSync(join(dir,asset)),asset);
+    }
+  }
+  for(const path of ['district/school.jpg','activity-images/energy.jpg','integration/RESULTS-ar.pdf','experiment-report/en/experiments.pdf']){
+    assert.deepEqual(readFileSync(join(dir,path)),readFileSync(path));
+  }
+});
+
+test('Vercel preserves the district home, classroom links and public API with no external configuration',async()=>{
+  const {default:app}=await import('../api/maydan.js');
+  const request=(path,options)=>app.fetch(new Request('https://maydan.test'+path,options));
+  assert.match(await (await request('/')).text(),/\/assets\/district\./);
+  assert.match(await (await request('/?room=ABC1234')).text(),/\/assets\/classroom\./);
+  assert.equal((await (await request('/api/transport-example')).json()).data_mode,'demo');
+  assert.equal((await request('/api/class',{headers:{'oai-authenticated-user-id':'fake','oai-authenticated-user-email':'owner@example.test'}})).status,401);
+  assert.equal((await request('/dev/teacher')).status,404);
+  assert.equal((await request('/signin-with-chatgpt')).status,401);
+  if(!process.env.POSTGRES_URL&&!process.env.DATABASE_URL){
+    const attempt=await request('/api/attempt',{method:'POST',
+      headers:{origin:'https://maydan.test','X-Learner-Key':crypto.randomUUID()},
+      body:JSON.stringify({name:'Test',activity:'energy',rows:[]})});
+    assert.equal(attempt.status,503);
+    assert.equal((await attempt.json()).error,'STORAGE_NOT_CONFIGURED');
+  }
+});
+
 const gatewaySecret=crypto.randomUUID();
 const gateway={'x-eduverse-gateway-key':gatewaySecret};
 const base='http://127.0.0.1:4173',owner={...gateway,'oai-authenticated-user-id':'t1','oai-authenticated-user-email':'owner@example.test'},guest={...gateway,'oai-authenticated-user-id':'t2','oai-authenticated-user-email':'t2@example.test'};

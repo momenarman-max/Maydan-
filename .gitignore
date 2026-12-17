@@ -1,4 +1,5 @@
 dist/
+.vercel/
 /run/
 node_modules/
 .env

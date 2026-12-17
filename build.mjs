@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { build, transform } from 'esbuild';
 
 // Public URLs stay at the site root while frontend sources are grouped by type.
@@ -201,3 +202,11 @@ writeFileSync('dist/offline/education-offline.html',assets['/education-offline.h
 cpSync('.openai','dist/.openai',{recursive:true});
 writeFileSync('dist/server/index.js', code);
 console.log('Worker:', Buffer.byteLength(code), 'bytes;', Object.keys(binaryAssets).length, 'binary assets served separately.');
+
+// Export only URLs the Worker already serves. Never expose dist/server or dist/.openai.
+for (const url of [...Object.keys(assets), ...Object.keys(binaryAssets)]) {
+  const target = 'dist/public' + url;
+  mkdirSync(dirname(target), {recursive: true});
+  if (Object.hasOwn(assets, url)) writeFileSync(target, assets[url]);
+  else cpSync(binaryAssets[url].source, target);
+}
