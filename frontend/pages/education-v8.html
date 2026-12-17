@@ -492,7 +492,8 @@ function question(events,stage){
   const result=percent?(end-base)*100/base:end-base;
   const prompt=stage==='practice'&&base===0?'zero':end>base?(percent?'pct':'diff'):(percent?'changePct':'change');
   const rounded=Number(result.toFixed(2));
-  return {text:(fresh?t('fresh')+' ('+base+' → '+end+' '+unit+'). ':'')+t(prompt)+' '+(percent?'(%)':'('+unit+')')+(Math.abs(result-rounded)>0.000001?' '+t('round'):''),expected:rounded,hint:percent?'hintPct':'hintDiff'};
+  const span=lang==='ar'?'من '+base+' إلى '+end:base+' → '+end;
+  return {text:(fresh?t('fresh')+' ('+span+' '+unit+'). ':'')+t(prompt)+' '+(percent?'(%)':'('+unit+')')+(Math.abs(result-rounded)>0.000001?' '+t('round'):''),expected:rounded,hint:percent?'hintPct':'hintDiff'};
  }
  if(key.startsWith('emergency.')){
   const check=stage==='check';return {text:t(check?'missing':'approval'),expected:check?'reject':p.approval_ref,choices:check?[['allow',t('allow')],['reject',t('reject')]]:[[p.source_ref,p.source_ref],[p.approval_ref,p.approval_ref]],hint:'hintApproval'};

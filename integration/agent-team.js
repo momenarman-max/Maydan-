@@ -53,7 +53,7 @@ export function design(data,plan,lang='ar'){
   const to=n?(skill==='percent'?round(from*[1.15,.75,1.4,.9][n%4]):10+7*n):b;
   if(!Number.isFinite((to-from)*100/(from||1)))throw Error('OUT_OF_RANGE');
   const diff=to-from;
-  const span=from+' → '+to+' '+data.unit;
+  const span=(lang==='ar'?'من '+from+' إلى '+to:from+' → '+to)+' '+data.unit;
   if(skill==='delta')return question(span+L(' · ما الفرق بوحدة القراءة؟',' · What is the change in the original unit?',' · Яка зміна в початкових одиницях?'),diff,
    L('اطرح البداية من النهاية. القسمة على بداية صفرية غير معرّفة.','Subtract the start from the end. You cannot divide by zero.','Відніміть початкове значення від кінцевого. Ділити на нуль не можна.'));
   return question(span+L(' · ما نسبة التغيّر بالمئة مع مراعاة الإشارة؟',' · What is the signed percentage change?',' · Яка відсоткова зміна з урахуванням знака?'),100*diff/from,

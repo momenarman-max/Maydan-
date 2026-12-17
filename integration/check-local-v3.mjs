@@ -102,6 +102,11 @@ try{
  await p.selectOption('#lang','ar');
  assert.equal(await p.locator('html').getAttribute('dir'),'rtl');
  assert.match(await round.innerText(),/اختبار بأرقام جديدة/);
+ assert.match(await round.locator('.teamWork > p').first().innerText(),/من 80 إلى 112/);
+ assert.match(await round.locator('[data-role=ED1]').innerText(),/100 ثم 120/);
+ await p.setViewportSize({width:390,height:1160});
+ await round.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await round.screenshot({path:join(out,'adaptive-ar.png')});
  ok('ED4 translated the same hint and retained the draft, then hid hints on transfer');
  const replay=records.energy.map(e=>Object.fromEntries(Object.entries(e).reverse()));
  await upload(p,file(replay));await round.waitFor();

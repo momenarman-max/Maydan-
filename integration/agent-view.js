@@ -17,7 +17,7 @@ export function showTeam(host,session,onStep=()=>{},lang='ar'){
    const dt=make('dt',id+' · '+name),dd=make('dd',text);
    dt.dir=document.documentElement.dir;dd.dataset.role=id;detail.append(dt,dd);
   }
-  row('ED1',L('بيانات المدينة','City data','Дані міста'),(data.kind==='forecast'?L('توقّع','Forecast','Прогноз'):L('بيانات تدريبية','Practice data','Навчальні дані'))+' · '+data.values.join(' → ')+' '+data.unit);
+  row('ED1',L('بيانات المدينة','City data','Дані міста'),(data.kind==='forecast'?L('توقّع','Forecast','Прогноз'):L('بيانات تدريبية','Practice data','Навчальні дані'))+' · '+data.values.join(lang==='ar'?' ثم ':' → ')+' '+data.unit);
   row('ED2',L('المنهاج','Curriculum','Навчальна програма'),next.goal+(next.skill==='delta'?L('، تجنّب النسبة لأن المقام صفر.','. The denominator is zero. Avoid percentages.','. Знаменник дорівнює нулю. Відсоток не визначено.'):''));
   const design={
    complete:L('أنهى توليد المسائل.','The exercise is complete.','Вправу завершено.'),
