@@ -55,7 +55,7 @@ function renderEnergyClass(visible){
   download.onclick=()=>{const people=classPeople(group);downloadFile(JSON.stringify({scope:'supervised_shared_device',group:group.id,participants:people.length,submitted:people.filter(p=>p.correct!==null).length,first_try_both_correct:people.filter(p=>p.correct===true).length},null,2),'application/json','energy-class.json')};body.append(download)}
 }
 function energyNumber(value){
- const normalized=value.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٫,]/,'.');
+ const normalized=value.trim().replace('−','-').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٫,]/,'.');
  return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(normalized)?Number(normalized):NaN;
 }
 function explainAgent(container,agent){

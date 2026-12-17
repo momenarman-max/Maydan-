@@ -3,8 +3,7 @@ const eduRoles=['Validate city readings','Define learning skills','Design activi
 const eduPrefix='education/hub-v3/';
 function eduTime(env){return env.EDUCATION_TEST_CLOCK||new Date().toISOString()}
 function eduFresh(env,e){
- const age=Date.parse(eduTime(env))-Date.parse(e.timestamp);
- return Number.isFinite(age)&&age>=-300000&&age<=Number(env.EDUCATION_MAX_AGE_SECONDS||86400)*1000;
+ return eduFreshAt(e,Date.parse(eduTime(env)),Number(env.EDUCATION_MAX_AGE_SECONDS||86400));
 }
 // Keep diagnostics free of addresses, credentials, upstream bodies and exceptions.
 function eduHubBase(env,origin){
@@ -197,10 +196,10 @@ async function eduPoll(env){
   environment:env.REHEARSAL_MODE?'local-rehearsal':'configured-hub',time:eduTime(env)};
 }
 const eduPhases={
- design:{pairs:[[0,1],[0,2],[1,2]],states:[
+ design:{pairs:eduHandoffs.design,states:[
   ['city-data','completed','dataset_handed_off'],['activity-design','waiting','awaiting_first_attempt']]},
- guide:{prior:'design',pairs:[[1,3],[2,3]],states:[['guidance','waiting','awaiting_independent_attempt']]},
- assess:{prior:'guide',pairs:[[1,4],[2,4],[3,4]],states:[
+ guide:{prior:'design',pairs:eduHandoffs.guide,states:[['guidance','waiting','awaiting_independent_attempt']]},
+ assess:{prior:'guide',pairs:eduHandoffs.assess,states:[
   ['curriculum','completed','objective_delivered'],['activity-design','completed','activity_delivered'],
   ['guidance','completed','guidance_finished'],['assessment','completed','independent_check_recorded']]}
 };

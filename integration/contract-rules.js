@@ -5,6 +5,11 @@ function eduDated(value){
 }
 function eduStable(v){return !v||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(eduStable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+eduStable(v[k])).join(',')+'}'}
 const eduRoster=['city-data','curriculum','activity-design','guidance','assessment'];
+const eduHandoffs={design:[[0,1],[0,2],[1,2]],guide:[[1,3],[2,3]],assess:[[1,4],[2,4],[3,4]]};
+function eduFreshAt(e,now,maxAgeSeconds=86400){
+ const age=now-Date.parse(e.timestamp);
+ return Number.isFinite(age)&&age>=-300000&&age<=maxAgeSeconds*1000;
+}
 function eduSchema(e,schemas){
  return typeof e?.event_type==='string'&&Object.hasOwn(schemas,e.event_type)?schemas[e.event_type]:null;
 }
@@ -31,10 +36,16 @@ function eduComparison(events){
  const first=events[0],last=events.at(-1);
  if(events.length===2&&!['R15','R24','R19'].includes(first.relationship_id))throw eduFault('INVALID_COMPARISON');
  if(events.length===2&&(first.incident_id!==last.incident_id||first.event_type!==last.event_type||first.correlation_id!==last.correlation_id||first.scenario_id!==last.scenario_id||['facility_group','zone_id','source_ref','material','data_kind'].some(k=>first.payload[k]!==last.payload[k])||first.payload.dataset_id===last.payload.dataset_id||Date.parse(last.payload.window_start)<Date.parse(first.payload.window_end)||Date.parse(last.payload.window_end)-Date.parse(last.payload.window_start)!==Date.parse(first.payload.window_end)-Date.parse(first.payload.window_start)))throw eduFault('INVALID_COMPARISON');
+ if(events.length===2){
+  const field={R24:'weight_kg',R15:'energy_kwh',R19:'volume_m3'}[first.relationship_id];
+  const a=first.payload[field],b=last.payload[field];
+  // ED3 rounds to two decimals. Refuse percentages that overflow this precision.
+  if(a!==0&&Math.abs((b-a)*100/a)>Number.MAX_SAFE_INTEGER/100)throw eduFault('OUT_OF_RANGE');
+ }
  if(['energy.consumption.summary','waste.collection.summary'].includes(first.event_type)&&events.length!==2)throw eduFault('MISSING_READING');
 }
 async function eduFingerprint(e){
  const bytes=new TextEncoder().encode(eduStable(e));
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 }
-export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated};
+export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated,eduFreshAt,eduHandoffs};

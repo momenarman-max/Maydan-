@@ -1,6 +1,13 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مختبر بيانات التعليم | مَيْدان</title><link rel="stylesheet" href="navigation.css">
 <style>
 #energyClassBody button{margin-inline-end:.5rem;margin-block:.25rem}#activity form label{display:grid;gap:.3rem}#partnerTraceBody p{overflow-wrap:anywhere}#energyClassBody [role=status]{font-weight:700}
+.adaptive-round{margin-block:1rem;overflow-wrap:anywhere}
+.adaptive-round .teamWork{padding-block:.75rem}
+.adaptive-round .teamWork h2{font-size:1.2rem}
+.adaptive-round .agentSteps{padding-block-start:1rem;border-block-start:1px solid var(--line)}
+.adaptive-round dt{font-weight:700;color:var(--leaf)}
+.adaptive-round dd{margin:0 0 .7rem}
+.adaptive-round :is(input,select,form,label){max-width:100%;min-width:0}
 
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#193f38;font:1rem/1.65 Tahoma,Arial,sans-serif}main,header{max-width:64rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9c7bb}a{color:#17594a}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.15;margin:.65em 0 .35em}h2{font-size:1.35rem}select,input,button{font:inherit;padding:.48em .8em;border:1px solid #738a7e;border-radius:.45rem;max-width:100%}button{cursor:pointer;background:#145749;color:white}button:disabled{opacity:.5}article,details{background:#fffdf6;border:1px solid #c4cfc5;border-radius:.7rem;padding:1rem 1.2rem;margin:1rem 0}summary{cursor:pointer;font-weight:bold}.readings{display:flex;flex-wrap:wrap;gap:1rem}.reading{flex:1 1 14rem;border-inline-start:4px solid #b77924;padding-inline:1rem}.reading strong{display:block;font-size:1.6rem}.reading small{display:block}code,pre,bdi{overflow-wrap:anywhere}pre{white-space:pre-wrap;direction:ltr;text-align:left;font-size:.83rem}label{display:inline-block;margin:.35rem}input{width:8em}form{margin:.65rem 0}#notice{font-weight:bold;color:#814513}ol{padding-inline-start:1.5rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb8e2e;outline-offset:3px}
 :root{--ink:#112f30;--leaf:#075d51;--lime:#ddf28d;--line:#cdd7ca;--paper:#f5f5eb}body{background:var(--paper);color:var(--ink);font-family:Tahoma,system-ui,sans-serif}header,main{max-width:78rem}header{padding-block:.8rem;border-bottom:1px solid var(--line)}header a{text-decoration:none;font-weight:800}header a:before{content:"";display:inline-block;vertical-align:middle;width:.8rem;height:.8rem;margin-inline-end:.55rem;background:var(--leaf);border-radius:.15rem .65rem .15rem .65rem}main{padding-top:1.2rem}select{color:var(--ink);background:#fffdf5}button,.jump{border-radius:.5rem;font-weight:700}button:hover,.jump:hover{filter:brightness(.92)}.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:1.3rem;background:#103e3a;color:#fff;display:grid;grid-template-columns:1.05fr 1fr;min-height:20rem}.cover-copy{padding:clamp(1.4rem,4vw,3.6rem);align-self:center}.cover h1{font-size:clamp(2.2rem,4.5vw,4.3rem);line-height:1.24;margin:0;font-weight:800;letter-spacing:-.035em}.cover p{max-width:37ch;color:#e0e9df;margin:.9rem 0 1.4rem}.jump{display:inline-block;background:var(--lime);color:#163b32;text-decoration:none;padding:.65rem 1.25rem}.cover figure{margin:0;position:relative;min-height:12rem}.cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.cover figcaption{position:absolute;inset-inline-start:1rem;bottom:1rem;background:#103a35ed;color:white;padding:.3rem .85rem;font-size:.85rem;border-radius:1rem}.source-bar{display:flex;align-items:center;gap:1rem;justify-content:space-between;margin-block:1.4rem}.source-bar label{display:flex;align-items:center;gap:.65rem;font-size:1.05rem;font-weight:bold}.source-bar details{margin:0;max-width:32rem}.source-bar details:not([open]){background:transparent;border:0}.source-bar:has(details[open]){align-items:flex-start}article,main>details,.source-bar details[open]{background:#fffef8;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.1rem,2.4vw,2rem)}article h2{margin-block:0 .9rem;font-size:clamp(1.4rem,2.8vw,2rem)}.reading{min-width:0;background:#ebf1e7;border:0;border-radius:.75rem;padding:1.1rem}.reading strong{font-size:clamp(2rem,4vw,3.2rem);line-height:1.2;color:var(--leaf);direction:ltr;text-align:start;width:fit-content}.reading small,.reading bdi{font-size:.86rem;overflow-wrap:anywhere}.meter{display:block;height:.5rem;overflow:hidden;background:#d4dfcf;border-radius:1rem;margin:.85rem 0}.meter i{display:block;background:#127567;height:100%;border-radius:inherit}.reading:nth-child(2) .meter i{background:#9a6218}#notice{padding:.6rem 1rem;background:#edf4e7;color:#205640;border-inline-start:3px solid #64865d}#notice[data-hold=true]{background:#fff1dc;color:#804b0d;border-color:#aa6d1e}#activity{background:#113e3b;color:white}#activity p{font-size:1.12rem}#activity button{background:var(--lime);color:#163b32}#activity details{color:var(--ink)}#activity a{color:white}#explorer{border:1px solid #becfba;background:#f4f7e9}#explorer input{width:min(100%,30rem);accent-color:var(--leaf);padding:0}#explorer output{display:block;font-weight:bold;font-size:1.25rem}#agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));list-style:none;gap:.6rem;padding:0}#agents li{padding:.8rem;background:#eef3ea;border-radius:.6rem}#evidence li{margin:.6rem 0}#offline{font-weight:bold}#workbench{scroll-margin-top:1rem}.stageTrack{display:flex;gap:.4rem;list-style:none;margin:0 0 1.1rem;padding:0;flex-wrap:wrap}.stageTrack li{padding:.25rem .7rem;border:1px solid #668b82;border-radius:1rem;font-size:.85rem}.stageTrack [aria-current]{background:var(--lime);color:#163b32}pre{max-height:25rem;overflow:auto}summary{padding-block:.15rem}.import-tools{margin-top:1rem}details[hidden],[hidden]{display:none!important}
@@ -362,6 +369,7 @@ const copy={
  r24Docs:["سجلّ الاختبار والمساهمات على GitHub", "Test record and contributions on GitHub", "Протокол перевірки та внески на GitHub"],
  jsonSyntax:["خطأ في صياغة JSON", "JSON syntax error", "Синтаксична помилка JSON"],
  fileLimit:["اختر ملفًا أو ملفّين بحجم أقصاه 64 كيلوبايت لكل ملف.", "Choose one or two files, up to 64 KiB each.", "Виберіть один або два файли розміром до 64 КіБ кожен."],
+ fields:['تحتوي الرسالة على حقول خارج عقد التعليم.','The message contains fields outside the Education contract.','Повідомлення містить поля, яких немає в контракті освіти.'],
 
  waiting:['حُفظت قراءة واحدة. اختر ملف القراءة الثانية لإكمال المقارنة.','One reading saved. Choose the second reading to complete the comparison.','Одне показання збережено. Виберіть друге для порівняння.'],waterSingle:['يمكنك حلّ نشاط القراءة الواحدة أو إضافة ملف القراءة الثانية للمقارنة.','Solve the single-reading activity or add a second file to compare periods.','Виконайте вправу з одним показанням або додайте другий файл для порівняння.'],workflowMismatch:['القراءتان من سيناريوهين أو مسارين مختلفين','The readings belong to different scenarios or workflows','Показання належать до різних сценаріїв або процесів'],duplicate:['تكرّر معرّف الرسالة. اختر قراءة أخرى.','Repeated message ID. Choose a different reading.','Повторний ідентифікатор повідомлення. Виберіть інше показання.'],importLabel:['اختر مصدر النشاط ثم استورد رسالة JSON. للمقارنة، ارفع القراءتين في ملف واحد أو ملفين، معًا أو بالتتابع.','Choose the activity source and import a JSON event. For a comparison, load both readings in one file or two files, together or one at a time.','Виберіть джерело та імпортуйте подію JSON. Для порівняння завантажте обидва показання одним чи двома файлами, разом або по черзі.'],restore:['استخدم قراءات المرجع','Use reference readings','Використати еталонні дані'],invalid:['الرسالة لا تطابق عقد القطاع. راجع الحقول والمصدر والفترة.','The message does not match the sector contract. Check fields, source and period.','Повідомлення не відповідає контракту сектору. Перевірте поля, джерело та період.'],badGroup:['منطقة أو مجموعة منشآت مختلفة','Different zone or facility group','Інша зона або група закладів'],badSpan:['فترتان مختلفتا الطول','Unequal window lengths','Періоди різної тривалості'],attempts:['محاولات مسجّلة','Recorded attempts','Записані спроби'],guided:['تلميحات مسجّلة','Hints recorded','Записані підказки'],independent:['الاختبار المستقل','Independent check','Самостійна перевірка'],pendingCheck:['قيد التعلّم','In progress','Триває'],tryChange:['ماذا لو تغيّرت القراءة الثانية؟','What if the second reading changed?','Що зміниться за іншого другого показання?'],hypothesis:['حرّك المؤشر لتجربة قيمة افتراضية. يبقى السؤال مبنيًا على القراءات الأصلية.','Move the slider to test a hypothetical value. The question uses the original readings.','Змініть повзунок для моделювання. Завдання використовує початкові показання.'],secondValue:['القراءة الافتراضية','Trial reading','Пробне показання'],delta:['الفرق','Change','Зміна'],startLab:['جرّب بيانات المدينة','Explore city readings','Дослідити міські дані'],sceneCaption:['من مشاهد المختبر · مكتبة المدرسة ومسرحها','From the lab · School library and theatre','З лабораторії · Шкільна бібліотека й театр'],hubTitle:['ربط المعلّم بمركز التكامل','Teacher Hub connection','Зв’язок учителя з центром інтеграції'],hubSync:['مزامنة رسائل القطاع','Sync sector messages','Синхронізувати повідомлення'],hubUse:['استخدم القراءات','Use readings','Використати показання'],hubMissing:['الربط غير متاح. يمكن متابعة النشاط بملفات JSON.','Hub unavailable. Continue with JSON files.','Центр недоступний. Використовуйте файли JSON.'],hubOwner:['المزامنة تتطلب دخول مسؤول الموقع.','Sign in as the site owner to sync.','Для синхронізації увійдіть як власник сайту.'],hubCount:['مجموعات القراءات','Reading groups','Групи показань'],hubRejected:['رسائل مرفوضة','Rejected messages','Відхилені повідомлення'],waterPair:['جرّب مقارنة فترتين للمياه','Compare two water periods','Порівняти два періоди водоспоживання'],exportContext:['تنزيل رسالة الجدول للطاقة','Download schedule event for Energy','Завантажити подію розкладу для енергетики'],saveError:['تعذّر تنزيل النشاط. حاول مجددًا.','Could not download the activity. Please try again.','Не вдалося завантажити вправу. Спробуйте ще раз.'],change:['احسب التغيّر: القراءة الثانية ناقص الأولى.','Calculate the change: second reading minus first.','Обчисліть зміну: друге значення мінус перше.'],changePct:['احسب نسبة التغيّر إلى القراءة الأولى.','Calculate the percentage change from the first reading.','Обчисліть відсоткову зміну відносно першого значення.'],zero:['قيمة البداية صفر. احسب الفرق بوحدة القياس.','The starting value is zero. Calculate the difference in the original unit.','Початкове значення дорівнює нулю. Обчисліть різницю у вихідних одиницях.'],round:['قرّب إلى منزلتين عشريتين.','Round to two decimal places.','Округліть до сотих.'],home:['مَيْدان','MAYDAN','MAYDAN'],
  heading:['مختبر بيانات التعليم','Education data lab','Лабораторія освітніх даних'],
@@ -384,6 +392,8 @@ if(location.hash==='#r24')document.getElementById('r24').open=true;
 try{const pref=localStorage.getItem('citylab-language');if(languages.includes(pref))lang=pref}catch{}
 const t=k=>copy[k][languages.indexOf(lang)];
 copy.priorCheck=['اختبار النسبة السابق','Earlier percentage check','Попередня перевірка відсотка'];
+copy.staleFile=['وقت الرسالة خارج فترة الاختبار المقبولة.','The message timestamp is outside the test window.','Позначка часу повідомлення поза межами тестового періоду.'];
+copy.fileConflict=['استُخدم هذا المعرّف لرسالة مختلفة.','This ID already belongs to a different message.','Цей ідентифікатор уже належить іншому повідомленню.'];
 const stages=['first','practice','check'];
 let learnerKey='guest';
 try{const active=JSON.parse(localStorage.getItem('citylab-learner'));if(typeof active?.token==='string')learnerKey=active.token}catch{}
@@ -469,6 +479,7 @@ function validate(key,events){
   const span=p=>Date.parse(p.window_end)-Date.parse(p.window_start);
   if(span(a)!==span(b))return 'badSpan';
   if(Date.parse(b.window_start)<Date.parse(a.window_end))return 'badTime';
+  try{learningTeam.verifyComparison(events)}catch(error){return error.code==='OUT_OF_RANGE'?'badUnit':'invalid'}
  }
  return '';
 }
@@ -513,6 +524,7 @@ function renderDiagnosis(key,events,failure){
  const rows=importIssue?rejectedComparison:diagnosticRows(key,events,failure);
  if(rows.length){const head=[local('الحقل','Field','Поле'),local('القراءة الأولى','First reading','Перше показання')];if(rows[0].length===3)head.push(local('القراءة الثانية','Second reading','Друге показання'));panel.append(dataTable(head,rows))}
  const hints={
+ fields:['استخدم الحقول المحدّدة فقط، واحذف أي معلومات شخصية من الملف.','Use only the listed fields and remove any personal information from the file.','Залиште тільки визначені поля та видаліть особисту інформацію з файлу.'],
  jsonSyntax:['تحقّق من الأقواس والفواصل وعلامات الاقتباس، ثم ارفع الملف مجددًا.','Check brackets, commas and quotation marks, then upload the file again.','Перевірте дужки, коми й лапки, потім відкрийте файл знову.'],
  invalid:['تمت قراءة JSON. راجع حقول الرسالة المطلوبة وإصدار العقد ثم أعد الرفع.','JSON parsed. Check the required event fields and contract version, then upload again.','JSON прочитано. Перевірте обов’язкові поля події та версію контракту, а потім повторіть імпорт.'],
  badMaterial:['اختر قراءتين للمادة نفسها.','Choose two readings for the same material.','Виберіть два показання для одного матеріалу.'],
@@ -522,10 +534,17 @@ function renderDiagnosis(key,events,failure){
  badUnit:['استخدم حقل القياس ووحدته كما في عقد القطاع.','Use the measurement field and unit in the sector contract.','Використайте поле й одиницю з контракту сектору.'],
  badSource:['طابق الوكيل والمصدر مع عقد القطاع. لكل قراءة معرّف بيانات مستقل.','Check the agent and source against the contract. Each reading needs its own dataset ID.','Звірте агента й джерело з контрактом. Кожне показання має власний ID даних.'],
  badApproval:['اطلب مرجع الموافقة من قطاع الطوارئ.','Obtain the approval reference from Emergency.','Отримайте посилання на погодження від сектору надзвичайних ситуацій.'],
+ staleFile:['راجع وقت الرسالة والمنطقة الزمنية. للتمرين المحفوظ استخدم نسخة الدرس دون اتصال.','Check the timestamp and time zone. To repeat a saved exercise, open its offline copy.','Перевірте час і часовий пояс. Для повторення збереженої вправи відкрийте її офлайн-копію.'],
+ fileConflict:['احتفظ بالمعرّف للنسخة الأصلية وأعطِ القراءة المصححة معرّفًا جديدًا.','Keep the original ID for a replay. Give a corrected reading a new message ID.','Повтор має зберегти початковий ідентифікатор. Для виправленого показання створіть новий.'],
  duplicate:['اختر رسالتين مختلفتين.','Choose two distinct messages.','Виберіть два різні повідомлення.'],
  workflowMismatch:['اختر قراءتين من نفس السيناريو ومسار الربط.','Choose readings from the same scenario and workflow.','Виберіть показання з одного сценарію та процесу.']};
  panel.append(el('p',local(...(hints[failure]||['راجع ملف JSON وعقد القطاع ثم أعد الرفع.','Check the JSON and sector contract, then upload again.','Перевірте JSON і контракт сектору та повторіть завантаження.']))));
  if(!importIssue){const fix=el('button',local('العودة إلى القراءات السليمة','Restore valid readings','Повернути коректні показання'));fix.onclick=()=>{mode='valid';render()};panel.append(fix)}
+ else{
+  const back=el('button',local('الرجوع إلى النشاط السابق','Return to the previous activity','Повернутися до попередньої вправи'));
+  back.type='button';back.onclick=()=>{importIssue=false;rejectedPackets=[];rejectedComparison=[];render()};
+  panel.append(back);
+ }
 }
 function preparePrediction(key,events,base,measured,unit,range,fmt){
  const sig=JSON.stringify([key,events.map(e=>e.message_id),base,measured]);
@@ -718,10 +737,13 @@ function render(){
  options(get('sample'),modes.map(k=>[k,t(k)]),mode);
  const pending=pendingReadings.get(key),waiting=pending&&bundle.events.length===2;
  const events=waiting?[pending]:samples(key),failure=importIssue||validate(key,events);
+ if(!failure&&!waiting)recordStep(key,'design',false);
  const scheduleResult=renderPartnerTrace(key,events,failure,waiting);
  renderScenario(events);get('sample').disabled=!!(waiting||importIssue);
  get('offline').hidden=!!(failure||waiting);get('wire').parentElement.hidden=!!importIssue;
- get('packet').textContent=bundle.from+' → '+bundle.to+' · '+key+'\n'+bundle.contract+'\n'+JSON.stringify(events,null,2);
+ // An R23 lesson teaches approval. Do not repeat free-form incident text to learners.
+ const packet=JSON.stringify(events,(k,v)=>k==='summary'&&key==='emergency.teaching.summary'?'[…]':v,2);
+ get('packet').textContent=bundle.from+' → '+bundle.to+' · '+key+'\n'+bundle.contract+'\n'+packet;
  const chartValues=events.map(e=>e.payload[field]);
  const comparison=!failure&&!waiting&&events.length===2&&chartValues.every(Number.isFinite);
  const explorer=get('explorer');explorer.hidden=!comparison;
@@ -740,7 +762,7 @@ function render(){
   const row=el('div','');row.className='reading';
   row.append(el('strong',(p[field]??'—')+' '+(p[field]==null?'':unit)),el('small',t(p.data_kind==='forecast'?'forecast':'observed')+' · '+(p.source_ref||'—')),el('small',p.dataset_id+' · '+(p.material||p.facility_group||p.category||p.zone_id)),el('bdi',p.window_start+' → '+p.window_end));
   if(comparison){const meter=el('span',''),bar=el('i','');meter.className='meter';meter.setAttribute('aria-hidden','true');bar.style.width=(100*p[field]/(Math.max(...chartValues)||1))+'%';meter.append(bar);row.querySelector('strong').after(meter)}
-  if(p.summary)row.append(el('p',p.summary));
+  if(p.summary&&!failure)row.append(el('p',local('ملخّص تدريبي بموافقة بشرية','Human-approved practice summary','Навчальний підсумок, схвалений людиною')));
   readings.append(row);
  }
  const brief=get('lessonReadingsSummary');
@@ -802,7 +824,7 @@ function render(){
     box.append(status,check);
    }
   }
-  if(lang==='ar'&&typeof learningTeam!=='undefined')learningTeam.followUp(box,events,adaptiveSessions,version(key));
+  if(typeof learningTeam!=='undefined')learningTeam.followUp(box,events,adaptiveSessions,version(key),lang);
   const reset=el('button',t('restart'));
   reset.onclick=()=>{
    const id=version(key);
@@ -831,8 +853,7 @@ function render(){
  }
  form.append(el('button',t('submit')));
  form.onsubmit=e=>{e.preventDefault();const value=input.value.trim();if(!value)return;
-  const numeric=value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/,'.');
-  const correct=q.pair?energyNumber(value)===20&&energyNumber(percentInput.value)===25:typeof q.expected==='number'?/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(numeric)&&Math.abs(Number(numeric)-q.expected)<0.000001:value===q.expected;
+  const correct=q.pair?energyNumber(value)===20&&energyNumber(percentInput.value)===25:typeof q.expected==='number'?Math.abs(energyNumber(value)-q.expected)<0.000001:value===q.expected;
   if(stage==='first'||stage==='practice')recordStep(key,'guide');else recordStep(key,'assess',correct);
   if(q.pair&&!savedLesson)classFirstCheck(correct);
   const answer=q.pair?{pair:true,value:value+' kWh · '+percentInput.value.trim()+'%'}:{value};
@@ -910,9 +931,12 @@ function hubNotice(value,failed=false){
 }
 function recordStep(key,step,complete=true){
  const rows=imported.get(key)||fixtures[key].events,id=version(key);
- const label={design:'ED1 → ED2 → ED3',guide:'ED3 → ED4',assess:'ED4 → ED5'}[step];
  const items=actualTrace.get(id)||[];
- if(!items.some(line=>line.endsWith(' · '+label)))items.push(new Date().toLocaleTimeString()+' · '+label);
+ // Local steps are observed while rendering or assessing this version. They are not Hub receipts.
+ for(const [from,to] of learningTeam.handoffs[step]){
+  const label='ED'+(from+1)+' → ED'+(to+1);
+  if(!items.some(line=>line.endsWith(' · '+label)))items.push(new Date().toISOString()+' · local · '+label);
+ }
  actualTrace.set(id,items);
  if(!complete||savedLesson||!rows.every(e=>readingOrigins.get(JSON.stringify(e))==='hub'))return;
  const token=id+'/'+step;
@@ -992,14 +1016,30 @@ function setPending(key,event){
  if(event)pendingReadings.set(key,event);else pendingReadings.delete(key);
  try{const name='education-v8.pending/'+key;if(event)sessionStorage.setItem(name,JSON.stringify(event));else sessionStorage.removeItem(name)}catch{}
 }
+function knownFiles(){
+ const known=new Map();
+ for(const [json,origin] of readingOrigins){
+  if(origin!=='file')continue;
+  try{const e=JSON.parse(json);known.set(e.message_id,e)}catch{}
+ }
+ for(const e of [...imported.values()].flat().concat([...pendingReadings.values()])){
+  if(readingOrigins.get(JSON.stringify(e))==='file')known.set(e.message_id,e);
+ }
+ return known;
+}
 function acceptFiles(key,rows,source='file',startLesson=true){
- const events=loadEvents(key,rows,true);
+ const input=loadEvents(key,rows,true);
+ const events=source==='file'?learningTeam.resolveFile(input,knownFiles()):input;
  if(embeddedSector&&events.some(event=>event.scenario_id!==selectedScenario))throw Error('caseMismatch');
  const comparable=fixtures[key].events.length===2||key==='water.consumption.summary';
  let result=events;
  if(comparable&&events.length===1){
   const first=pendingReadings.get(key);
-  if(first)result=loadEvents(key,[first,events[0]]);
+  if(first){
+   if(readingOrigins.get(JSON.stringify(first))!==source)throw Error('workflowMismatch');
+   result=loadEvents(key,[first,events[0]]);
+   if(source==='file')learningTeam.importClock(result);
+  }
   else{
    rememberSource(events,source);setPending(key,events[0]);
    if(fixtures[key].events.length===2)return;
@@ -1063,18 +1103,19 @@ if(savedLesson){
 }
 get('waterPair').onclick=()=>{
  const key='water.consumption.summary';
- const first=structuredClone(fixtures[key].events[0]),second=structuredClone(first);
- // Keep the reference reading and generate a labelled second training window.
- const day=86400000,shift=time=>new Date(Date.parse(time)+day).toISOString();
- second.message_id=crypto.randomUUID();second.timestamp=shift(first.timestamp);
- second.payload={...first.payload,dataset_id:'WATER-PRACTICE-02',volume_m3:12,
-  window_start:shift(first.payload.window_start),window_end:shift(first.payload.window_end)};
- const events=loadEvents(key,[first,second]);rememberSource(events,'example');importSequence++;setPending(key,null);imported.set(key,events);
+ const events=loadEvents(key,structuredClone(learningTeam.waterPair));rememberSource(events,'example');importSequence++;setPending(key,null);imported.set(key,events);
  persistDataset(key,events);
  importIssue=false;mode='valid';get('incoming').value='';render();
 };
 get('restore').onclick=()=>{importSequence++;setPending(topics[topic][0],null);imported.delete(topics[topic][0]);try{localStorage.removeItem(storedDataset(topics[topic][0]))}catch{}importIssue=false;mode='valid';get('incoming').value='';render()};
-get('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('citylab-language',lang)}catch{}render()};
+get('lang').onchange=e=>{
+ const box=get('activity'),fields='form input,form select';
+ const draft=[...box.querySelectorAll(fields)].map(field=>field.value);
+ const opened=box.querySelector('.adaptive-round')?.open;
+ lang=e.target.value;try{localStorage.setItem('citylab-language',lang)}catch{}render();
+ if(opened&&box.querySelector('.adaptive-round'))box.querySelector('.adaptive-round').open=true;
+ box.querySelectorAll(fields).forEach((field,i)=>{if(draft[i]!==undefined)field.value=draft[i]});
+};
 get('sector').onchange=e=>{importSequence++;importIssue=false;get('incoming').value='';topic=Number(e.target.value);mode='valid';render()};
 get('sample').onchange=e=>{mode=e.target.value;render()};
 if(['#r15','#partner-trace'].includes(location.hash)){

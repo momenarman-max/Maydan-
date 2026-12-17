@@ -1,0 +1,48 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "382cb4b1-f43a-4716-a728-2892a44d0b55",
+    "message_type": "event",
+    "source_module": "water",
+    "source_agent_id": "water.distribution-load",
+    "target_module": "education",
+    "correlation_id": "95cedb1b-f4ad-4f6a-a84a-b00d82d41bd1",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-city-learning",
+    "payload": {
+      "dataset_id": "WATER-CLASS-1",
+      "zone_id": "ZONE-DEMO-01",
+      "volume_m3": 8,
+      "window_start": "2026-12-05T10:00:00+02:00",
+      "window_end": "2026-12-05T10:52:00+02:00",
+      "source_ref": "FIX-MAP-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R19",
+    "event_type": "water.consumption.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "5c7b4c3b-ade5-493a-a769-ea08032ef9a4",
+    "message_type": "event",
+    "source_module": "water",
+    "source_agent_id": "water.distribution-load",
+    "target_module": "education",
+    "correlation_id": "95cedb1b-f4ad-4f6a-a84a-b00d82d41bd1",
+    "timestamp": "2026-12-06T08:52:00.000Z",
+    "simulated": true,
+    "scenario_id": "SCN-city-learning",
+    "payload": {
+      "dataset_id": "WATER-CLASS-2",
+      "zone_id": "ZONE-DEMO-01",
+      "volume_m3": 12,
+      "window_start": "2026-12-06T08:00:00.000Z",
+      "window_end": "2026-12-06T08:52:00.000Z",
+      "source_ref": "FIX-MAP-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R19",
+    "event_type": "water.consumption.summary"
+  }
+]

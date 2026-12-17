@@ -1,0 +1,105 @@
+{
+  "url": "http://127.0.0.1:4300/education-v8.html",
+  "browser": "151.0.7922.34",
+  "input": "education-json-demo",
+  "cases": [
+    {
+      "sector": "waste",
+      "mode": "combined",
+      "relation": "R24",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "waste",
+      "mode": "together",
+      "relation": "R24",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "waste",
+      "mode": "sequential",
+      "relation": "R24",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "energy",
+      "mode": "combined",
+      "relation": "R15",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "energy",
+      "mode": "together",
+      "relation": "R15",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "energy",
+      "mode": "sequential",
+      "relation": "R15",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "transportation",
+      "mode": "single",
+      "relation": "R04",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "healthcare",
+      "mode": "single",
+      "relation": "R10",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "water",
+      "mode": "combined",
+      "relation": "R19",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "water",
+      "mode": "together",
+      "relation": "R19",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "water",
+      "mode": "sequential",
+      "relation": "R19",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "emergency",
+      "mode": "single",
+      "relation": "R23",
+      "stages": 3,
+      "local_handoffs": 8
+    },
+    {
+      "sector": "agriculture",
+      "mode": "single",
+      "relation": "R25",
+      "stages": 3,
+      "local_handoffs": 8
+    }
+  ],
+  "checks": [
+    "ED4 translated the same hint and retained the draft, then hid hints on transfer",
+    "Reordered replay retained progress, conflicting IDs stopped and a new ID recalculated the task",
+    "Rejected missing and ambiguous approvals, expired and future files and extra fields without disclosing the summary"
+  ],
+  "networkWrites": 0,
+  "completed": "2026-12-17T12:04:23.502Z"
+}

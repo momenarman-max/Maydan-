@@ -51,6 +51,32 @@ function setup(t, items) {
   return {call,log,env};
 }
 
+for(const route of ['R04','R10','R15','R19','R23','R24','R25']){
+ test(route+' · ED1 accepts once, rejects missing, stale, future, unauthorized and conflicting events',async t=>{
+  const good=fixture(route),freshId=()=>({...structuredClone(good),message_id:crypto.randomUUID()});
+  const replay=Object.fromEntries(Object.entries(good).reverse());
+  const missing=freshId();
+  delete missing.payload[route==='R23'?'approval_ref':'source_ref'];
+  const old={...freshId(),timestamp:'2026-12-04T08:41:59Z'};
+  const future={...freshId(),timestamp:'2026-12-05T08:47:01Z'};
+  const unauthorized={...freshId(),source_agent_id:'education.assessment'};
+  const conflict={...good,payload:{...good.payload,dataset_id:'EDITED-ROW'}};
+  const {call,log}=setup(t,[good,replay,missing,old,future,unauthorized,conflict]);
+  const report=await call();
+  assert.equal(report.received,1);
+  assert.equal(report.duplicates,1);
+  assert.deepEqual(report.items,[good]);
+  assert.deepEqual(report.rejected.map(r=>[r.relationship_id,r.code]),[
+   [route,'INVALID_MESSAGE'],[route,'STALE_DATA'],[route,'STALE_DATA'],
+   [route,'UNAUTHORIZED_DIRECTION'],[route,'CONFLICT']
+  ]);
+  assert.equal(log.sent.filter(e=>e.payload.action==='validated_dataset').length,1);
+  assert.equal(log.sent.some(e=>JSON.stringify(e).includes('EDITED-ROW')),false);
+  const failed=await call('step',{ids:[old.message_id],step:'design'});
+  assert.equal(failed.error.code,'UNKNOWN_MESSAGE');
+ });
+}
+
 test('one durable effect per ID, opaque cursor and a separate replay count',async t=>{
   const first=fixture('R04');
   const {call,log}=setup(t,[first,first]);

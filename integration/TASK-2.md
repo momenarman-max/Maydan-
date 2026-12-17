@@ -1,6 +1,8 @@
 # ميدان | تسليم قطاع التعليم V3.0
 
-**16 كانون الأول 2026 · نجحت الاختبارات المحلية. القبول المشترك مع الإدارة والقطاعات ما زال مفتوحًا.**
+**17 كانون الأول 2026 · نجحت الاختبارات المحلية. القبول المشترك مع الإدارة والقطاعات ما زال مفتوحًا.**
+
+[مطابقة متطلبات التعليم مع V3](LOCAL-V3.md) · [تجارب رفع الملفات](evidence/local-v3/local-v3.json) · [التحدّي بالأوكرانية](evidence/local-v3/adaptive-uk.png)
 
 تحتوي هذه النسخة على تطبيق التعليم والوكلاء الخمسة وقاعدة البيانات المحلية ومهايئ الاتصال بالمركز. يغطي الاختبار سبع علاقات وثمانية اتجاهات لتبادل الأحداث ضمن أربعة سيناريوهات. تحافظ الواجهة على ألوان ميدان وخطّ الإسكندرية وصور [نسخة الفريق](https://github.com/momenarman-max/Maydan-/tree/3dd734c7b0f7236675632da9c6382ba9d91b26bf/frontend). توضح [مراجعة الجاهزية](READINESS.md) تحسينات التنقّل ونتائج الفحص وما تبقّى للتجربة المشتركة.
 
@@ -77,7 +79,7 @@ npm run rehearse
 
 ## النتائج وإعادة الاختبار
 
-نجح بناء التطبيق على Node.js 24.24.0. اجتاز التطبيق 56 اختبارًا آليًا. تشمل الاختبارات إعادة فتح SQLite ثم قراءة حدث جديد ونسخة مكررة، ومنع الإرسال في الإصدار الخاطئ، وإيقاف الترحيل عند غياب الإقرار، والتعامل مع تسليمين متزامنين لمعرّف واحد.
+نجح بناء التطبيق على Node.js 24.24.0. اجتازت نسخة GitHub الكاملة 70 اختبارًا آليًا. تشمل الاختبارات إعادة فتح SQLite ثم قراءة حدث جديد ونسخة مكررة، ومنع الإرسال في الإصدار الخاطئ، وإيقاف الترحيل عند غياب الإقرار، والتعامل مع تسليمين متزامنين لمعرّف واحد.
 
 - [نتائج Chromium](evidence/task2/activity412.json) توثّق ثماني حالات بالعربية والإنجليزية والأوكرانية، واختبار الرفض والتعافي وفتح النشاط المحفوظ وحلّه بلا شبكة.
 - [سجلّ المزامنة](evidence/task2/exchanges.json) يضمّ ثماني جولات مكتملة ورفض الرسائل الناقصة وتعارض النسخ المعدّلة. تبقى قيمة `external_approval` فارغة. يظهر [الرفض](evidence/task2/batch.png) و[تتبّع الوكلاء](evidence/task2/handoffs.png) و[إيصال الطاقة المحلي](evidence/task2/energy-receipt.png) و[عرض الهاتف](evidence/task2/mobile.png) في الصور المرفقة.
@@ -90,6 +92,7 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node integration/check-live.mjs http://127.0.0.1:4173 run/team
 node integration/check-ui.mjs http://127.0.0.1:4173 run/team/activity412.json 412
+node integration/check-local-v3.mjs http://127.0.0.1:4173 run/team/imports
 node integration/check-council.mjs http://127.0.0.1:4173 run/team/council.json
 node integration/check-district.mjs http://127.0.0.1:4173 run/team/district
 node integration/check-class-invite.cjs
