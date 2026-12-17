@@ -3,6 +3,7 @@ import {groups} from './readings.js';
 import {showTeam} from './agent-view.js';
 import {addHubCheck,hubText} from './hub-check.js';
 import {eduFingerprint} from './contract-rules.js';
+import {mapEvidence,showMapEvidence} from './map-view.js';
 import {rejectionCopy} from './partner-rehearsal.js';
 import rehearsal from '../docs/demo-v105/results/exchanges.json' with {type:'json'};
 
@@ -22,7 +23,7 @@ const errors={INVALID_MESSAGE:'الرسالة لا تطابق حقول العق�
 function line(parent,s,tag='p'){
  const node=document.createElement(tag);node.textContent=s;parent.append(node);return node;
 }
-const reasons={...errors,STALE_DATA:'تاريخ القراءة خارج الفترة المسموحة. اطلب قراءة حديثة.',CONFLICT:'استُخدم المعرّف سابقًا لرسالة مختلفة.'};
+const reasons={...errors,UNKNOWN_GIS_ID:'معرّف المنطقة أو مجموعة المنشآت غير موجود في سجلّ GIS.',STALE_DATA:'تاريخ القراءة خارج الفترة المسموحة. اطلب قراءة حديثة.',CONFLICT:'استُخدم المعرّف سابقًا لرسالة مختلفة.'};
 function prepareSyncReport(){
  if($('syncStatus'))return;
  const report=document.createElement('div');
@@ -49,8 +50,18 @@ function showBatch(result){
  }
  const time=new Date(result.time).toLocaleTimeString('ar-PS',{hour:'2-digit',minute:'2-digit'});
  const summary='مزامنة '+time+' · قُبلت '+result.received+' جديدة · تكرّرت '+result.duplicates+' · رُفضت '+result.rejected.length;
- const archived=result.excluded?.length?' · قراءات سابقة خارج الفترة المسموحة '+result.excluded.length:'';
+ const expired=result.excluded?.filter(row=>row.code==='STALE_DATA').length||0;
+ const unmapped=result.excluded?.filter(row=>row.code==='UNKNOWN_GIS_ID').length||0;
+ const archived=(expired?' · قراءات منتهية '+expired:'')+(unmapped?' · خارج سجلّ GIS '+unmapped:'');
  $('syncStatus').textContent=summary+archived+(result.items.length?'':' · لا توجد قراءات سارية. اطلب بيانات حديثة ثم أعد المزامنة.');
+}
+function describeMap(run,connected){
+ const r=run.report;
+ const audited=r.audit&&['configured-hub','local-rehearsal'].includes(r.environment);
+ const rejected=r.blocked||r.audit?.some(a=>a.status!=='accepted');
+ const mode=rejected?'blocked':run.mapHold?'unconfirmed':audited?r.environment:connected?'unconfirmed':'local';
+ r.map=mapEvidence(run.messages,mode,audited?r.audit.map(a=>a.map_reference):[]);
+ showMapEvidence($('liveActions'),r.map);
 }
 function showHandoffs(parent,trace){
  const sends=trace.filter(e=>e.status==='sending');
@@ -96,6 +107,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
   const {report:r}=run,checks=$('checks');checks.replaceChildren();
   const where=r.environment==='local-rehearsal'?'مركز محلي وشركاء محاكون':r.environment==='configured-hub'?'المركز المهيّأ على الخادم':local?'سجلّ محاكاة محفوظ دون اتصال':'فحص محلي دون إرسال';
   $('origin').textContent=where+' · '+r.source;
+  describeMap(run,connected);
   $('hubNote').classList.toggle('bad',!!run.error||!!r.blocked||!!r.audit?.some(a=>a.status!=='accepted'));
   $('checks').setAttribute('aria-busy',String(!!run.busy));
   $('hubNote').textContent=run.error||run.note||'';
@@ -154,7 +166,8 @@ export function liveTeam({cases,records,download,initial,onCase}){
     if(schedule){r.schedule=schedule;await context(run)}
    }
    run.note='تطابقت القراءات. أرسلنا أحداث المراحل المنجزة فقط.';
-  }catch(err){run.error=err.message;run.failed=true}
+   run.mapHold=false;
+  }catch(err){run.error=err.message;run.failed=true;run.mapHold=true}
   finally{run.busy=false;describe(run)}
  }
  function start(messages,source){
@@ -200,6 +213,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
    });
    showBatch(result);
    if(!synced.length){
+    active.mapHold=true;
     active.error='توقّف التسليم لحين وصول قراءة سارية.';describe(active);
     return;
    }
@@ -209,6 +223,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
   }catch(err){
    $('syncStatus').classList.add('bad');
    $('syncStatus').textContent=err instanceof TypeError?'انقطع الاتصال. تحقّق من الشبكة ثم أعد المزامنة.':err.message;
+   active.mapHold=true;
    active.error='توقّف التسليم. السجلّ المعروض من الجولة السابقة.';describe(active);
   }finally{button.disabled=false;button.removeAttribute('aria-busy')}
  };

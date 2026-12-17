@@ -11,9 +11,10 @@ export function verifyReading(event){
 // A file can replay the documented V3 exercise clock or carry recent simulated data.
 // Only the supplied two-day water exercise has its own later classroom clock.
 // No browser replay exception is applied to the Hub or to saved offline lessons.
+export const sharedExerciseTime=Date.parse('2026-12-05T10:42:00+02:00');
 export function importClock(events,now=Date.now()){
  if(events.every(e=>eduFreshAt(e,now)))return 'device';
- const shared=Date.parse('2026-12-05T10:42:00+02:00');
+ const shared=sharedExerciseTime;
  if(events.every(e=>['FIX-LEARN-01','FIX-MAP-01'].includes(e.payload.source_ref)&&eduFreshAt(e,shared)))return 'reference';
  if(events.every(e=>waterPair.some(w=>eduStable(w)===eduStable(e))))return 'water';
  throw Error('staleFile');

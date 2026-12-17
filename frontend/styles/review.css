@@ -105,6 +105,10 @@ footer{border-top:1px solid var(--line);margin:1rem 0;padding:1rem 0}
 }
 
 @media screen {
+ #live #educationMap{margin-block:1rem;border-block-end:1px solid var(--campus-border);padding-block-end:.6rem}
+ #live #educationMap summary{font-weight:600;padding-block:.5rem;color:var(--campus-green)}
+ #live #educationMap dt{color:var(--campus-tone)}
+ #live #educationMap small{padding-block-end:.6rem}
  #live #origin {font-weight:500;color:var(--campus-tone)}
  #live #channel {max-inline-size:100%}
  #live :is(#syncStatus,#hubNote):not(:empty) {
@@ -164,3 +168,12 @@ footer{border-top:1px solid var(--line);margin:1rem 0;padding:1rem 0}
  #student #record nav{gap:6px}
  #student #record nav button{flex:1 1 auto;font-size:.9rem;min-height:44px}
 }
+#educationMap{scroll-margin-top:6rem;overflow-wrap:anywhere;min-inline-size:0}
+#educationMap summary{cursor:pointer;line-height:1.65}
+#educationMap summary bdi{max-inline-size:100%;display:inline-block;font:600 .91rem/1.75 Consolas,monospace;padding-inline:.4rem;border-bottom:2px solid currentColor}
+#educationMap dl{display:grid;grid-template-columns:minmax(8rem,auto) minmax(0,1fr);gap:.45rem 1.2rem;align-items:baseline;margin-block:1rem}
+#educationMap dt{font-weight:600}
+#educationMap dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#educationMap dd bdi{font:500 .88rem/1.6 Consolas,monospace}
+#educationMap small{display:block;font-size:.9rem;line-height:1.7}
+@media(max-width:600px){#educationMap dl{grid-template-columns:minmax(0,1fr);gap:.1rem}#educationMap dd{margin-bottom:.35rem}}

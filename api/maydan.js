@@ -12,7 +12,7 @@ const readOnly = {
 const database = process.env.POSTGRES_URL || process.env.DATABASE_URL;
 const env = {BUCKET: database ? postgresBucket(database) : readOnly};
 for (const key of ['TEACHER_OWNER_EMAIL', 'TEACHER_GATEWAY_SECRET', 'HUB_URL', 'HUB_API_KEY',
-  'ENERGY_RECEIPT_KEY', 'EDUCATION_MAX_AGE_SECONDS', 'OPENAI_API_KEY', 'WATER_HINT_MODEL']) {
+  'ENERGY_RECEIPT_KEY', 'EDUCATION_MAX_AGE_SECONDS', 'EDUCATION_GIS_REGISTRY', 'OPENAI_API_KEY', 'WATER_HINT_MODEL']) {
   if (process.env[key]) env[key] = process.env[key];
 }
 

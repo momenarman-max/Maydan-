@@ -48,4 +48,44 @@ async function eduFingerprint(e){
  const bytes=new TextEncoder().encode(eduStable(e));
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 }
-export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated,eduFreshAt,eduHandoffs};
+// GIS owns geometry. These are the shared V3 exercise IDs from §9, not coordinates.
+// A supplied registry replaces both lists. Never treat a group ID as a zone ID.
+function eduMapRegistry(raw){
+ const configured=raw!==undefined&&raw!=='';
+ let ids={zone_id:['ZONE-DEMO-01'],facility_group:['SCHOOL-DEMO']};
+ if(configured){
+  try{ids=JSON.parse(raw)}catch{throw eduFault('INVALID_GIS_REGISTRY',503)}
+  const valid=list=>Array.isArray(list)&&list.length>0&&list.every(id=>typeof id==='string'&&id.trim()===id&&id.length>0&&!/[\x00-\x1f\x7f]/.test(id));
+  if(!ids||Object.keys(ids).length!==2||!valid(ids.zone_id)||!valid(ids.facility_group))throw eduFault('INVALID_GIS_REGISTRY',503);
+ }
+ return {kind:configured?'configured':'v3-demo',zone_id:new Set(ids.zone_id),facility_group:new Set(ids.facility_group)};
+}
+function eduMapKey(e){
+ if(['R04','R19','R24','R25'].includes(e.relationship_id))return 'zone_id';
+ if(['R10','R15'].includes(e.relationship_id))return 'facility_group';
+ // The emergency teaching summary has no location, even inside a shared workflow.
+ return null;
+}
+function eduCheckMapId(e,registry){
+ const key=eduMapKey(e);
+ if(key&&!registry[key].has(e.payload[key]))throw eduFault('UNKNOWN_GIS_ID');
+}
+// Local evidence only. Never append this projection to V3 event or activity payloads.
+function eduMapReference(e,registry,now,maxAge=86400){
+ const field=eduMapKey(e);
+ const base={message_id:e.message_id,relationship_id:e.relationship_id,correlation_id:e.correlation_id,
+  scenario_id:e.scenario_id,source_agent_id:e.source_agent_id,timestamp:e.timestamp,checked_at:new Date(now).toISOString()};
+ if(!field)return {...base,state:'not_spatial'};
+ if(!registry[field].has(e.payload[field]))return {...base,state:'unregistered',registry:registry.kind};
+ return {...base,state:eduFreshAt(e,now,maxAge)?'matched':'stale',registry:registry.kind,
+  [field]:e.payload[field],source_ref:e.payload.source_ref};
+}
+// correlation_id alone is not unique. Several sources share a city-learning scenario.
+function eduReceiptMatches(e,activity){
+ return activity?.schema_version==='3.0'&&activity.message_type==='agent_activity'&&activity.simulated===true&&
+  activity.source_module==='education'&&activity.source_agent_id==='education.city-data'&&activity.target_module==='platform'&&
+  activity.status==='processing'&&activity.payload?.action==='validated_dataset'&&activity.payload.related_message_id===e.message_id&&
+  activity.correlation_id===e.correlation_id&&activity.scenario_id===e.scenario_id&&activity.incident_id===e.incident_id&&
+  eduUUID.test(activity.message_id);
+}
+export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated,eduFreshAt,eduHandoffs,eduMapRegistry,eduMapKey,eduCheckMapId,eduMapReference,eduReceiptMatches};

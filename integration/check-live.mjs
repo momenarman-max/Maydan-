@@ -50,6 +50,7 @@ try{
   await p.click('#badTeam');
   const negative=await download();
   assert.equal(negative.audit[0].status,'rejected');assert.equal(negative.trace.length,0);
+  assert.equal(negative.map.state,'blocked');assert.deepEqual(negative.map.references,[]);
   assert.equal(negative.audit[0].hash,await eduFingerprint(rejectionCopy(first)));
   assert.equal(negative.audit[0].errors[0].code,'INVALID_MESSAGE');
   await upload(messages);
@@ -67,10 +68,24 @@ try{
   assert.equal(positive.environment,'local-rehearsal');assert.equal(positive.external_approval,null);
   assert.equal(positive.scenario,first.scenario_id);
   assert.equal(positive.audit.length,messages.length);
+  const spatial=first.relationship_id!=='R23';
+  assert.equal(positive.map.state,spatial?'matched':'not_spatial');
+  assert.equal(positive.map.references.length,spatial?messages.length:0);
+  assert.equal(positive.map.mode,'local-rehearsal');
+  assert.equal(await p.getAttribute('#educationMap','data-state'),positive.map.state);
   for(const [j,row] of positive.audit.entries()){
    assert.equal(row.hash,await eduFingerprint(messages[j]));
    assert.equal(row.activity.payload.related_message_id,messages[j].message_id);
    assert.equal(row.status,'accepted');
+   if(spatial){
+    const match=positive.map.references.find(r=>r.message_id===messages[j].message_id);
+    assert.equal(match.education_activity_id,row.activity.message_id);
+    assert.equal(match.timestamp,messages[j].timestamp);
+    assert.equal(match.source_ref,messages[j].payload.source_ref);
+    assert.equal(match.zone_id,messages[j].payload.zone_id);
+    assert.equal(match.facility_group,messages[j].payload.facility_group);
+    assert.ok(!('location' in row.activity));
+   }
   }
   const sends=positive.trace.filter(t=>t.status==='sending');
   assert.equal(sends.length,8);
@@ -78,6 +93,11 @@ try{
    assert.ok(positive.trace.some(r=>r.status==='processing'&&r.source_agent_id===s.payload.counterpart_agent_id&&r.payload.counterpart_agent_id===s.source_agent_id&&r.payload.action===s.payload.action&&r.correlation_id===first.correlation_id));
   }
   if(key==='energy'){
+   assert.equal(positive.schedule.payload.facility_group,positive.map.references.at(-1).facility_group);
+   await p.click('#educationMap summary');
+   await p.locator('#educationMap').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+   await p.locator('#educationMap').screenshot({path:out+'/map-audit.png'});
+   await p.click('#educationMap summary');
    assert.equal(positive.receipts.length,1);assert.equal(positive.receipts[0].status,'completed');
    assert.equal(positive.receipts[0].related_message_id,positive.schedule.message_id);
    await p.screenshot({path:out+'/energy-receipt.png',fullPage:true});
@@ -93,6 +113,7 @@ try{
   await p.locator('#checks [data-outcome="conflict"]').first().waitFor();
   const conflict=await download();
   assert.equal(conflict.audit[0].status,'conflict');assert.equal(conflict.trace.length,0);
+  assert.equal(conflict.map.state,'blocked');
   casesSeen.push({key,positive,negative,modified_copy:conflict.audit[0].status});
   console.log('Passed',key);
  }
@@ -107,6 +128,7 @@ try{
  await p.route('**/api/education/hub/sync',route=>route.abort());
  await p.click('#syncTeam');
  await p.waitForFunction(()=>document.getElementById('syncStatus').textContent.includes('انقطع الاتصال'));
+ assert.equal(await p.getAttribute('#educationMap','data-state'),'unconfirmed');
  assert.ok(await p.isEnabled('#syncTeam'));
  await p.unroute('**/api/education/hub/sync');
  await p.click('#syncTeam');
@@ -117,4 +139,11 @@ try{
  await p.waitForFunction(()=>document.getElementById('syncStatus').textContent.includes('لا توجد قراءات سارية'));
  assert.deepEqual(errors,[]);
  await writeFile(out+'/exchanges.json',JSON.stringify({external_approval:null,cases:casesSeen},null,2));
+ const evidence=casesSeen.map(({key,positive,negative,modified_copy})=>({
+  key,relationship_id:positive.route,scenario:positive.scenario,map:positive.map,
+  rejected:negative.map.state,modified_copy,
+  schedule:positive.schedule?{message_id:positive.schedule.message_id,correlation_id:positive.schedule.correlation_id,
+   facility_group:positive.schedule.payload.facility_group}:null
+ }));
+ await writeFile(out+'/verification.json',JSON.stringify({environment:'local-rehearsal',external_approval:null,evidence},null,2)+'\n');
 } finally {await browser.close()}

@@ -1,4 +1,5 @@
 import {enterStep} from '../district/step.js';
+export {mapEvidence,showMapEvidence} from './map-view.js';
 import {teamSession,translator} from './agent-team.js';
 export {groups,verifyReading,verifyComparison,resolveFile,importClock,waterPair} from './readings.js';
 export {eduHandoffs as handoffs} from './contract-rules.js';

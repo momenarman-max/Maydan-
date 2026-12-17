@@ -18,7 +18,7 @@ function eduHubBase(env,origin){
  return u.origin+u.pathname.replace(/\/+$/,'');
 }
 function eduHubReason(code){
- if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','REGISTRATION_FAILED','INVALID_CLOCK_POLICY'].includes(code))return code;
+ if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','REGISTRATION_FAILED','INVALID_CLOCK_POLICY','INVALID_GIS_REGISTRY'].includes(code))return code;
  if(code==='HUB_401'||code==='HUB_403')return 'HUB_ACCESS_DENIED';
  if(['INVALID_HUB_HEALTH','INVALID_HUB_RESPONSE','INVALID_HUB_STATUS','INVALID_HUB_ACK','INVALID_HUB_BATCH'].includes(code))return 'HUB_PROTOCOL_ERROR';
  return 'HUB_UNAVAILABLE';
@@ -58,6 +58,9 @@ async function eduOnce(bucket,key,make){
 function eduActivity(env,base,agent,status,action,to){
  const payload={action,summary:action};if(to)payload.counterpart_agent_id='education.'+to;
  if(base.message_id)payload.related_message_id=base.message_id;
+ // The platform joins via related_message_id. The summary is only for people reading the trace.
+ const field=eduMapKey(base);
+ if(field&&base.payload&&status!=='error')payload.summary=action+' · '+base.relationship_id+' · '+field+' '+base.payload[field]+' · '+base.source_agent_id+' · '+base.timestamp;
  return {schema_version:'3.0',message_type:'agent_activity',message_id:crypto.randomUUID(),correlation_id:base.correlation_id,...(base.incident_id?{incident_id:base.incident_id}:{}),scenario_id:base.scenario_id,source_module:'education',source_agent_id:'education.'+agent,target_module:'platform',timestamp:eduTime(env),simulated:true,status,payload};
 }
 async function eduSend(env,key,create){
@@ -65,6 +68,7 @@ async function eduSend(env,key,create){
  const event=await eduOnce(bucket,'out/'+key,create);
  if(event.event_type==='education.facility.context'){
   eduEnvelope(event,eduSchemas,'out');
+  eduCheckMapId(event,eduMapRegistry(env.EDUCATION_GIS_REGISTRY));
   await eduOnce(bucket,'schedule-index/'+event.message_id,()=>key);
  }
  if(await bucket.get(eduPrefix+'ack/'+key))return event;
@@ -123,10 +127,11 @@ async function eduRegister(env,origin){
  eduHubBase(env,origin);
  const maxAge=Number(env.EDUCATION_MAX_AGE_SECONDS||86400);
  if(!eduDated(eduTime(env))||!Number.isFinite(maxAge)||maxAge<=0)throw eduFault('INVALID_CLOCK_POLICY',503);
+ const registry=eduMapRegistry(env.EDUCATION_GIS_REGISTRY);
  const hub=await eduCall(env,'/health');
  if(hub.status!=='ok'||hub.version!=='3.0'||!eduDated(hub.time))throw eduFault('INVALID_HUB_HEALTH',503);
  const previous=eduRegistrations.get(env.BUCKET);
- if(previous?.url===env.HUB_URL&&previous.key===env.HUB_API_KEY)return previous.ready;
+ if(previous?.url===env.HUB_URL&&previous.key===env.HUB_API_KEY){await previous.ready;return registry}
  const registration={url:env.HUB_URL,key:env.HUB_API_KEY};
  registration.ready=(async()=>{
   const run=crypto.randomUUID();
@@ -142,10 +147,12 @@ async function eduRegister(env,origin){
  });
  eduRegistrations.set(env.BUCKET,registration);
  await registration.ready;
+ return registry;
 }
-async function eduConsume(env,e){
+async function eduConsume(env,e,registry){
  eduEnvelope(e,eduSchemas);
  if(!eduFresh(env,e))throw eduFault('STALE_DATA');
+ eduCheckMapId(e,registry);
  const fingerprint=await eduFingerprint(e);
  const original=await eduOnce(env.BUCKET,'identity/'+e.message_id,()=>fingerprint);
  if(original!==fingerprint)throw eduFault('CONFLICT',409);
@@ -156,14 +163,14 @@ async function eduConsume(env,e){
  await eduSend(env,key,()=>eduActivity(env,e,'city-data','processing','validated_dataset'));
  return true;
 }
-async function eduPoll(env){
+async function eduPoll(env,registry){
  const bucket=env.BUCKET,key=eduPrefix+'cursor',old=await bucket.get(key),since=old?await old.text():'0';
  const batch=await eduCall(env,'/v1/events?since='+encodeURIComponent(since));
  if(!Array.isArray(batch.items)||typeof batch.next_cursor!=='string')throw eduFault('INVALID_HUB_BATCH',503);
  const rejected=[];
  let duplicates=0;
- for(const e of batch.items){try{if(!await eduConsume(env,e))duplicates++}catch(err){
-  if(!['INVALID_MESSAGE','UNAUTHORIZED_DIRECTION','STALE_DATA','CONFLICT','AMBIGUOUS_APPROVAL','OUT_OF_RANGE'].includes(err.code))throw err;
+ for(const e of batch.items){try{if(!await eduConsume(env,e,registry))duplicates++}catch(err){
+  if(!['INVALID_MESSAGE','UNAUTHORIZED_DIRECTION','STALE_DATA','CONFLICT','AMBIGUOUS_APPROVAL','OUT_OF_RANGE','UNKNOWN_GIS_ID'].includes(err.code))throw err;
   const reason={message_id:typeof e?.message_id==='string'&&eduUUID.test(e.message_id)?e.message_id:null,code:err.code};
   const schema=eduSchema(e,eduSchemas);
   const route=schema?.properties?.relationship_id?.const;
@@ -203,7 +210,7 @@ const eduPhases={
   ['curriculum','completed','objective_delivered'],['activity-design','completed','activity_delivered'],
   ['guidance','completed','guidance_finished'],['assessment','completed','independent_check_recorded']]}
 };
-async function eduStep(env,body){
+async function eduStep(env,body,registry){
  const ids=body?.ids;
  if(!Array.isArray(ids)||!ids.length||ids.length>2||!ids.every(id=>typeof id==='string'&&eduUUID.test(id))||new Set(ids).size!==ids.length)throw eduFault('INVALID_MESSAGE');
  const events=await Promise.all(ids.map(async id=>(await env.BUCKET.get(eduPrefix+'in/'+id))?.json()));
@@ -214,6 +221,7 @@ async function eduStep(env,body){
  const first=events[0],last=events.at(-1);
  if(events.some(e=>!eduFresh(env,e)))throw eduFault('STALE_DATA');
  if(events.some(e=>!eduSchemas[e.event_type]?.properties.scenario_id.enum.includes(e.scenario_id)))throw eduFault('INVALID_MESSAGE');
+ for(const e of events)eduCheckMapId(e,registry);
  eduComparison(events);
  if(!Object.hasOwn(eduPhases,body.step))throw eduFault('INVALID_STEP');
  const {pairs,prior,states}=eduPhases[body.step];
@@ -242,6 +250,7 @@ async function eduStep(env,body){
 async function eduAudit(env,body){
  const list=body?.messages;
  if(!Array.isArray(list)||!list.length||list.length>40)throw eduFault('INVALID_MESSAGE');
+ const registry=eduMapRegistry(env.EDUCATION_GIS_REGISTRY);
  const results=[];
  for(const item of list){
   const id=item?.message_id,hash=item?.hash;
@@ -252,7 +261,10 @@ async function eduAudit(env,body){
   const activity=ack?await (await b.get(eduPrefix+'out/'+id+'/receive'))?.json():null;
   const page=await b.list({prefix:eduPrefix+'reject/'+id+'/'+hash+'/'});
   const errors=await Promise.all(page.objects.map(async o=>(await b.get(o.key)).json()));
+  const matched=activity&&!errors.length&&eduReceiptMatches(stored,activity);
+  const reference=matched?eduMapReference(stored,registry,Date.parse(eduTime(env)),Number(env.EDUCATION_MAX_AGE_SECONDS||86400)):null;
   results.push({message_id:id,hash,activity:activity||null,errors,
+   ...(reference?{map_reference:{...reference,education_activity_id:activity.message_id}}:{}),
    status:activity&&errors.length?'mixed':activity?'accepted':errors.length?'rejected':exact?'pending':stored?'conflict':'missing'});
  }
  return {environment:env.REHEARSAL_MODE?'local-rehearsal':'configured-hub',results};
@@ -283,24 +295,28 @@ async function educationIntegration(request,url,env){
   }
   if(url.pathname==='/api/education/hub/step'){
    if(Object.keys(body).some(k=>k!=='step'&&k!=='ids')||typeof body.step!=='string')throw eduFault('INVALID_MESSAGE');
-   await eduRegister(env,url.origin);
-   return json({trace:await eduStep(env,body)});
+   const registry=await eduRegister(env,url.origin);
+   return json({trace:await eduStep(env,body,registry)});
   }
   if(url.pathname!=='/api/education/hub/sync')throw eduFault('NOT_FOUND',404);
   if(Object.keys(body).length)throw eduFault('INVALID_MESSAGE');
-  await eduRegister(env,url.origin);
-  const result=await eduPoll(env),items=[],excluded=[];
+  const registry=await eduRegister(env,url.origin);
+  const result=await eduPoll(env,registry),items=[],excluded=[],map_references=[];
   let cursor;
   do{const page=await env.BUCKET.list({prefix:eduPrefix+'in/',cursor});
    for(const o of page.objects){
     const entry=await(await env.BUCKET.get(o.key)).json();
     if(!await env.BUCKET.get(eduPrefix+'ack/'+entry.message_id+'/receive'))continue;
-    if(eduFresh(env,entry)&&eduSchemas[entry.event_type]?.properties.scenario_id.enum.includes(entry.scenario_id))items.push(entry);
-    else excluded.push({message_id:entry.message_id,code:eduFresh(env,entry)?'INVALID_MESSAGE':'STALE_DATA'});
+    const ref=eduMapReference(entry,registry,Date.parse(result.time),Number(env.EDUCATION_MAX_AGE_SECONDS||86400));
+    if(!eduSchemas[entry.event_type]?.properties.scenario_id.enum.includes(entry.scenario_id)){
+     excluded.push({message_id:entry.message_id,code:'INVALID_MESSAGE'});
+    }else if(ref.state==='stale'||ref.state==='unregistered'||!eduFresh(env,entry)){
+     excluded.push({message_id:entry.message_id,code:ref.state==='unregistered'?'UNKNOWN_GIS_ID':'STALE_DATA'});
+    }else{items.push(entry);map_references.push(ref)}
    }
    cursor=page.truncated?page.cursor:undefined;
   }while(cursor);
-  return json({...result,items,excluded});
+  return json({...result,items,excluded,map_references});
  }catch(err){return json({error:{code:err.code||'SERVICE_UNAVAILABLE',message:err.code||'Integration Hub unavailable',details:{}}},err.status||503)}
 }
 

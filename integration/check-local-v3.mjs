@@ -73,11 +73,34 @@ try{
    assert.equal(delivered.status,'accepted');
    assert.equal(delivered.readings.length,samples.length);
    assert.ok(delivered.readings.every(v=>v.origin==='file'));
+   const panel=p.locator('#educationMap'),spatial=sector!=='emergency';
+   assert.equal(delivered.map.state,spatial?'matched':'not_spatial');
+   assert.equal(await panel.getAttribute('data-state'),delivered.map.state);
+   assert.equal(delivered.map.references.length,spatial?samples.length:0);
+   for(const [index,ref] of delivered.map.references.entries()){
+    assert.equal(ref.message_id,delivered.readings[index].message_id);
+    assert.equal(ref.zone_id,samples[index].payload.zone_id);
+    assert.equal(ref.facility_group,samples[index].payload.facility_group);
+    assert.equal(ref.registry,'v3-demo');
+    assert.ok(!('education_activity_id' in ref));
+   }
+   if(sector==='waste'&&mode==='combined'){
+    await p.setViewportSize({width:360,height:1120});
+    await panel.locator('summary').click();
+    await panel.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    await panel.screenshot({path:join(out,'map-lab.png')});
+    for(const [lang,label] of [['en','City map'],['uk','Карта міста'],['ar','خريطة المدينة']]){
+     await p.selectOption('#lang',lang);
+     assert.ok((await panel.innerText()).includes(label));
+     assert.ok((await panel.innerText()).includes('ZONE-DEMO-01'));
+    }
+   }
    assert.deepEqual(delivered.trace.map(line=>line.split(' · ').at(-1)),expected);
    assert.equal(delivered.partner_acknowledgement,null);
    assert.equal(delivered.return_message?.event_type,sector==='energy'?'education.facility.context':undefined);
    assert.doesNotMatch(JSON.stringify(delivered),/"(?:answer|learner|token|attempts|student_id|mastery)"/);
-   report.cases.push({sector,mode,relation:delivered.relationship_id,stages:3,local_handoffs:8});
+   report.cases.push({sector,mode,relation:delivered.relationship_id,stages:3,local_handoffs:8,map_state:delivered.map.state});
    console.log(sector,mode,'passed');
    await p.close();
   }
@@ -135,6 +158,7 @@ try{
   assert.equal(await invalid.isVisible('#activity'),false);
   const log=await trace(invalid);
   assert.equal(log.diagnostic,diagnostic);
+  assert.equal(log.map.state,'blocked');assert.deepEqual(log.map.references,[]);
   assert.ok(!JSON.stringify(log).includes('WITHHELD'));
   assert.ok(!(await invalid.innerText('body')).includes('WITHHELD'));
  }

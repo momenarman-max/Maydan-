@@ -41,7 +41,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const bucket=sqlite?(await import('./server/sqlite-bucket.mjs')).sqliteBucket(join(dir,database)):localBucket(dir);
   const env={TEACHER_OWNER_EMAIL:owner,TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:bucket,LOCAL_ASSETS:path=>readFileSync(join(root,path.slice(1)))};
   // Optional provider credentials stay in the local Worker runtime.
-  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
+  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS','EDUCATION_GIS_REGISTRY']){
     if(!rehearsal&&process.env[key])env[key]=process.env[key];
   }
   if(rehearsal){

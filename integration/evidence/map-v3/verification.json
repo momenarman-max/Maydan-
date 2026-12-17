@@ -1,0 +1,247 @@
+{
+  "environment": "local-rehearsal",
+  "external_approval": null,
+  "evidence": [
+    {
+      "key": "energy",
+      "relationship_id": "R15",
+      "scenario": "SCN-energy-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "5c291752-f452-4d44-abe0-1f0455b180ff",
+            "relationship_id": "R15",
+            "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+            "scenario_id": "SCN-energy-learning",
+            "source_agent_id": "energy.energy-analysis",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "facility_group": "SCHOOL-DEMO",
+            "source_ref": "FIX-LEARN-01",
+            "education_activity_id": "674f4343-79c5-4f6d-9b34-ba475c2f00a6"
+          },
+          {
+            "message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5",
+            "relationship_id": "R15",
+            "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+            "scenario_id": "SCN-energy-learning",
+            "source_agent_id": "energy.energy-analysis",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "facility_group": "SCHOOL-DEMO",
+            "source_ref": "FIX-LEARN-01",
+            "education_activity_id": "e2523cbf-bcad-4fbf-b684-4e9a09a5858a"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": {
+        "message_id": "57e94e35-a223-4738-89cb-587e6070ed55",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "facility_group": "SCHOOL-DEMO"
+      }
+    },
+    {
+      "key": "waste",
+      "relationship_id": "R24",
+      "scenario": "SCN-waste-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "5289e075-fec6-467d-9dab-d5fa006b6dca",
+            "relationship_id": "R24",
+            "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+            "scenario_id": "SCN-waste-learning",
+            "source_agent_id": "waste.coordination",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-LEARN-01",
+            "education_activity_id": "e8d02f6d-8854-4711-aced-c0a83a8310fe"
+          },
+          {
+            "message_id": "80065361-0023-448f-9a4f-27b7219ecbd5",
+            "relationship_id": "R24",
+            "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+            "scenario_id": "SCN-waste-learning",
+            "source_agent_id": "waste.coordination",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-LEARN-01",
+            "education_activity_id": "798f59dd-3d96-4c48-a6e3-ce589a0265c8"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "transportation",
+      "relationship_id": "R04",
+      "scenario": "SCN-city-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9",
+            "relationship_id": "R04",
+            "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+            "scenario_id": "SCN-city-learning",
+            "source_agent_id": "transportation.traffic-prediction",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-MAP-01",
+            "education_activity_id": "2ef41c25-2d7e-42e7-a34e-5f1d4dd580f4"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "healthcare",
+      "relationship_id": "R10",
+      "scenario": "SCN-city-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65",
+            "relationship_id": "R10",
+            "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+            "scenario_id": "SCN-city-learning",
+            "source_agent_id": "healthcare.hospital-monitoring",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "facility_group": "SCHOOL-DEMO",
+            "source_ref": "FIX-MAP-01",
+            "education_activity_id": "5d66b26a-a887-4be1-8ac9-c8044806b507"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "water",
+      "relationship_id": "R19",
+      "scenario": "SCN-city-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "9dfad426-5265-4e25-99b5-198069aa82c3",
+            "relationship_id": "R19",
+            "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+            "scenario_id": "SCN-city-learning",
+            "source_agent_id": "water.distribution-load",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-MAP-01",
+            "education_activity_id": "50d6ebac-a436-4e33-9205-171b21744db7"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "emergency",
+      "relationship_id": "R23",
+      "scenario": "SCN-city-learning",
+      "map": {
+        "state": "not_spatial",
+        "mode": "local-rehearsal",
+        "references": []
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "agriculture",
+      "relationship_id": "R25",
+      "scenario": "SCN-city-learning",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+            "relationship_id": "R25",
+            "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+            "scenario_id": "SCN-city-learning",
+            "source_agent_id": "agriculture.yield-prediction",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-MAP-01",
+            "education_activity_id": "52605ba4-edba-43ed-b9b6-fa72d124a176"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    },
+    {
+      "key": "market",
+      "relationship_id": "R25",
+      "scenario": "SCN-harvest-market",
+      "map": {
+        "state": "matched",
+        "mode": "local-rehearsal",
+        "references": [
+          {
+            "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+            "relationship_id": "R25",
+            "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+            "scenario_id": "SCN-harvest-market",
+            "source_agent_id": "agriculture.yield-prediction",
+            "timestamp": "2026-12-05T10:42:00+02:00",
+            "checked_at": "2026-12-05T08:42:00.000Z",
+            "state": "matched",
+            "registry": "v3-demo",
+            "zone_id": "ZONE-DEMO-01",
+            "source_ref": "FIX-MAP-01",
+            "education_activity_id": "3f2ccf52-695f-4eb0-bfaf-8835e15ecef3"
+          }
+        ]
+      },
+      "rejected": "blocked",
+      "modified_copy": "conflict",
+      "schedule": null
+    }
+  ]
+}

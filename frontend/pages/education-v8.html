@@ -7,6 +7,15 @@
 .adaptive-round .agentSteps{padding-block-start:1rem;border-block-start:1px solid var(--line)}
 .adaptive-round dt{font-weight:700;color:var(--leaf)}
 .adaptive-round dd{margin:0 0 .7rem}
+#educationMap{scroll-margin-top:6rem;overflow-wrap:anywhere;min-inline-size:0}
+#educationMap summary{cursor:pointer;line-height:1.65}
+#educationMap summary bdi{max-inline-size:100%;display:inline-block;font:600 .91rem/1.75 Consolas,monospace;padding-inline:.4rem;border-bottom:2px solid currentColor}
+#educationMap dl{display:grid;grid-template-columns:minmax(8rem,auto) minmax(0,1fr);gap:.45rem 1.2rem;align-items:baseline;margin-block:1rem}
+#educationMap dt{font-weight:600}
+#educationMap dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#educationMap dd bdi{font:500 .88rem/1.6 Consolas,monospace}
+#educationMap small{display:block;font-size:.9rem;line-height:1.7}
+@media(max-width:600px){#educationMap dl{grid-template-columns:minmax(0,1fr);gap:.1rem}#educationMap dd{margin-bottom:.35rem}}
 .adaptive-round :is(input,select,form,label){max-width:100%;min-width:0}
 
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#193f38;font:1rem/1.65 Tahoma,Arial,sans-serif}main,header{max-width:64rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9c7bb}a{color:#17594a}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.15;margin:.65em 0 .35em}h2{font-size:1.35rem}select,input,button{font:inherit;padding:.48em .8em;border:1px solid #738a7e;border-radius:.45rem;max-width:100%}button{cursor:pointer;background:#145749;color:white}button:disabled{opacity:.5}article,details{background:#fffdf6;border:1px solid #c4cfc5;border-radius:.7rem;padding:1rem 1.2rem;margin:1rem 0}summary{cursor:pointer;font-weight:bold}.readings{display:flex;flex-wrap:wrap;gap:1rem}.reading{flex:1 1 14rem;border-inline-start:4px solid #b77924;padding-inline:1rem}.reading strong{display:block;font-size:1.6rem}.reading small{display:block}code,pre,bdi{overflow-wrap:anywhere}pre{white-space:pre-wrap;direction:ltr;text-align:left;font-size:.83rem}label{display:inline-block;margin:.35rem}input{width:8em}form{margin:.65rem 0}#notice{font-weight:bold;color:#814513}ol{padding-inline-start:1.5rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb8e2e;outline-offset:3px}
@@ -397,7 +406,18 @@ copy.fileConflict=['استُخدم هذا المعرّف لرسالة مختلف
 const stages=['first','practice','check'];
 let learnerKey='guest';
 try{const active=JSON.parse(localStorage.getItem('citylab-learner'));if(typeof active?.token==='string')learnerKey=active.token}catch{}
-const actualTrace=new Map(),hubIDs=new Set();
+const actualTrace=new Map(),hubIDs=new Map();
+let hubMapRefs=[],hubMapMode='unconfirmed';
+function syncMapReferences(result){
+ hubIDs.clear();
+ for(const e of result?.items||[])hubIDs.set(e.message_id,JSON.stringify(e));
+ hubMapRefs=result?.map_references||[];
+ hubMapMode=result?.environment||'unconfirmed';
+ const key=topics[topic][0],rows=imported.get(key);
+ if(!importIssue&&mode==='valid'&&rows?.every(e=>readingOrigins.get(JSON.stringify(e))==='hub')){
+  renderPartnerTrace(key,rows,null,false);
+ }
+}
 let hubGroups=[],hubChain=Promise.resolve();
 const pendingReadings=new Map(),imported=new Map(),scheduleMessages=new Map();
 const confirmedSchedules=new Map();
@@ -706,6 +726,11 @@ function renderPartnerTrace(key,events,failure,waiting){
  const differences=failure?(importIssue?rejectedComparison:diagnosticRows(key,events,failure)):[];
  if(differences.length)body.append(dataTable([text('الحقل','Field','Поле'),text('الأولى','First','Перше'),text('الثانية','Second','Друге')],differences));
  const accepted=stage==='accepted',steps=accepted?(actualTrace.get(version(key))||[]):[];
+ const fromHub=readings.every(p=>p.origin==='hub');
+ const scope=failure?'blocked':waiting?'waiting':!fromHub?'local':
+  events.every(e=>hubIDs.get(e.message_id)===JSON.stringify(e))?hubMapMode:'unconfirmed';
+ const map=learningTeam.mapEvidence(events,scope,hubMapRefs);
+ learningTeam.showMapEvidence(get('agentJourney'),map,lang);
  const activity=accepted?question(events,'first').text:null;
  if(activity)body.append(el('p',text('سؤال الطالب','Student question','Запитання учня')+' · '+activity));
  if(steps.length){const trace=el('ul','');for(const step of steps)trace.append(el('li',step));body.append(trace)}
@@ -722,7 +747,7 @@ function renderPartnerTrace(key,events,failure,waiting){
  if(!energy)body.append(el('p',text('لإثبات التجربة المشتركة، طابِق هذه المعرّفات مع سجلّ الشريك. لا يتوفّر هنا إقرار من الفريق الشريك.','For a joint test, match these IDs against the partner log. Partner acknowledgement is pending.','Для спільної перевірки звірте ці ідентифікатори з журналом партнера. Підтвердження партнера очікується.')));
  const save=get('partnerTraceSave');save.textContent=text('تنزيل سجلّ هذه الحالة','Download this trace','Завантажити цей журнал');
  save.onclick=()=>downloadFile(JSON.stringify({captured_at:new Date().toISOString(),relationship_id:relation,receiver:'education.city-data',status:stage,
-   diagnostic:failure||null,affected_fields:differences,readings,question:activity,trace:steps,return_message:reply||null,return_status:delivery,education_receipts:proof?.incoming||[],partner_file_match:reply?energyLogFiles.get(reply.message_id)||null:null,partner_acknowledgement:proof?.receipts?.length?proof.receipts:null},null,2),'application/json',relation+'-education-trace.json');
+   diagnostic:failure||null,affected_fields:differences,map,readings,question:activity,trace:steps,return_message:reply||null,return_status:delivery,education_receipts:proof?.incoming||[],partner_file_match:reply?energyLogFiles.get(reply.message_id)||null:null,partner_acknowledgement:proof?.receipts?.length?proof.receipts:null},null,2),'application/json',relation+'-education-trace.json');
  return {delivery,reply};
 }
 function render(){
@@ -916,7 +941,7 @@ async function hubPost(path,body){
  const response=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!response.ok){
   const code=(await response.json().catch(()=>null))?.error?.code;
-  if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','INVALID_CLOCK_POLICY','REGISTRATION_FAILED'].includes(code))throw Error(code);
+  if(['HUB_NOT_CONFIGURED','INVALID_HUB_CONFIG','INVALID_GIS_REGISTRY','UNKNOWN_GIS_ID','INVALID_CLOCK_POLICY','REGISTRATION_FAILED'].includes(code))throw Error(code);
   if(code==='HUB_401'||code==='HUB_403')throw Error('HUB_ACCESS_DENIED');
   throw Error(response.status===403?'hubOwner':'hubMissing');
  }
@@ -952,11 +977,12 @@ function sendSteps(){
   retrySteps.disabled=true;retrySteps.setAttribute('aria-busy','true');
   try{
    for(const [token,{id,rows,step}] of waitingSteps){
-    if(!rows.every(e=>hubIDs.has(e.message_id))){
+    if(!rows.every(e=>hubIDs.get(e.message_id)===JSON.stringify(e))){
      // After a reload, verify the saved readings against the owner's Hub before resuming.
-     const {items}=await hubPost('sync',{});
+     const batch=await hubPost('sync',{}),{items}=batch;
+     syncMapReferences(batch);
      if(!rows.every(row=>items.some(e=>e.message_id===row.message_id&&JSON.stringify(e)===JSON.stringify(row))))throw Error('hubMissing');
-     rows.forEach(e=>hubIDs.add(e.message_id));
+
     }
     const ids=rows.map(e=>e.message_id),result=await hubPost('step',{ids,step});
     const trace=actualTrace.get(id)||[];
@@ -996,14 +1022,16 @@ get('hubSync').onclick=async()=>{
  hubNotice(local('جارٍ جلب القراءات…','Fetching readings…','Отримуємо показання…'));
  try{
   const result=await hubPost('sync',{});
-  for(const e of result.items)hubIDs.add(e.message_id);
+  syncMapReferences(result);
   hubGroups=learningTeam.groups(result.items).filter(([e])=>!embeddedSector||
    e.event_type===topics[topic][0]&&e.scenario_id===selectedScenario);
   options(get('hubChoice'),hubGroups.map((r,i)=>[i,r[0].scenario_id+' · '+r[0].event_type+' · '+r.map(e=>e.payload.dataset_id).join(' / ')]),0);
   get('hubChoice').hidden=get('hubUse').hidden=!hubGroups.length;
-  hubNotice(t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length);
+  const unknown=[...result.rejected,...(result.excluded||[])].filter(r=>r.code==='UNKNOWN_GIS_ID').length;
+  hubNotice(t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length+
+   (unknown?' · '+learningTeam.hubText('UNKNOWN_GIS_ID')+' ('+unknown+')':''),unknown>0);
   if(waitingSteps.size)sendSteps();
- }catch(err){hubNotice(learningTeam.hubText(err.message)||t(err.message==='hubOwner'?'hubOwner':'hubMissing'),true)}
+ }catch(err){syncMapReferences(null);hubNotice(learningTeam.hubText(err.message)||t(err.message==='hubOwner'?'hubOwner':'hubMissing'),true)}
  finally{button.disabled=false;button.removeAttribute('aria-busy')}
 };
 get('hubUse').onclick=()=>{

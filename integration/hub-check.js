@@ -10,6 +10,8 @@ const messages={
  HUB_ACCESS_DENIED:['رفض المركز صلاحية التعليم. راجع مفتاح القطاع وصلاحياته مع الإدارة.','Hub access denied. Verify the Education key and permissions.','Доступ відхилено. Перевірте ключ і дозволи модуля освіти.'],
  HUB_PROTOCOL_ERROR:['ردّ المركز غير مطابق لمواصفات V3.0. راجع إصدار المركز وتوقيت الرد.','Unexpected Hub response. Check the V3.0 format and time.','Перевірте формат відповіді V3.0 та час центру.'],
  INVALID_CLOCK_POLICY:['تحقّق من توقيت الخادم وفترة صلاحية الرسائل.','Check the server time and message age limit.','Перевірте час сервера та термін дії повідомлень.'],
+ INVALID_GIS_REGISTRY:['راجع سجلّ المناطق ومجموعات المنشآت على الخادم.','Check the server registry for zone and facility group IDs.','Перевірте реєстр зон і груп об’єктів на сервері.'],
+ UNKNOWN_GIS_ID:['تعذّرت مطابقة المنطقة أو مجموعة المنشآت مع سجلّ GIS.','The zone or facility group is absent from the GIS registry.','Зону чи групу об’єктів не знайдено в реєстрі GIS.'],
  REGISTRATION_FAILED:['لم يؤكّد المركز تسجيل الوكلاء الخمسة. راجع قائمة الوكلاء المعتمدة.','Registration incomplete. Check all five agent IDs.','Перевірте реєстрацію п’яти агентів.'],
  HUB_UNAVAILABLE:['تعذّر الوصول إلى المركز. تحقّق من الاتصال ثم أعد الفحص.','Cannot reach the Hub. Check the connection and retry.','Перевірте з’єднання й повторіть спробу.'],
  rehearsal:['محاكاة محلية فقط. سُجّل الوكلاء الخمسة في مركز الاختبار المحلي.','Local simulation only. Five agents registered with the local test Hub.','Локальна симуляція. Зареєстровано п’ять агентів у тестовому центрі.'],

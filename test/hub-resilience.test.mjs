@@ -8,6 +8,8 @@ import {localBucket} from '../dev.mjs';
 import {fixtureEvents,mockHub} from '../integration/mock-hub.mjs';
 import schedule from '../integration/fixtures/education.facility.context.json' with {type:'json'};
 import schemas from '../integration/contracts.json' with {type:'json'};
+import {eduFingerprint,eduReceiptMatches,eduMapKey} from '../integration/contract-rules.js';
+import {mapEvidence} from '../integration/map-view.js';
 
 const clock = '2026-12-05T10:42:00+02:00';
 const fixture = id => fixtureEvents().find(e => e.relationship_id === id);
@@ -76,6 +78,112 @@ for(const route of ['R04','R10','R15','R19','R23','R24','R25']){
   assert.equal(failed.error.code,'UNKNOWN_MESSAGE');
  });
 }
+
+test('Each ED1 receipt locates its own source, including concurrent messages with the same correlation ID',async t=>{
+ const events=fixtureEvents();
+ const {call,log}=setup(t,events);
+ const batch=await call();
+ assert.equal(batch.map_references.length,10);
+ const receipts=log.sent.filter(e=>e.payload.action==='validated_dataset');
+ assert.equal(receipts.length,10);
+ for(const original of events){
+  const matches=receipts.filter(a=>eduReceiptMatches(original,a));
+  assert.equal(matches.length,1);
+  const [activity]=matches;
+  const key=({R04:'zone_id',R10:'facility_group',R15:'facility_group',R19:'zone_id',R24:'zone_id',R25:'zone_id'})[original.relationship_id];
+  const reference=batch.map_references.find(r=>r.message_id===original.message_id);
+  assert.equal(reference.state,key?'matched':'not_spatial');
+  assert.equal(reference.timestamp,original.timestamp);
+  assert.equal(reference.source_agent_id,original.source_agent_id);
+  assert.deepEqual(Object.keys(activity.payload).sort(),['action','related_message_id','summary']);
+  assert.ok(!('location' in activity));
+  if(key){
+   assert.equal(reference[key],original.payload[key]);
+   assert.equal(reference.source_ref,original.payload.source_ref);
+   assert.ok(activity.payload.summary.includes(original.payload[key]));
+  }else{
+   assert.equal(original.relationship_id,'R23');
+   assert.ok(!('zone_id' in reference||'facility_group' in reference||'summary' in reference));
+   assert.equal(activity.payload.summary,'validated_dataset');
+  }
+  const other={...activity,payload:{...activity.payload,related_message_id:crypto.randomUUID()}};
+  assert.equal(eduReceiptMatches(original,other),false);
+  assert.equal(eduReceiptMatches(original,{...activity,scenario_id:'SCN-other'}),false);
+  assert.equal(eduReceiptMatches(original,{...activity,status:'error'}),false);
+ }
+ const water=fixture('R19'),health=fixture('R10');
+ assert.equal(water.correlation_id,health.correlation_id);
+ assert.equal(mapEvidence([water],'configured-hub',batch.map_references.filter(r=>r.message_id===health.message_id)).state,'unconfirmed');
+});
+
+test('Unknown GIS IDs, swapped kinds, stale messages and unapproved coordinates cannot create map matches',async t=>{
+ const bad=fixtureEvents().map(e=>{
+  const key=eduMapKey(e);
+  if(key)e.payload[key]=key==='zone_id'?'SCHOOL-DEMO':'ZONE-DEMO-01';
+  else e.location={lat:0,lon:0};
+  return e;
+ });
+ const expired={...fixture('R04'),message_id:crypto.randomUUID(),timestamp:'2025-01-01T00:00:00Z'};
+ const {call,log}=setup(t,[...bad,expired]);
+ const report=await call();
+ assert.equal(report.received,0);
+ assert.deepEqual(report.map_references,[]);
+ assert.equal(report.rejected.filter(r=>r.code==='UNKNOWN_GIS_ID').length,9);
+ assert.equal(report.rejected.find(r=>r.relationship_id==='R23').code,'INVALID_MESSAGE');
+ assert.equal(report.rejected.at(-1).code,'STALE_DATA');
+ assert.ok(log.sent.every(e=>!JSON.stringify(e).includes('DEMO')&&e.payload.action!=='validated_dataset'));
+ assert.equal(mapEvidence([bad.find(e=>e.relationship_id==='R19')]).state,'unregistered');
+});
+
+test('A configured GIS registry replaces demo IDs and applies to the returned R15 schedule, audit and cached readings',async t=>{
+ const energy=fixtureEvents().filter(e=>e.relationship_id==='R15');
+ const water=fixture('R19');
+ water.payload.zone_id='ZONE-TRAIN-02';
+ for(const e of energy)e.payload.facility_group='EDU-TRAIN-05';
+ const {call,log,env}=setup(t,[...energy,water,fixture('R24')]);
+ env.EDUCATION_GIS_REGISTRY=JSON.stringify({zone_id:['ZONE-TRAIN-02'],facility_group:['EDU-TRAIN-05']});
+ const first=await call();
+ assert.equal(first.received,3);
+ assert.equal(first.rejected[0].code,'UNKNOWN_GIS_ID');
+ assert.ok(first.map_references.every(r=>r.registry==='configured'));
+ const messages=[{message_id:water.message_id,hash:await eduFingerprint(water)}];
+ const audit=async()=>(await call('audit',{messages})).results[0];
+ const proof=await audit();
+ assert.equal(proof.map_reference.zone_id,'ZONE-TRAIN-02');
+ assert.equal(proof.map_reference.education_activity_id,proof.activity.message_id);
+ const ids=energy.map(e=>e.message_id);
+ for(const step of ['design','guide','assess','assess'])assert.equal((await call('step',{ids,step})).status,200);
+ const schedules=log.sent.filter(e=>e.event_type==='education.facility.context');
+ assert.equal(schedules.length,1);
+ assert.equal(schedules[0].payload.facility_group,'EDU-TRAIN-05');
+ assert.equal(schedules[0].correlation_id,energy[0].correlation_id);
+ assert.deepEqual(Object.keys(schedules[0].payload).sort(),['facility_group','schedule_label','source_ref','window_end','window_start']);
+ log.items=[];
+ env.EDUCATION_TEST_CLOCK='2026-12-07T08:42:00Z';
+ assert.equal((await audit()).map_reference.state,'stale');
+ assert.deepEqual((await call()).map_references,[]);
+ env.EDUCATION_TEST_CLOCK=clock;
+ delete env.EDUCATION_GIS_REGISTRY;
+ const changed=await call();
+ assert.equal(changed.items.length,0);
+ assert.equal(changed.excluded.filter(e=>e.code==='UNKNOWN_GIS_ID').length,3);
+ assert.equal((await audit()).map_reference.state,'unregistered');
+ assert.equal((await call('step',{ids,step:'assess'})).error.code,'UNKNOWN_GIS_ID');
+});
+
+test('Invalid GIS configuration stops registration and polling without exposing its contents',async t=>{
+ const {call,env,log}=setup(t,[]);
+ for(const invalid of ['PRIVATE','null','{}','{"zone_id":["ZONE-DEMO-01"],"facility_group":[" "]}']){
+  env.EDUCATION_GIS_REGISTRY=invalid;
+  const check=await call('health');
+  assert.equal(check.status,503);
+  assert.equal(check.error.details.reason,'INVALID_GIS_REGISTRY');
+  assert.ok(!JSON.stringify(check).includes('PRIVATE'));
+  assert.equal((await call()).error.code,'INVALID_GIS_REGISTRY');
+ }
+ assert.equal(log.cursors.length,0);
+ assert.equal(log.registrations.length,0);
+});
 
 test('one durable effect per ID, opaque cursor and a separate replay count',async t=>{
   const first=fixture('R04');
