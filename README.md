@@ -3,28 +3,28 @@
 **المدينة صفّك، والمستقبل قرارك.**
 Your city. Your classroom. Your future.
 
-[افتح الموقع](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/) · [شاهد الحصّة في دقيقة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [نزّل ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) · [صور التجربة ونتائجها](docs/demo-v105/README.md) · [مساهمات الفريق](docs/R24-REVIEW.md#contribution-register)
+[افتح الموقع](https://maydan-flame.vercel.app/) · [شاهد الحصّة في دقيقة](https://github.com/momenarman-max/Maydan-/raw/refs/heads/main/docs/demo-v105/classroom.mp4) · [نزّل ملفات المشروع](https://github.com/momenarman-max/Maydan-/archive/refs/heads/main.zip) · [صور التجربة ونتائجها](docs/demo-v105/README.md) · [مساهمات الفريق](docs/R24-REVIEW.md#contribution-register)
 
 **المهمة الثانية · قطاع التعليم V3.0**　[مراجعة الجاهزية](integration/READINESS.md) · [التشغيل والتسليم](integration/TASK-2.md) · [سجلّات الاختبار المحلي](integration/evidence/task2/) · [مراحل الأعضاء الخمسة](docs/TEAM-PHASES.md)
 
 للتجربة بعد تثبيت الحزم شغّل `npm run rehearse` وافتح [شاشة الوكلاء](http://127.0.0.1:4173/dev/team) ثم اختر «زامن مع المركز». يستعمل هذا الأمر مركزًا محليًا وبيانات اصطناعية. القبول مع القطاعات يحتاج اختبارًا مشتركًا عبر مركز الإدارة.
 
-[![مَيْدان، المدينة صفّك والمستقبل قرارك](social-preview.jpg)](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/)
+[![مَيْدان، المدينة صفّك والمستقبل قرارك](social-preview.jpg)](https://maydan-flame.vercel.app/)
 
 **هل تكفي طاقة المدرسة لتشغيل مختبرين؟** اختر الطاقة على خريطة الخليل، ووزّع تشغيل المختبرين على ساعتين. قارن السحب بحدّ المدرسة، ثم اختبر قرارك عندما تحجب الغيوم ضوء الشمس.
 
 ## جرّب حصّة
 
-من [رموز دروس المواد](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/index.html?view=class&tab=rooms) يختار المعلّم درسًا، ثم يشارك رمز الحصّة مع صفّه. تظهر الحصص المحفوظة تحت الرياضيات والعلوم واللغة العربية. لكل حصّة سجلّ إجابات مستقل.
+من [رموز دروس المواد](https://maydan-flame.vercel.app/index.html?view=class&tab=rooms) يختار المعلّم درسًا، ثم يشارك رمز الحصّة مع صفّه. تظهر الحصص المحفوظة تحت الرياضيات والعلوم واللغة العربية. لكل حصّة سجلّ إجابات مستقل.
 
 من «انضمّ لحصّة» أدخل **٧ خانات لدرس مادّة** أو **٨ خانات لمهمّة مباشرة**. في الدرس المحفوظ يظهر عنوان الدرس قبل اختيار اسم العرض عند أوّل دخول كضيف. عند تسليم الإجابة يراها المعلّم. في المهمّة المباشرة يختار الطالب مشاركة ملخّص النتيجة بعد الحلّ. احتفظ برموز صفّك خارج المستودع العام.
 
 | الدور | من أين تبدأ؟ | ماذا يحدث؟ |
 | --- | --- | --- |
-| الطالب | [المهمّات](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/) | اختر موقعًا أو انضمّ برمز. راجع قرارك، ثم احفظ بطاقة النتيجة أو شاركها مع المعلّم. |
-| المعلّم | [مساحة المعلّم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/district.html#teacher) | اختر المهمّة. افتح حصّة مباشرة بحساب معلّم، أو استورد بطاقات JSON على جهازك. |
-| فريق المدينة | [مختبر البيانات](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html) | استورد ملف قطاع، وافحص الوحدة والفترة، وتابع عمل الوكلاء الخمسة. |
-| لجنة التقييم | [مجلس الخليل](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/council.html) | جرّب أكثر من خطّة، وغيّر الظروف، ثم دافع عن قرارك بقراءة من الملف. |
+| الطالب | [المهمّات](https://maydan-flame.vercel.app/) | اختر موقعًا أو انضمّ برمز. راجع قرارك، ثم احفظ بطاقة النتيجة أو شاركها مع المعلّم. |
+| المعلّم | [مساحة المعلّم](https://maydan-flame.vercel.app/district.html#teacher) | اختر المهمّة. افتح حصّة مباشرة بحساب معلّم، أو استورد بطاقات JSON على جهازك. |
+| فريق المدينة | [مختبر البيانات](https://maydan-flame.vercel.app/education-v8.html) | استورد ملف قطاع، وافحص الوحدة والفترة، وتابع عمل الوكلاء الخمسة. |
+| لجنة التقييم | [مجلس الخليل](https://maydan-flame.vercel.app/council.html) | جرّب أكثر من خطّة، وغيّر الظروف، ثم دافع عن قرارك بقراءة من الملف. |
 
 تبدأ الواجهة بالعربية، وتليها الإنجليزية. تتوفّر الأوكرانية أيضًا في دروس المواد والقطاعات ومختبر البيانات.
 
