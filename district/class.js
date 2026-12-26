@@ -99,6 +99,10 @@ export function classActions({showDialog,toast,button,begin}){
      target.disabled=true;
      try{remember(await call('open',{key}));panel()}catch(err){
       if(err.status===403&&loopback){showDialog('<h2>حساب المعلّم المحلي</h2><p>ادخل إلى البروفة ثم افتح الحصّة للمهمّة المختارة.</p><div class="actions"><a class="primary" href="/dev/district">افتح حساب البروفة</a></div>');return}
+      if(err.status===403){
+       showDialog('<h2>فتح الحصّة يحتاج إلى حساب معلّم</h2><div class="actions"><a class="primary" href="/signin-with-chatgpt?return_to=%2Fdistrict.html%23teacher" target="_top">تسجيل الدخول</a></div>');
+       return
+      }
       throw err
      }finally{target.disabled=false}
     }else if(action==='join')join();

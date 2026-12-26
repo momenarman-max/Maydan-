@@ -39,7 +39,11 @@ test('Vercel preserves the district home, classroom links and public API with no
   assert.equal((await (await request('/api/transport-example')).json()).data_mode,'demo');
   assert.equal((await request('/api/class',{headers:{'oai-authenticated-user-id':'fake','oai-authenticated-user-email':'owner@example.test'}})).status,401);
   assert.equal((await request('/dev/teacher')).status,404);
-  assert.equal((await request('/signin-with-chatgpt')).status,401);
+  const login=await request('/signin-with-chatgpt?return_to=%2Fdistrict.html%23teacher');
+  assert.equal(login.status,401);
+  assert.match(await login.text(),/https:\/\/madinati-city-learning-lab\.wael2yasser3\.chatgpt\.site\/signin-with-chatgpt\?return_to=%2Fdistrict.html%23teacher/);
+  const fallback=await request('/signin-with-chatgpt?return_to=https://example.test/unknown');
+  assert.doesNotMatch(await fallback.text(),/example\.test/);
   if(!process.env.POSTGRES_URL&&!process.env.DATABASE_URL){
     const attempt=await request('/api/attempt',{method:'POST',
       headers:{origin:'https://maydan.test','X-Learner-Key':crypto.randomUUID()},
