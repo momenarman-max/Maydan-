@@ -238,8 +238,7 @@ async function eduStep(env,body,registry){
  }
  if(body.step==='assess'){
   if(last.event_type==='energy.consumption.summary'&&events.length===2){
-   const start=Date.parse(last.payload.window_end);
-   trace.push(await eduSend(env,key+'/context',()=>({schema_version:'3.0',message_id:crypto.randomUUID(),correlation_id:last.correlation_id,...(last.incident_id?{incident_id:last.incident_id}:{}),message_type:'event',event_type:'education.facility.context',relationship_id:'R15',source_module:'education',source_agent_id:'education.city-data',target_module:'energy',simulated:true,timestamp:eduTime(env),scenario_id:last.scenario_id,payload:{facility_group:last.payload.facility_group,window_start:new Date(start).toISOString(),window_end:new Date(start+52*60000).toISOString(),schedule_label:'class session',source_ref:'FIX-LEARN-01'}})));
+   trace.push(await eduSend(env,key+'/context',()=>eduSchedule(last,eduTime(env))));
   }
  }
  await env.BUCKET.put(eduPrefix+'step/'+key,'true');

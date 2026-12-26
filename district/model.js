@@ -1,4 +1,5 @@
 import {cases,records,after,before} from '../council-model.js';
+import {labLoad} from './lab-load.js';
 
 export const order=['energy','water','transportation','agriculture','waste','healthcare','emergency','market'];
 const info={
@@ -44,7 +45,7 @@ export function simulate(key,x,cloud=true){
  const bars=(labels,values,unit,limit=0)=>labels.map((label,i)=>({label,value:values[i],unit,limit}));
  switch(key){
  case 'energy':{
-  const sun=cloud?10:50,first=after+30*x-sun,second=before+30*(2-x),over=Math.max(first,second)-150;
+  const {sun,first,second,over}=labLoad(before,after,x,cloud);
   return {heading:'أبقِ السحب في كل ساعة عند ١٥٠ أو أقلّ.',context:'يحتاج كل مختبر ٣٠ ك.و.س لحصّة واحدة. الاستهلاك الأساسي ١٢٠ ثم ١٠٠. تنتج الألواح في الساعة الأولى '+num(sun)+' فقط.',
    bars:bars(['الساعة الأولى','الساعة الثانية'],[first,second],'ك.و.س',150),
    impact:over>0?'تجاوزت الحدّ بمقدار '+num(over)+' في الساعة '+(first>second?'الأولى.':'الثانية.'):'تعلّم الصفّان ضمن الحدّ في الساعتين.',

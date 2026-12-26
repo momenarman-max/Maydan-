@@ -69,9 +69,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   http.createServer(async(req,res)=>{
     try{
       if(req.headers.host!=='127.0.0.1:'+port){res.writeHead(403).end();return}
-      if(req.url==='/dev/teacher'||req.url==='/dev/training'||(rehearsal&&['/dev/team','/dev/district'].includes(req.url))){
+      if(req.url==='/dev/teacher'||req.url==='/dev/training'||(rehearsal&&['/dev/team','/dev/district','/dev/decision'].includes(req.url))){
         if(req.headers['sec-fetch-site']==='cross-site'){res.writeHead(403).end();return}
-        res.writeHead(303,{Location:req.url==='/dev/district'?'/district.html#teacher':req.url==='/dev/team'?'/review.html#live':req.url==='/dev/training'?'/review.html#student':'/?view=class','Set-Cookie':'eduverse-dev='+session+'; HttpOnly; SameSite=Strict; Path=/'}).end();return;
+        res.writeHead(303,{Location:req.url==='/dev/decision'?'/decision.html':req.url==='/dev/district'?'/district.html#teacher':req.url==='/dev/team'?'/review.html#live':req.url==='/dev/training'?'/review.html#student':'/?view=class','Set-Cookie':'eduverse-dev='+session+'; HttpOnly; SameSite=Strict; Path=/'}).end();return;
       }
       const headers=new Headers(req.headers);
       for(const key of [...headers.keys()])if(key.startsWith('oai-')||key==='cf-connecting-ip'||key==='x-eduverse-gateway-key')headers.delete(key);

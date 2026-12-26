@@ -21,6 +21,6 @@ export function guide(offline){
   ['agents','review.html#live','الوكلاء الخمسة','من قراءة القطاع إلى تقييم إجابتك'],
   ['council','council.html','مجلس الخليل ٢٠٣٠','قارن الخطط ودافع عن قرارك']
  );
- return '<section class="guide" aria-labelledby="guideHeading"><div class="line"><h2 id="guideHeading">استكشف مَيْدان</h2></div><div class="guideGrid">'+entries.map(([name,url,title,detail])=>
+ return '<section class="guide" aria-labelledby="guideHeading"><div class="line"><h2 id="guideHeading">استكشف مَيْدان</h2><a class="labLink" href="decision.html">مختبر طاقة المدرسة</a></div><div class="guideGrid">'+entries.map(([name,url,title,detail])=>
   '<a class="guideLink '+name+'" href="'+url+'"><div class="guideTop">'+graphic(name)+icon('arrow',20)+'</div><h3>'+title+'</h3><p>'+detail+'</p></a>').join('')+'</div></section>';
 }

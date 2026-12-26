@@ -1,5 +1,5 @@
 import {teamSession} from './agent-team.js';
-import {groups} from './readings.js';
+import {groups,importClock} from './readings.js';
 import {showTeam} from './agent-view.js';
 import {addHubCheck,hubText} from './hub-check.js';
 import {eduFingerprint} from './contract-rules.js';
@@ -156,8 +156,14 @@ export function liveTeam({cases,records,download,initial,onCase}){
     r.environment=result.environment;r.audit=result.results;
    }
    if(!run.ids||r.audit.some(e=>e.status!=='accepted')){
+    if(run===active&&run.ids){
+     const host=$('teamRun');
+     host.replaceChildren();
+     line(host,'أوقف ED1 النشاط. لم تطابق كل القراءات سجلّ الاستلام.').className='bad';
+    }
     run.note='توقّف الترحيل. يلزم تطابق كلّ قراءة وقبولها أولًا.';return;
    }
+   if(run===active&&run.begin){run.begin();run.begin=null}
    while(run.queue.length){
     const step=run.queue[0],result=await post('step',{ids:run.ids,step});
     r.trace.push(...result.trace);
@@ -170,23 +176,29 @@ export function liveTeam({cases,records,download,initial,onCase}){
   }catch(err){run.error=err.message;run.failed=true;run.mapHold=true}
   finally{run.busy=false;describe(run)}
  }
- function start(messages,source){
+ function start(messages,source,imported=false){
   const first=messages[0];
   onCase?.(Object.keys(records).find(k=>records[k][0].relationship_id===first?.relationship_id&&records[k][0].scenario_id===first?.scenario_id));
   const run=active={messages,queue:[],report:{source,environment:'offline',trace:[],receipts:[],external_approval:null}};
   const host=$('teamRun');
   try{
    const team=teamSession(messages),data=team.current().data;
+   if(imported&&!connected)importClock(messages);
    run.ids=data.ids;run.report.scenario=data.scenario;run.report.route=data.route;
    const step=name=>{
     if(name==='assess')run.report.complete=true;
     if(run.last===name)return;
     run.last=name;run.queue.push(name);send(run);
    };
-   showTeam(host,team,step);step('design');
+   // Compare the sender copy with the acknowledged input before exposing a task.
+   if(connected&&imported){
+    host.replaceChildren();line(host,'يتحقّق ED1 من سجلّ استلام القراءات…');
+    run.begin=()=>showTeam(host,team,step);
+   }else showTeam(host,team,step);
+   step('design');
   }catch(e){
-   run.report.blocked=errors[e.message]?e.message:'INVALID_MESSAGE';
-   host.replaceChildren();line(host,'أوقف ED1 النشاط. '+errors[run.report.blocked]+' لم يتسلّم بقية الوكلاء أي بيانات.').className='bad';
+   run.report.blocked=e.message==='staleFile'?'STALE_DATA':errors[e.message]?e.message:'INVALID_MESSAGE';
+   host.replaceChildren();line(host,'أوقف ED1 النشاط. '+reasons[run.report.blocked]+' لم يتسلّم بقية الوكلاء أي بيانات.').className='bad';
    if(messages.length&&messages.length<=2&&messages.every(m=>typeof m?.message_id==='string'&&/^[0-9a-f-]{36}$/i.test(m.message_id)))send(run);
   }
   describe(run);
@@ -232,7 +244,7 @@ export function liveTeam({cases,records,download,initial,onCase}){
   try{
    if(files.length>2||files.some(f=>f.size>65536))throw Error();
    const messages=(await Promise.all(files.map(async f=>JSON.parse(await f.text())))).flat();
-   start(messages,'ملف مستورد للمطابقة');
+   start(messages,'ملف مستورد للمطابقة',true);
   }catch{start([],'ملف تعذّرت قراءته')}
  };
  $('repeatSync').onclick=()=>send(active);

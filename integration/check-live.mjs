@@ -111,6 +111,7 @@ try{
   const changed=structuredClone(messages);changed[0].payload.dataset_id+='-CHANGED';
   await upload(changed);
   await p.locator('#checks [data-outcome="conflict"]').first().waitFor();
+  assert.equal(await p.locator('#teamRun form').count(),0,'a conflicting copy must never start a lesson');
   const conflict=await download();
   assert.equal(conflict.audit[0].status,'conflict');assert.equal(conflict.trace.length,0);
   assert.equal(conflict.map.state,'blocked');

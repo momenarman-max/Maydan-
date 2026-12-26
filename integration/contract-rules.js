@@ -6,6 +6,16 @@ function eduDated(value){
 function eduStable(v){return !v||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(eduStable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+eduStable(v[k])).join(',')+'}'}
 const eduRoster=['city-data','curriculum','activity-design','guidance','assessment'];
 const eduHandoffs={design:[[0,1],[0,2],[1,2]],guide:[[1,3],[2,3]],assess:[[1,4],[2,4],[3,4]]};
+// R15 returns only the timetable context. No class answers or facility commands.
+function eduSchedule(last,timestamp){
+ const start=Date.parse(last.payload.window_end);
+ return {schema_version:'3.0',message_id:crypto.randomUUID(),correlation_id:last.correlation_id,
+  ...(last.incident_id?{incident_id:last.incident_id}:{}),message_type:'event',event_type:'education.facility.context',
+  relationship_id:'R15',source_module:'education',source_agent_id:'education.city-data',target_module:'energy',
+  simulated:true,timestamp,scenario_id:last.scenario_id,payload:{facility_group:last.payload.facility_group,
+   window_start:new Date(start).toISOString(),window_end:new Date(start+52*60000).toISOString(),
+   schedule_label:'class session',source_ref:'FIX-LEARN-01'}};
+}
 function eduFreshAt(e,now,maxAgeSeconds=86400){
  const age=now-Date.parse(e.timestamp);
  return Number.isFinite(age)&&age>=-300000&&age<=maxAgeSeconds*1000;
@@ -88,4 +98,4 @@ function eduReceiptMatches(e,activity){
   activity.correlation_id===e.correlation_id&&activity.scenario_id===e.scenario_id&&activity.incident_id===e.incident_id&&
   eduUUID.test(activity.message_id);
 }
-export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated,eduFreshAt,eduHandoffs,eduMapRegistry,eduMapKey,eduCheckMapId,eduMapReference,eduReceiptMatches};
+export {eduEnvelope,eduComparison,eduFingerprint,eduStable,eduRoster,eduUUID,eduDated,eduFreshAt,eduHandoffs,eduMapRegistry,eduMapKey,eduCheckMapId,eduMapReference,eduReceiptMatches,eduSchedule};

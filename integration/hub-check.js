@@ -21,6 +21,19 @@ export function hubText(key){
  const lang=document.documentElement.lang.split('-')[0];
  return Object.hasOwn(messages,key)?messages[key][lang==='uk'?2:lang==='en'?1:0]:'';
 }
+export async function checkHubReadiness(){
+ try{
+  const response=await fetch('/health',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
+  const body=await response.json();
+  if(!response.ok){
+   const reason=body?.error?.details?.reason;
+   return typeof reason==='string'&&/^(?:HUB_|INVALID_|REGISTRATION_)/.test(reason)&&hubText(reason)?reason:'HUB_UNAVAILABLE';
+  }
+  if(body?.status!=='ok'||body.version!=='3.0'||!Number.isFinite(Date.parse(body.time)))return 'HUB_PROTOCOL_ERROR';
+  const mode=response.headers.get('X-Education-Mode');
+  return mode==='local-rehearsal'?'rehearsal':mode==='configured-hub'?'ready':'HUB_PROTOCOL_ERROR';
+ }catch{return 'HUB_UNAVAILABLE'}
+}
 export function addHubCheck(sync,anchor){
  const button=document.createElement('button'),status=document.createElement('p');
  button.id='checkHub';button.type='button';status.id='hubReadiness';
@@ -39,16 +52,9 @@ export function addHubCheck(sync,anchor){
  button.onclick=async()=>{
   button.disabled=true;button.setAttribute('aria-busy','true');result='checking';draw();
   try{
-   const response=await fetch('/health',{cache:'no-store',redirect:'error'});
-   const body=await response.json();
-   if(result!=='checking')return;
-   if(!response.ok){
-    const reason=body?.error?.details?.reason;
-    result=typeof reason==='string'&&/^(?:HUB_|INVALID_|REGISTRATION_)/.test(reason)&&hubText(reason)?reason:'HUB_UNAVAILABLE';
-   }else if(body?.status==='ok'&&body.version==='3.0'&&Number.isFinite(Date.parse(body.time))){
-    result=response.headers.get('X-Education-Mode')==='local-rehearsal'?'rehearsal':'ready';
-   }else result='HUB_PROTOCOL_ERROR';
-  }catch{if(result==='checking')result='HUB_UNAVAILABLE'}
+   const state=await checkHubReadiness();
+   if(result==='checking')result=state;
+  }
   finally{
    button.disabled=false;button.removeAttribute('aria-busy');draw();
    if(result&&document.activeElement===button)status.scrollIntoView({block:'nearest'});

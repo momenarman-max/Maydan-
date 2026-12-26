@@ -101,26 +101,26 @@ export function guide(task,value,attempts){
 }
 // ED5 uses a binary Bayesian knowledge tracing model. Coached answers carry less evidence.
 // These are demonstration priors and likelihoods, not population measurements.
-export function assess(task,plan,value){
- const correct=value===task.answer,coached=plan.mode==='coach';
+export function assess(task,plan,value,guidance){
+ const correct=value===task.answer,coached=guidance?.hintShown??(plan.mode==='coach');
  const guess=coached?.65:task.choices?1/task.choices.length:.2;
  const likelihood=correct?.9:.1,alternative=correct?guess:1-guess;
  const posterior=plan.prior*likelihood/(plan.prior*likelihood+(1-plan.prior)*alternative);
  return {correct,coached,mastery:posterior+.12*(1-posterior)};
 }
 export function teamSession(messages){
- const source=intake(messages),history=[];
+ const source=intake(structuredClone(messages)),history=[];
  function current(lang='ar'){
   const data=translateData(source,lang),next=plan(data,history,lang),task=design(data,next,lang);
   const advice=next.mode==='coach'?(task.errors[history.at(-1).feedback.reason]?.[1]||task.hint):'';
   return {data,next,task,advice,history:history.slice()};
  }
  function answer(raw,lang='ar'){
-  const {task,next}=current(lang);
+  const {task,next,advice}=current(lang);
   if(!task)throw Error('COMPLETE');
   const value=parseResponse(task,raw);
-  const feedback=guide(task,value,history.at(-1)?.correct===false?1:0);
-  const result=assess(task,next,value);
+  const feedback={...guide(task,value,history.at(-1)?.correct===false?1:0),hintShown:!!advice};
+  const result=assess(task,next,value,feedback);
   history.push({...result,mode:next.mode,variant:next.variant,feedback:result.correct?null:feedback,question:task.text});
   return current(lang);
  }

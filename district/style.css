@@ -226,6 +226,7 @@ html[data-theme=dark] .danger{color:#ffbf99}
 .frontMap .pin{width:43px;height:43px}
 .guide{margin-top:clamp(2rem,3.2vw,3.6rem)}
 .guide h2{font-size:clamp(1.35rem,1.85vw,1.95rem)}
+.guide .labLink{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.3em;padding:.5rem 0}
 .guideGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(20%,1fr));gap:16px;margin-top:1rem}
 .guideLink{
  --wash:#fffefa;display:block;min-width:0;position:relative;border-radius:16px;

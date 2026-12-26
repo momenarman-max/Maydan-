@@ -38,6 +38,13 @@ const districtCode=districtBuild.outputFiles[0].text;
 const districtPath='/assets/district.'+hash(districtCode).slice(0,16)+'.js';
 const cityFaces=read('district/faces.css').replace(/url\((alexandria-[\w-]+\.woff2)\)/g,(_,name)=>'url(data:font/woff2;base64,'+readFileSync('district/'+name).toString('base64')+')');
 const interaction=read('district/interaction.css');
+// The live demonstration also runs in the presentation with all networking off.
+const lab=await build({entryPoints:['integration/decision.js'],bundle:true,format:'iife',write:false,minify:true,charset:'utf8',target:'es2022'});
+const labStyle=cityFaces+read('decision.css').replaceAll('labs.webp','data:image/webp;base64,'+readFileSync('district/labs.webp').toString('base64'));
+const labCode=lab.outputFiles[0].text,labPath='/assets/decision.'+hash(labCode).slice(0,16)+'.js';
+const labPage=read('decision.html').replace('/* DECISION_CSS */',()=>labStyle);
+assets[labPath]=labCode;
+assets['/decision.html']=labPage.replace('<script>/* DECISION_JS */</script>','<script src="'+labPath+'"></script>');
 const districtCSS=cityFaces+read('district/style.css')+interaction;
 assets[districtPath]=districtCode;
 assets['/district/style.css']=districtCSS;
@@ -192,6 +199,7 @@ rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist/server',{recursive:true});
 mkdirSync('dist/offline',{recursive:true});
 writeFileSync('dist/offline/start.html',offlineDistrict);
+writeFileSync('dist/offline/decision.html',labPage.replace('/* DECISION_JS */',()=>labCode));
 writeFileSync('dist/offline/council.html',applyIdentity(offlineCouncil,'council',true));
 writeFileSync('dist/offline/review.html',applyIdentity(offlineReview,'review',true));
 // Tiny redirect for bookmarks from older offline packages.

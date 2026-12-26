@@ -1,4 +1,7 @@
 {
+ "مختبر طاقة المدرسة": "School energy lab",
+ "أوقف ED1 النشاط. لم تطابق كل القراءات سجلّ الاستلام.": "ED1 stopped the lesson because some readings did not match the receipt log.",
+ "يتحقّق ED1 من سجلّ استلام القراءات…": "ED1 is checking the receipt log…",
  "دخول الحصّة": "Join class",
   "أدخل رمز الحصّة": "Enter your class code",
   "٧ خانات لدرس مادّة، أو ٨ لمهمّة مباشرة": "7 characters for a subject lesson, 8 for a live mission",
