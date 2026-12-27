@@ -755,6 +755,8 @@ function render(){
  for(const id of ["r24Title", "r24Intro", "r24Pass", "r24PassResult", "r24Fail", "r24FailResult", "r24Docs"])get(id).textContent=t(id);
  const index=languages.indexOf(lang);
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';get('lang').value=lang;
+ document.title=t('heading')+' | '+t('home');
+ get('lang').setAttribute('aria-label',local('لغة الموقع','Site language','Мова сайту'));
  for(const id of ['tryChange','hypothesis','secondValue','startLab','sceneCaption','hubTitle','hubSync','hubUse','home','heading','intro','importLabel','restore','choose','source','wire','verify','trace','teacher','offline'])get(id).textContent=t(id);
  options(get('sector'),topics.map((row,i)=>[i,row[index+1]]),topic);
  const [key,,,,field,unit]=topics[topic],bundle=fixtures[key];

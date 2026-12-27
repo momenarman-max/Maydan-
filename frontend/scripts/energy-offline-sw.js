@@ -1,4 +1,4 @@
-const cacheName='hebron-energy-task-v14';
+const cacheName='hebron-energy-task-v15';
 const paths=['/district/shared.css','/district/shell.js','/water-field.html','/water-field.js','/water-delivery.js','/store.js','/nm-site.js','/paper.css','/navigation.css','/energy-task.html','/energy-sync.js','/energy-task.js','/energy-follow.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);

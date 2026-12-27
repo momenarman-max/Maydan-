@@ -126,7 +126,7 @@ function result(){
 function journal(){
  const count=new Set(mine.map(t=>t.key)).size;
  return '<div class="pageTitle"><div><div class="eyebrow">على هذا المتصفّح فقط</div><h1>إنجازاتي</h1></div>'+go('home','استكشف المهمّات')+'</div><section class="paper"><h2>'+num(count)+' من ٨ مهمّات</h2><div class="meter"><span style="width:'+(count*12.5)+'%"></span></div>'+
- (mine.length?mine.map((t,i)=>button('show:'+i,money(t.key)+'<span>'+lessons[t.key].title+'<small>'+new Date(t.time).toLocaleString(document.documentElement.lang==='en'?'en-GB':'ar-EG')+' · '+(t.last===lessons[t.key].best?'حلّ مستقل صحيح':'راجع القرار الثاني')+'</small></span>'+I('arrow'),'entry')).join(''):'<p>أكمل مهمّتك الأولى لتظهر هنا بطاقة تشرح ما جرّبته وكيف تغيّر قرارك.</p>')+'</section>'+
+ (mine.length?mine.map((t,i)=>button('show:'+i,money(t.key)+'<span>'+lessons[t.key].title+'<small>'+new Date(t.time).toLocaleString({ar:'ar-EG',en:'en-GB',uk:'uk-UA'}[document.documentElement.lang])+' · '+(t.last===lessons[t.key].best?'حلّ مستقل صحيح':'راجع القرار الثاني')+'</small></span>'+I('arrow'),'entry')).join(''):'<p>أكمل مهمّتك الأولى لتظهر هنا بطاقة تشرح ما جرّبته وكيف تغيّر قرارك.</p>')+'</section>'+
  (mine.length?button('clearMine','مسح بطاقات هذا المتصفّح','plain danger'):'');
 }
 function teacher(){
@@ -291,7 +291,10 @@ else{
  if(order.includes(location.hash.slice(1)))view='home';
  if(['#teacher','#journal','#calculator'].includes(location.hash))view=location.hash.slice(1);
  render(false);
- localize(languages,()=>{nav();if(sheet.open&&sheet.querySelector('.menuLink'))tools()});
+ localize(languages,()=>{
+  if(view==='journal')render(false);else nav();
+  if(sheet.open&&sheet.querySelector('.menuLink'))tools();
+ });
  if(location.hash==='#missions')showMissions();
  const invitation=location.hash.match(/^#join-([A-F0-9]{8})$/);
  if(invitation&&!offline)live.join(invitation[1]);

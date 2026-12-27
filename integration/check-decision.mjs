@@ -21,8 +21,7 @@ try{
    await p.locator('#download:enabled').waitFor();
   };
   await p.goto(offline?pathToFileURL('dist/offline/decision.html').href:base+'/dev/decision');
-  await p.locator('#language').getByText('English').waitFor();
-  await p.click('#language');await small();
+  await p.selectOption('#language','en');await small();
   if(!offline){
    await p.fill('#answer','20');
    await p.route('**/health',r=>r.fulfill({status:503,json:{error:{details:{reason:'HUB_NOT_CONFIGURED'}}}}),{times:1});
@@ -57,7 +56,11 @@ try{
   }
   assert.match(await p.innerText('[data-agent="ED4"]'),/denominator/);
   await p.screenshot({path:out+'/'+name+'-hint.png',fullPage:true});
-  await p.fill('#answer','20');await p.click('#language');assert.equal(await p.inputValue('#answer'),'20');
+  await p.fill('#answer','20');await p.selectOption('#language','uk');
+  assert.equal(await p.inputValue('#answer'),'20');
+  assert.match(await p.innerText('[data-agent="ED4"]'),/знаменник/);
+  assert.equal(await p.getAttribute('html','dir'),'ltr');
+  await p.selectOption('#language','ar');assert.equal(await p.inputValue('#answer'),'20');
   assert.match(await p.innerText('[data-agent="ED4"]'),/مقام/);
   for(const n of ['20','40','-10'])await submit(n);
   assert.match(await p.innerText('#stage'),/اكتملت/);
@@ -72,7 +75,8 @@ try{
   assert.doesNotMatch(JSON.stringify([posts,proof]),/mastery|coached|answers|advice|16\.67|student/);
   await writeFile(out+'/'+name+'.json',JSON.stringify(proof,null,2));
   for(const width of [320,390,768,1280]){
-   await p.setViewportSize({width,height:812});await small();await p.click('#language');await small();
+   await p.setViewportSize({width,height:812});
+   for(const code of ['uk','en','ar']){await p.selectOption('#language',code);await small()}
   }
   await p.selectOption('#example','missing');assert.equal(await p.isVisible('#experiment'),false);
   assert.match(await p.innerText('#problem'),/ED1/);

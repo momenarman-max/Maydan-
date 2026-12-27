@@ -91,10 +91,10 @@ get('fullLab').textContent=local(['افتح مختبر البيانات','Open t
 
 get('caseContext').textContent=local(row.slice(1,4))+' · '+local(scenarioCatalogue[scenario]);
 get('caseTitle').textContent=local(item.heading);
-const councilLink=link(local(['اختبر قرارك في مجلس الخليل','Test your decision in Arabic','Перевірити рішення арабською']),'council.html?case='+(scenario===marketScenario?'market':sector.module));
+const councilLink=link(local(['اختبر قرارك في مجلس الخليل','Test your decision in council','Перевірити рішення в раді Хеврона']),'council.html?case='+(scenario===marketScenario?'market':sector.module));
 councilLink.className='council-link';
 get('run').after(councilLink);
-const reviewLink=link(local(['شاهد تسليمات الوكلاء','Agent handoffs (Arabic)','Взаємодія агентів (арабською)']),'review.html?case='+(scenario===marketScenario?'market':sector.module));
+const reviewLink=link(local(['شاهد تسليمات الوكلاء','Agent handoffs','Взаємодія агентів']),'review.html?case='+(scenario===marketScenario?'market':sector.module));
 reviewLink.className='council-link';councilLink.after(reviewLink);
 get('scene').src='activity-images/'+sector.scene+'.jpg';
 get('route').textContent=sector.route+'   ·   '+sector.sender+' → ED1'+(sector.module==='energy'?' → E2':'');
@@ -317,7 +317,7 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
   picker.value=institution;
   for(const [i,[module,id]] of assigned.entries()){
    const entry=sectors.find(s=>s.module===module);
-   casePicker.add(new Option(caseFor(topicFor(entry)[0],id).heading[0],String(i)));
+   casePicker.add(new Option(local(caseFor(topicFor(entry)[0],id).heading),String(i)));
   }
   casePicker.value=String(assigned.indexOf(selected));
   casePicker.onchange=()=>visit(institution,assigned[Number(casePicker.value)]);
@@ -325,14 +325,14 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
   get('institutionSource').textContent='09_Education.pdf · '+sector.route+' · '+scenario+' · '+key;
   get('institutionCaseChoices').hidden=assigned.length===1;
   get('institutionCaseHeading').hidden=assigned.length>1;
-  get('institutionCaseHeading').textContent=item.heading[0];
-  get('institutionPartner').textContent=item.reading[0];
+  get('institutionCaseHeading').textContent=local(item.heading);
+  get('institutionPartner').textContent=local(item.reading);
   const steps=[
-   ['ED1 · بيانات المدينة',item.reading[0]+' '+item.recovery[0]+(sector.module==='energy'?' بعد التقييم يجهّز ED1 رسالة جدول الحصص للطاقة، ويعرض السجل حالة الإرسال والإقرار عند توفره.':'')],
-   ['ED2 · المنهاج',item.lesson[0]],
-   ['ED3 · تصميم النشاط','يبني سؤال «'+item.heading[0]+'» ثم يقدّم تدريبًا ومحاولة مستقلة بأرقام أو حالة جديدة.'],
+   ['ED1 · بيانات المدينة',local(item.reading)+' '+local(item.recovery)+(sector.module==='energy'?' بعد التقييم يجهّز ED1 رسالة جدول الحصص للطاقة، ويعرض السجل حالة الإرسال والإقرار عند توفره.':'')],
+   ['ED2 · المنهاج',local(item.lesson)],
+   ['ED3 · تصميم النشاط','يبني سؤال «'+local(item.heading)+'» ثم يقدّم تدريبًا ومحاولة مستقلة بأرقام أو حالة جديدة.'],
    ['ED4 · الإرشاد','يربط تلميح التدريب بالسؤال ومحاولة الطالب. يمكن مراجعة سبب التلميح داخل النشاط.'],
-   ['ED5 · التقييم','يفحص الإجابة المستقلة ويسجّل دليل الفهم للمعلّم. '+(sector.module==='energy'?'يتحقق من مقدار التغيّر ونسبته معًا.':item.outcome[0])]
+   ['ED5 · التقييم','يفحص الإجابة المستقلة ويسجّل دليل الفهم للمعلّم. '+(sector.module==='energy'?'يتحقق من مقدار التغيّر ونسبته معًا.':local(item.outcome))]
   ];
   for(const [name,description] of steps){
    const li=document.createElement('li'),label=document.createElement('strong'),detail=document.createElement('p');

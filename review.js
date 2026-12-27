@@ -33,7 +33,7 @@ function proof(agent=0){
  const schedule=log.trace.find(t=>t.event_type==='education.facility.context'&&t.correlation_id===e.correlation_id&&t.scenario_id===e.scenario_id);
  const metrics=[[roster.length,'وكلاء مسجّلون'],[valid?ids.length:'—','قراءات مقبولة'],[pairs.length,'تسليمات داخلية متطابقة'],[run?.recovered?'تمّ':'معلّق','تصحيح حالة الرفض']];
  $('facts').innerHTML=metrics.map(([v,k])=>'<div><strong>'+v+'</strong>'+k+'</div>').join('');
- const target=(file?'education-offline.html':'education-v8.html')+'?sector='+e.source_module+'&scenario='+e.scenario_id+'&lang=ar&run=';
+ const target=(file?'education-offline.html':'education-v8.html')+'?sector='+e.source_module+'&scenario='+e.scenario_id+'&run=';
  $('council').href='council.html?case='+key;
  $('proofBody').innerHTML=`<div class="grid"><article>
  <small>المرحلة ${['R15','R24'].includes(relation)?'الأولى':'الثانية'}　 /　 <bdi>${e.scenario_id}</bdi></small>

@@ -34,7 +34,7 @@ $('confirmReset').onclose=()=>{
 if(file){
  $('brand').href='?case=energy';$('return').hidden=$('teacherLink').hidden=true;
 }else{
- $('return').href='sectors.html?lang=ar&sector='+ref.source_module+'&scenario='+ref.scenario_id;
+ $('return').href='sectors.html?sector='+ref.source_module+'&scenario='+ref.scenario_id;
 }
 function save(){
  try{

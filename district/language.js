@@ -1,30 +1,30 @@
 import english from './english.json' with {type:'json'};
+import ukrainian from './ukrainian.json' with {type:'json'};
+import {applyLanguage,preferredLanguage} from './language-control.js';
+export {languageControl} from './language-control.js';
 
-const preference='citylab-language';
+const dictionaries={en:english,uk:ukrainian};
 const script=/[\u0621-\u065f]/;
-const names={ar:'العربية',en:'English'};
-export function languageControl(){
- const node=document.createElement('select');
- node.className='siteLanguage';
- for(const [id,title] of Object.entries(names))node.add(new Option(title,id));
- return node;
-}
-function preferred(){
- try{return new URLSearchParams(location.search).get('lang')||localStorage.getItem(preference)||'ar'}catch{return 'ar'}
-}
 
 // Only presentation strings are replaced. Keep data, entered text and form values intact.
 export function localize(select,onUpdate,scope=document.body){
  const originals=new WeakMap(),attributes=new WeakMap();
- const labels=['title','aria-label','placeholder','alt'];
+ const labels=['title','aria-label','placeholder','alt','label'];
  const ignore='script,style,code,pre,textarea,[contenteditable=true],[translate=no],city-mast,.siteLanguage,.langControl';
  const escape=s=>s.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');
- const patterns=Object.keys(english).sort((a,b)=>b.length-a.length).map(escape);
- const match=new RegExp('(?<![\\u0621-\\u065f])(?:'+patterns.join('|')+')(?![\\u0621-\\u065f])','gu');
+ const matchers=new Map();
+ function matcher(code){
+  if(!matchers.has(code)){
+   const patterns=Object.keys(dictionaries[code]).sort((a,b)=>b.length-a.length).map(escape);
+   matchers.set(code,new RegExp('(?<![\\u0621-\\u065f])(?:'+patterns.join('|')+')(?![\\u0621-\\u065f])','gu'));
+  }
+  return matchers.get(code);
+ }
  let lang='ar';
  function translate(source){
-  if(lang!=='en')return source;
-  return source.replace(match,x=>english[x])
+  if(lang==='ar')return source;
+  const dictionary=dictionaries[lang];
+  return source.replace(matcher(lang),x=>dictionary[x])
    .replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x))
    .replace(/٫/g,'.').replace(/٬/g,',').replace(/،/g,',').replace(/٪/g,'%').replace(/؟/g,'?').replace(/؛/g,';');
  }
@@ -52,25 +52,14 @@ export function localize(select,onUpdate,scope=document.body){
   for(const child of node.childNodes)update(child);
  }
  function set(code,save){
-  lang=code==='ar'?'ar':'en';
-  if(save){
-   try{localStorage.setItem(preference,lang)}catch{}
-   if(location.protocol!=='file:'&&new URLSearchParams(location.search).has('lang')){
-    const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url);
-   }
-  }
-  if(select){
-   document.documentElement.lang=lang;
-   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-   select.value=lang;
-   select.setAttribute('aria-label',lang==='ar'?'لغة الموقع':'Language');
-  }
+  lang=Object.hasOwn(dictionaries,code)?code:'ar';
+  if(select)applyLanguage(select,lang,save);
   onUpdate?.(lang);
   update(scope);
   if(select)update(document.querySelector('title'));
  }
  if(select)select.onchange=()=>set(select.value,true);
- set(select?preferred():document.documentElement.lang,false);
+ set(select?preferredLanguage():document.documentElement.lang,false);
  const observer=new MutationObserver(events=>{
   for(const event of events){
    if(event.type==='childList'){

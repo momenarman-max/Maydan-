@@ -9,7 +9,7 @@ try{
  const p=await browser.newPage({viewport:size,recordVideo:{dir:out,size}});
  const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
- await p.goto(base+'/dev/decision');await p.click('#language');
+ await p.goto(base+'/dev/decision');await p.selectOption('#language','en');
  await p.evaluate(async()=>{
   await document.fonts.ready;
   const bar=document.createElement('div');

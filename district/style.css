@@ -311,6 +311,7 @@ html:not([lang=ar]) .front .copy .actions{gap:16px}
 html:not([lang=ar]) .tile{overflow-wrap:anywhere}
 html:not([lang=ar]) .copy em:after{display:none}
 html[lang=uk] .brand{font-size:1rem}
+html[lang=uk] .front .copy h1{font-size:clamp(26px,3vw,52px);text-wrap:balance}
 html[lang=uk] .count{display:none}
 @media(max-width:1120px){html:not([lang=ar]) .nav nav{gap:12px}html:not([lang=ar]) .count{display:none}}
 @media(max-width:880px){

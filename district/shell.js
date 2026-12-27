@@ -47,13 +47,13 @@ function setup(){
   const picker=language.closest('.language-picker')||language;
   picker.slot='language';host.append(picker);
   if(doc.dataset.surface!=='school')host.querySelector('.preferences').hidden=true;
-  if(doc.dataset.surface==='sectors'&&doc.lang==='en'){
+  if(doc.dataset.surface==='sectors'&&doc.lang!=='ar'){
    const section=document.querySelector('#institutions');
-   section.lang='en';section.dir='ltr';localize(null,null,section);
+   section.lang=doc.lang;section.dir='ltr';localize(null,null,section);
   }
  }else{
   const picker=languageControl();picker.slot='language';host.append(picker);
-  localize(picker);
+  localize(picker,()=>window.dispatchEvent(new Event('city-language-change')));
  }
  const destinations={landing:local?home:'/',home:home+'#missions',journal:home+'#journal',teacher:home+'#teacher',join:home+'#join',tools:''};
  const button=(id,html,cls,attrs='')=>id==='tools'?'<button class="round" aria-haspopup="dialog" '+attrs+'>'+html+'</button>':'<a class="'+cls+'" '+attrs+' href="'+destinations[id]+'">'+html+'</a>';

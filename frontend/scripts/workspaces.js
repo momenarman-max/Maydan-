@@ -1,10 +1,10 @@
 
 (()=>{
  registerCityTranslations([
-  ['غرفة العرض','Review room (Arabic)','Зала демонстрації (арабською)'],
-  ['تقرير التقدّم في المواد','Subject progress report (Arabic)','Звіт про успішність (арабською)'],
-  ['جرّب مجلس الخليل ٢٠٣٠','Hebron 2030 challenge (Arabic)','Хеврон 2030 (арабською)'],
-  ['مجلس الخليل ٢٠٣٠ · دليل المعلّم','Hebron 2030 · Teacher guide (Arabic)','Хеврон 2030 · Для вчителя (арабською)']
+  ['غرفة العرض','Review room','Зала демонстрації'],
+  ['تقرير التقدّم في المواد','Subject progress report','Звіт про успішність'],
+  ['جرّب مجلس الخليل ٢٠٣٠','Hebron 2030 challenge','Рада Хеврона 2030'],
+  ['مجلس الخليل ٢٠٣٠ · دليل المعلّم','Hebron 2030 · Teacher guide','Рада Хеврона 2030 · Для вчителя']
  ]);
  const get=id=>document.getElementById(id);
  const actions=get('student-actions');

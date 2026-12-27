@@ -74,19 +74,19 @@ with sync_playwright() as pw:
  assert p.locator('header .brand').inner_text()=='MAYDAN'
  click('pick:energy');click('start');click('answer:0');click('next')
  p.locator('#dial').fill('1')
- for lang in ('ar','en'):
+ for lang in ('ar','en','uk'):
   p.select_option('.siteLanguage',lang)
   assert p.locator('#dial').input_value()=='1'
   assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
  p.goto(url+'/index.html#lessons')
- p.locator('html[lang=en]').wait_for(state='attached')
+ p.locator('html[lang=uk]').wait_for(state='attached')
  langs=p.locator('city-mast .language-picker select').locator('option').evaluate_all('xs=>xs.map(x=>x.value)')
  assert langs==['ar','en','uk']
- p.locator('city-mast .language-picker select').select_option('uk')
- p.locator('html[lang=uk]').wait_for(state='attached')
+ p.locator('city-mast .language-picker select').select_option('en')
+ p.locator('html[lang=en]').wait_for(state='attached')
  p.locator('city-mast .language-picker select').select_option('ar')
  p.locator('html[lang=ar]').wait_for(state='attached')
- report['lesson_languages']=langs;report['mission_languages']=['ar','en'];report['retained_input']=True
+ report['lesson_languages']=langs;report['mission_languages']=['ar','en','uk'];report['retained_input']=True
  report['shared_header_and_font']=True
  print('errors',errors[:3]);assert not errors
  report['browser']=b.version;report['width']=390;report['calculator']='passed';report['anonymous_only']=True;report['page_errors']=errors

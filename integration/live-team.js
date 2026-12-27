@@ -61,7 +61,7 @@ function describeMap(run,connected){
  const rejected=r.blocked||r.audit?.some(a=>a.status!=='accepted');
  const mode=rejected?'blocked':run.mapHold?'unconfirmed':audited?r.environment:connected?'unconfirmed':'local';
  r.map=mapEvidence(run.messages,mode,audited?r.audit.map(a=>a.map_reference):[]);
- showMapEvidence($('liveActions'),r.map);
+ showMapEvidence($('liveActions'),r.map,document.documentElement.lang);
 }
 function showHandoffs(parent,trace){
  const sends=trace.filter(e=>e.status==='sending');
@@ -99,6 +99,9 @@ export function liveTeam({cases,records,download,initial,onCase}){
  const local=location.protocol==='file:',selector=$('channel');
  const runs=Object.entries(records).map(([key,messages])=>({messages,title:cases[key].name+' · '+messages[0].relationship_id}));
  let connected=false,active;
+ window.addEventListener('city-language-change',()=>{
+  if(active?.report.map)showMapEvidence($('liveActions'),active.report.map,document.documentElement.lang);
+ });
  function choices(index){
   selector.replaceChildren(...runs.map((r,i)=>new Option(r.title,i)));selector.selectedIndex=index;
  }

@@ -10,18 +10,36 @@
   lang=Object.hasOwn(strings,lang)?lang:'ar';
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   if(theme==='dark'||theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
-  const t=strings[lang];if(lang!=='ar')for(const el of document.querySelectorAll('[data-word]'))el.textContent=t[el.dataset.word];
-  document.title=document.querySelector('h1').textContent;
   const {key,load,save,flush}=waterFieldDelivery,status=get('result');
+  const words=document.querySelectorAll('[data-word]');
+  for(const el of words)strings.ar[el.dataset.word]=el.textContent;
+  let t=strings.ar;
+  function changeLanguage(){
+    const next=strings[document.documentElement.lang]||strings.ar;
+    for(const el of words)el.textContent=next[el.dataset.word];
+    for(const el of [get('ready'),status]){
+      const key=Object.keys(t).find(k=>t[k]===el.textContent);
+      if(key)el.textContent=next[key];
+      else if(el===status&&el.textContent)paintResult(load(),next);
+    }
+    t=next;
+    document.title=document.querySelector('h1').textContent;
+  }
+  window.addEventListener('city-language-change',changeLanguage);
+  changeLanguage();
   function numeric(s){const n=s.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٫,]/,'.');return /^\d{1,6}(\.\d{1,3})?$/.test(n)?Number(n):NaN}
   function mode(){get('code-box').hidden=fields.mode.value!=='class';fields.code.required=!get('code-box').hidden}
   fields.mode.onchange=mode;
+  function paintResult(item,copy){
+    if(!item)return;
+    status.textContent=item.state==='sent'?(item.duplicate?copy.existing:item.mode==='class'?copy.sent:copy.sample)+' '+copy.score+' · '+item.score:item.state==='invalid'?copy.wrong:copy.pending;
+  }
   function paint(){
     const item=load();form.querySelector('fieldset').disabled=!!item&&item.state!=='invalid';
     get('again').hidden=item?.state!=='sent';
     if(!item){status.textContent='';mode();return}
     for(const k of ['loss','share','mode'])fields[k].value=item[k];
-    mode();status.textContent=item.state==='sent'?(item.duplicate?t.existing:item.mode==='class'?t.sent:t.sample)+' '+t.score+' · '+item.score:item.state==='invalid'?t.wrong:t.pending;
+    mode();paintResult(item,t);
   }
   const draftKey=key+'-draft';
   if(!load()){

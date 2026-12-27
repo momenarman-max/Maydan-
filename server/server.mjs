@@ -91,7 +91,7 @@ async function serve(request,env){
   if(path==='/api/recall')return recallRequest(request,url,env.BUCKET);
   if(path==='/api/practice')return practiceRequest(request,url,env.BUCKET);
   if(!path.startsWith('/api/')){
-    const filename=path==='/'?(url.search?'/index.html':'/district.html'):path;
+    const filename=path==='/'?([...url.searchParams.keys()].some(key=>key!=='lang')?'/index.html':'/district.html'):path;
     if(!Object.hasOwn(assets,filename))return new Response(null,{status:404});
     const mime=filename.endsWith('.html')?'text/html':filename.endsWith('.js')?'text/javascript':filename.endsWith('.json')?'application/json':'text/css';
     const cache=filename.startsWith('/assets/')?'public, max-age=31536000, immutable':'no-cache';
